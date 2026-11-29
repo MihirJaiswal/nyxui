@@ -26,6 +26,7 @@ import { MorphLink } from "@/components/ui/morph-link";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/global/JsonLd";
 import { RelatedComponents } from "@/components/components/related-components";
+import { PoweredByStrip } from "@/components/landing/sponsor/PoweredByStrip";
 
 export async function generateMetadata({
   params,
@@ -63,6 +64,7 @@ export async function generateMetadata({
       canonical,
       image: absoluteUrl(`/api/og?type=components&slug=${componentName}`),
       type: "article",
+      markdown: absoluteUrl(itemHref("components", componentName) + ".md"),
     }),
     authors: [{ name: "Mihir Jaiswal", url: externalLinks.twitter }],
     creator: "Nyx UI",
@@ -130,6 +132,8 @@ export default async function ComponentPage({ params }: SlugPageProps) {
           description={doc.description}
           tags={doc.tags}
           links={doc.links}
+          author={doc.author}
+          date={doc.date}
           action={
             <MorphLink href={playgroundComponentHref(componentName)}>
               <div className="flex items-center gap-1">
@@ -144,7 +148,14 @@ export default async function ComponentPage({ params }: SlugPageProps) {
           code={doc.body.code}
           type="components"
           headings={headings}
-          footer={<RelatedComponents slug={componentName} />}
+          footer={
+            <>
+              <RelatedComponents slug={componentName} />
+              <div className="mt-12 border-t border-border/60 pt-8">
+                <PoweredByStrip align="start" />
+              </div>
+            </>
+          }
         />
       </div>
     </>

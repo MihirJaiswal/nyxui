@@ -356,6 +356,74 @@ export const componentsData: ComponentsData = {
       imageClassName: "scale-95",
       heroImage: "/assets/images/landing-page/hero/3d-layered-card.avif",
     },
+    "magnetic-button": {
+      title: "Magnetic Button",
+      tags: ["Buttons", "Interactive", "Animation"],
+      description:
+        "A button whose surface is pulled toward the cursor while hovering, with a secondary parallax on its inner label/icon.",
+      image: "/assets/images/showcase/components/magnetic-button.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isNew: true,
+    },
+    "encrypt-text": {
+      title: "Encrypt Text",
+      tags: ["Typography", "Animation", "Effects"],
+      description:
+        "Letters scramble through a pool of random characters before settling on the target text, one character at a time.",
+      image: "/assets/images/showcase/components/encrypt-text.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isNew: true,
+    },
+    "orbit-loader": {
+      title: "Orbit Loader",
+      tags: ["Loaders", "Animation"],
+      description:
+        "A compact loader made of nested orbit rings; each spins at a different speed and starting phase so the dots never align.",
+      image: "/assets/images/showcase/components/orbit-loader.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isNew: true,
+    },
+    "scroll-image-trail": {
+      title: "Scroll Image Trail",
+      tags: ["Interactive", "Media", "Animation"],
+      description:
+        "Drops a trail of image clones behind the cursor as it moves across the wrapped area. Each image fades out after a short lifetime.",
+      image: "/assets/images/showcase/components/scroll-image-trail.jpg",
+      imageClassName: "object-cover",
+      isNew: true,
+    },
+    "ripple-pond": {
+      title: "Ripple Pond",
+      tags: ["Background", "Interactive", "Effects"],
+      description:
+        "A procedural 2-D wave canvas. Clicks and hover inject amplitude at the cursor; waves propagate and interfere until they decay.",
+      image: "/assets/images/showcase/components/ripple-pond.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isNew: true,
+    },
+    "audio-waveform": {
+      title: "Audio Waveform",
+      tags: ["Media", "Interactive", "Animation"],
+      description:
+        "A live frequency visualiser for an HTML audio source, driven by WebAudio's AnalyserNode. Bars or waveform mode.",
+      image: "/assets/images/showcase/components/audio-waveform.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isNew: true,
+    },
+    "card-stack": {
+      title: "Card Stack",
+      tags: ["Card", "Interactive", "Animation"],
+      description:
+        "A Tinder-style stack of draggable cards. Flick the top card left or right past a threshold to swipe it off.",
+      image: "/assets/images/showcase/components/card-stack.jpg",
+      imageClassName: "object-cover",
+      isNew: true,
+    },
   },
   templates: {
     "singlepage-portfolio": {
@@ -1061,6 +1129,149 @@ export const componentsData: ComponentsData = {
       isPro: true,
       proUrl: "/blocks/revenue-chart",
     },
+    "speed-gauge": {
+      title: "Mockup: Speed Gauge",
+      tags: ["Mockups", "Pro"],
+      description:
+        "A recessed latency dial whose fine ticks light up to the reading as the needle sweeps in.",
+      image: "/assets/images/showcase/blocks/speed-gauge.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/speed-gauge",
+    },
+    "storage-gauge": {
+      title: "Mockup: Storage Gauge",
+      tags: ["Mockups", "Pro"],
+      description:
+        "Disk usage as a ring of capsules that light up one by one around a recessed hub.",
+      image: "/assets/images/showcase/blocks/storage-gauge.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/storage-gauge",
+    },
+    "trend-lines": {
+      title: "Mockup: Trend Lines",
+      tags: ["Mockups", "Pro"],
+      description:
+        "This week drawn in the accent colour over last week dotted, with a crosshair and a reading pill.",
+      image: "/assets/images/showcase/blocks/trend-lines.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/trend-lines",
+    },
+    "export-flow": {
+      title: "Mockup: Export Flow",
+      tags: ["Mockups", "Pro"],
+      description:
+        "One export fanning out to CSV, JSON and PDF, a pulse running down each dotted route as the file lands.",
+      image: "/assets/images/showcase/blocks/export-flow.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/export-flow",
+    },
+    "record-import": {
+      title: "Mockup: Record Import",
+      tags: ["Mockups", "Pro"],
+      description:
+        "Spreadsheet rows travel along a dotted line and land as contact pills, one at a time.",
+      image: "/assets/images/showcase/blocks/record-import.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/record-import",
+    },
+    "sdk-install": {
+      title: "Mockup: SDK Install",
+      tags: ["Mockups", "Pro"],
+      description:
+        "One install command that retypes itself for npm, pnpm, yarn and bun, with a sliding switcher.",
+      image: "/assets/images/showcase/blocks/sdk-install.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/sdk-install",
+    },
+    "notify-stack": {
+      title: "Notification Stack",
+      tags: ["Interactions", "Pro"],
+      description:
+        "A collapsed stack of notifications that fans into a list on hover, with a clear that sweeps them away.",
+      image: "/assets/images/showcase/blocks/notify-stack.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/notify-stack",
+    },
+    "mode-picker": {
+      title: "Mode Picker",
+      tags: ["Interactions", "Pro"],
+      description:
+        "A segmented control for response mode with a sliding pill, a depth meter and a crossfading hint.",
+      image: "/assets/images/showcase/blocks/mode-picker.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/mode-picker",
+    },
+    "onboard-steps": {
+      title: "Mockup: Onboarding Steps",
+      tags: ["Mockups", "Pro"],
+      description:
+        "Onboarding pills that spin, tick and fill a dotted rail in the accent colour as each step completes.",
+      image: "/assets/images/showcase/blocks/onboard-steps.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/onboard-steps",
+    },
+    "activity-timeline": {
+      title: "Mockup: Activity Timeline",
+      tags: ["Mockups", "Pro"],
+      description:
+        "A live activity rail where new events drop in at the top as pills and older ones fade off the edge.",
+      image: "/assets/images/showcase/blocks/activity-timeline.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/activity-timeline",
+    },
+    "model-mesh": {
+      title: "Mockup: Model Mesh",
+      tags: ["Mockups", "Pro"],
+      description:
+        "A model router that lights one dotted route to the model best suited for each incoming prompt.",
+      image: "/assets/images/showcase/blocks/model-mesh.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/model-mesh",
+    },
+    "code-prompt": {
+      title: "Mockup: Code Prompt",
+      tags: ["Mockups", "Pro"],
+      description:
+        "An inline AI edit on a floating editor: a command pill types the request and the code is rewritten in place.",
+      image: "/assets/images/showcase/blocks/code-prompt.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/code-prompt",
+    },
+    "bot-reply": {
+      title: "Mockup: Bot Reply",
+      tags: ["Mockups", "Pro"],
+      description:
+        "A chat exchange where the bot thinks, streams its answer word by word and settles with its sources.",
+      image: "/assets/images/showcase/blocks/bot-reply.jpg",
+      imageClassName:
+        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      isPro: true,
+      proUrl: "/blocks/bot-reply",
+    },
     "storage-tank": {
       title: "Mockup: Storage Tank",
       tags: ["Mockups", "Pro"],
@@ -1313,6 +1524,56 @@ export const componentsData: ComponentsData = {
       imageClassName: "object-cover",
       isPro: true,
       proUrl: "/blocks/pricing-01",
+    },
+    "pricing-02": {
+      title: "Pricing Section 02",
+      tags: ["Pricing", "Pro"],
+      description:
+        "Single-card pricing with a Monthly ↔ Lifetime segmented pill toggle. Price cross-fades, button label swaps.",
+      image: "/assets/images/showcase/blocks/pricing-section-02.jpg",
+      imageClassName: "object-cover",
+      isPro: true,
+      proUrl: "/blocks/pricing-02",
+    },
+    "pricing-03": {
+      title: "Pricing Section 03",
+      tags: ["Pricing", "Pro"],
+      description:
+        "Three-tier plan grid with numbered rank labels and a brand-ringed featured middle plan.",
+      image: "/assets/images/showcase/blocks/pricing-section-03.jpg",
+      imageClassName: "object-cover",
+      isPro: true,
+      proUrl: "/blocks/pricing-03",
+    },
+    "pricing-04": {
+      title: "Pricing Section 04",
+      tags: ["Pricing", "Pro"],
+      description:
+        "Two-tier split card with a centered Monthly/Yearly toggle. Prices animate per-digit with a spring.",
+      image: "/assets/images/showcase/blocks/pricing-section-04.jpg",
+      imageClassName: "object-cover",
+      isPro: true,
+      proUrl: "/blocks/pricing-04",
+    },
+    "pricing-06": {
+      title: "Pricing Section 06",
+      tags: ["Pricing", "Pro"],
+      description:
+        "Two project-engagement tier cards with starting-at prices, a brand-ringed featured plan, and a shared customer quote card below.",
+      image: "/assets/images/showcase/blocks/pricing-section-06.jpg",
+      imageClassName: "object-cover",
+      isPro: true,
+      proUrl: "/blocks/pricing-06",
+    },
+    "pricing-07": {
+      title: "Pricing Section 07",
+      tags: ["Pricing", "Pro"],
+      description:
+        "Three-tier feature comparison table with a sticky header row, brand-tinted featured column, and check / value / dash cells.",
+      image: "/assets/images/showcase/blocks/pricing-section-07.jpg",
+      imageClassName: "object-cover",
+      isPro: true,
+      proUrl: "/blocks/pricing-07",
     },
   },
 };

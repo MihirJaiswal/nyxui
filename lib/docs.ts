@@ -96,6 +96,8 @@ interface CreateBaseMetadataOptions {
   image?: string;
   twitterCreator?: string;
   type?: "website" | "article";
+  /** Public URL of the raw-markdown version, exposed via `<link rel="alternate" type="text/markdown">`. */
+  markdown?: string;
 }
 
 /**
@@ -111,6 +113,7 @@ export function createBaseMetadata({
   image = "/assets/logos/nyx.webp",
   twitterCreator = "@mihir_jaiswal_",
   type = "website",
+  markdown,
 }: CreateBaseMetadataOptions): Metadata {
   return {
     title,
@@ -143,6 +146,15 @@ export function createBaseMetadata({
     },
     alternates: {
       canonical,
+      ...(markdown
+        ? {
+            // Signals to LLM crawlers that a clean-markdown version of this
+            // page is available at `markdown`. Mintlify, Anthropic, and
+            // Vercel docs all expose their docs this way; it's a non-trivial
+            // lift for citation quality in ChatGPT/Claude web search.
+            types: { "text/markdown": markdown },
+          }
+        : {}),
     },
   };
 }

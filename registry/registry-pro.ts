@@ -2206,6 +2206,91 @@ export const pro: Registry["items"] = [
     meta: { pro: true },
   },
   {
+    name: "pricing-02",
+    type: "registry:ui",
+    title: "Pricing Section 02",
+    description:
+      "Single-card pricing with a Monthly ↔ Lifetime segmented pill toggle. Price cross-fades, button label swaps, feature list stays stable.",
+    dependencies: ["motion", "lucide-react"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/pricing/pricing-02/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/pricing-02/index.tsx",
+      },
+    ],
+    meta: { pro: true },
+  },
+  {
+    name: "pricing-03",
+    type: "registry:ui",
+    title: "Pricing Section 03",
+    description:
+      "Three-tier plan grid with numbered rank labels, a brand-tinted outer ring on the featured middle plan, and inline check-marked feature lists.",
+    dependencies: ["next"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/pricing/pricing-03/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/pricing-03/index.tsx",
+      },
+    ],
+    meta: { pro: true },
+  },
+  {
+    name: "pricing-04",
+    type: "registry:ui",
+    title: "Pricing Section 04",
+    description:
+      "Two-tier split card with a centered Monthly/Yearly segmented toggle. Prices animate per-digit with a spring when the billing cadence changes.",
+    dependencies: ["motion"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/pricing/pricing-04/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/pricing-04/index.tsx",
+      },
+    ],
+    meta: { pro: true },
+  },
+  {
+    name: "pricing-06",
+    type: "registry:ui",
+    title: "Pricing Section 06",
+    description:
+      "Two project-engagement tier cards with starting-at prices, a brand-ringed featured plan, and a shared customer quote card below the plans.",
+    dependencies: [],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/pricing/pricing-06/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/pricing-06/index.tsx",
+      },
+    ],
+    meta: { pro: true },
+  },
+  {
+    name: "pricing-07",
+    type: "registry:ui",
+    title: "Pricing Section 07",
+    description:
+      "Three-tier feature comparison table with a sticky tier-header row, brand-tinted featured column that carries through every row, and check / value / dash per-cell indicators.",
+    dependencies: [],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/pricing/pricing-07/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/pricing-07/index.tsx",
+      },
+    ],
+    meta: { pro: true },
+  },
+  {
     name: "feature-section-06",
     type: "registry:ui",
     title: "Feature Section 06",
@@ -2418,5 +2503,213 @@ export const pro: Registry["items"] = [
       },
     ],
     meta: { pro: true },
+  },
+  {
+    name: "speed-gauge",
+    type: "registry:ui",
+    title: "Mockup: Speed Gauge",
+    description:
+      "A recessed latency dial whose fine ticks light up to the reading as the needle sweeps in.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/speed-gauge/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/speed-gauge/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "storage-gauge",
+    type: "registry:ui",
+    title: "Mockup: Storage Gauge",
+    description:
+      "Disk usage as a ring of capsules that light up one by one around a recessed hub.",
+    dependencies: ["motion"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/storage-gauge/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/storage-gauge/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "trend-lines",
+    type: "registry:ui",
+    title: "Mockup: Trend Lines",
+    description:
+      "This week drawn in the accent colour over last week dotted, with a crosshair and a reading pill.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/trend-lines/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/trend-lines/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "export-flow",
+    type: "registry:ui",
+    title: "Mockup: Export Flow",
+    description:
+      "One export fanning out to CSV, JSON and PDF, a pulse running down each dotted route as the file lands.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/export-flow/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/export-flow/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "record-import",
+    type: "registry:ui",
+    title: "Mockup: Record Import",
+    description:
+      "Spreadsheet rows travel along a dotted line and land as contact pills, one at a time.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/record-import/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/record-import/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "sdk-install",
+    type: "registry:ui",
+    title: "Mockup: SDK Install",
+    description:
+      "One install command that retypes itself for npm, pnpm, yarn and bun, with a sliding switcher.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/sdk-install/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/sdk-install/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "notify-stack",
+    type: "registry:ui",
+    title: "Notification Stack",
+    description:
+      "A collapsed stack of notifications that fans into a list on hover, with a clear that sweeps them away.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/interactions/notify-stack/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/notify-stack/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "mode-picker",
+    type: "registry:ui",
+    title: "Mode Picker",
+    description:
+      "A segmented control for response mode with a sliding pill, a depth meter and a crossfading hint.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/interactions/mode-picker/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/mode-picker/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "onboard-steps",
+    type: "registry:ui",
+    title: "Mockup: Onboarding Steps",
+    description:
+      "Onboarding pills that spin, tick and fill a dotted rail in the accent colour as each step completes.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/onboard-steps/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/onboard-steps/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "activity-timeline",
+    type: "registry:ui",
+    title: "Mockup: Activity Timeline",
+    description:
+      "A live activity rail where new events drop in at the top as pills and older ones fade off the edge.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/activity-timeline/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/activity-timeline/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "model-mesh",
+    type: "registry:ui",
+    title: "Mockup: Model Mesh",
+    description:
+      "A model router that lights one dotted route to the model best suited for each incoming prompt.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/model-mesh/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/model-mesh/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "code-prompt",
+    type: "registry:ui",
+    title: "Mockup: Code Prompt",
+    description:
+      "An inline AI edit on a floating editor: a command pill types the request and the code is rewritten in place.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/code-prompt/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/code-prompt/index.tsx",
+      },
+    ],
+  },
+  {
+    name: "bot-reply",
+    type: "registry:ui",
+    title: "Mockup: Bot Reply",
+    description:
+      "A chat exchange where the bot thinks, streams its answer word by word and settles with its sources.",
+    dependencies: ["motion"],
+    registryDependencies: ["scale-container"],
+    files: [
+      {
+        path: "registry/pro/blocks/mockups/bot-reply/index.tsx",
+        type: "registry:ui",
+        target: "components/pro/blocks/bot-reply/index.tsx",
+      },
+    ],
   },
 ];

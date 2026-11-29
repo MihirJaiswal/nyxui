@@ -1,7 +1,7 @@
 ---
 title: Music Player
 date: 2025-05-09
-description: A music player with morphing collapse animation, glass controls, real playback, and a queue.
+description: A music player with morphing collapse animation, audio-reactive visuals, a like burst, real playback, and a queue.
 author: nyxui
 published: true
 tags: ["Interactive", "Media", "Player"]
@@ -9,7 +9,7 @@ tags: ["Interactive", "Media", "Player"]
 
 <ComponentPreview name="music-player-demo" />
 
-Music Player is a fully functional audio player that collapses from an expanded player with artwork and queue into a compact pill, morphing between the two layouts with Framer Motion. It plays real audio files, tracks progress on a seekable bar, and manages a queue of tracks. The glassmorphic controls are props-driven. Built with React and Tailwind CSS. Use it for portfolio music demos, podcast landing pages, and anywhere a browser audio player needs to look designed rather than default.
+Music Player is a fully functional audio player that collapses from an expanded player with artwork and queue into a compact pill, morphing between the two layouts with Framer Motion. It plays real audio files, draws the track's waveform as the seek bar, moves its equalizer bars and a cover-coloured glow with the music, and crossfades between tracks in a queue. Liking a song pops the heart with a small burst. The glassmorphic controls are props-driven. Built with React and Tailwind CSS. Use it for portfolio music demos, podcast landing pages, and anywhere a browser audio player needs to look designed rather than default.
 
 ## Installation
 
@@ -124,6 +124,27 @@ export function AdvancedPlayer() {
 
 The player morphs between a compact pill bar and the full immersive card. The collapse button is in the top-left corner of the expanded card; click the thumbnail or title in the collapsed bar to expand again.
 
+### Like Burst
+
+Liking a song pops the heart in on a bouncy spring, a ring expands behind it, and seven pairs of coloured dots fly out. Unliking eases it back. The burst is skipped when the user prefers reduced motion.
+
+### Audio-Reactive Visuals
+
+With a same-origin `url`, the player reads the audio through the Web Audio API:
+
+- the seek bar is the track's waveform, decoded once and cached; drag anywhere on it to seek
+- the equalizer bars next to the title move with the music
+- a glow in the cover's colour pulses with the beat while it plays
+- skipping fades the audio out and back in, and the cover slides in from the side you skipped to
+
+Unless you pass `accentColor`, the accent is the cover's dominant colour. Remote artwork needs CORS headers for its colour to be read; without them the accent falls back to the theme's foreground.
+
+Cross-origin audio is left alone, because routing a file without CORS through Web Audio silences it: it plays as a plain `<audio>` would, with the animated CSS bars and a flat waveform.
+
+### Volume
+
+The volume button opens a vertical slider. It closes on a click outside, on Escape, when the player collapses, and by itself 2.5s after it was last used (never mid-drag or while the pointer is on it).
+
 ### Keyboard Shortcuts
 
 Shortcuts are active while the player has focus (click it or Tab to it).
@@ -150,10 +171,6 @@ interface Track {
 }
 ```
 
-## Props
-
-### MusicPlayer
-
 ### Track Fields
 
 | Field      | Type     | Required | Description                                     |
@@ -170,17 +187,17 @@ interface Track {
 
 ### MusicPlayer
 
-| Prop             | Type                                    | Default               | Description                                                                               |
-| ---------------- | --------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
-| `currentTrack`   | `Track`                                 | `undefined`           | Current track object containing metadata (falls back to internal default if not provided) |
-| `queue`          | `Track[]`                               | `[]`                  | Array of tracks in the playlist queue                                                     |
-| `currentIndex`   | `number`                                | `0`                   | Index of the current track in the queue                                                   |
-| `className`      | `string`                                | `""`                  | Additional CSS classes to apply to the component                                          |
-| `autoPlay`       | `boolean`                               | `false`               | Whether to start playback automatically                                                   |
-| `showEqualizer`  | `boolean`                               | `true`                | Show animated equalizer bars next to the track title                                      |
-| `accentColor`    | `string`                                | `"var(--foreground)"` | Accent color for active playing waveform, toggle indicators, and active queue row         |
-| `onPlayPause`    | `(isPlaying: boolean) => void`          | `undefined`           | Callback triggered when play/pause is toggled                                             |
-| `onTimeChange`   | `(time: number) => void`                | `undefined`           | Callback triggered when playback time changes                                             |
-| `onTrackEnd`     | `() => void`                            | `undefined`           | Callback triggered when track playback ends                                               |
-| `onTrackChange`  | `(track: Track, index: number) => void` | `undefined`           | Callback triggered when track changes (next/previous)                                     |
-| `onVolumeChange` | `(volume: number) => void`              | `undefined`           | Callback triggered when volume changes                                                    |
+| Prop             | Type                                    | Default      | Description                                                                                                                                                         |
+| ---------------- | --------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `currentTrack`   | `Track`                                 | `undefined`  | Current track object containing metadata (falls back to internal default if not provided)                                                                           |
+| `queue`          | `Track[]`                               | `[]`         | Array of tracks in the playlist queue                                                                                                                               |
+| `currentIndex`   | `number`                                | `0`          | Index of the current track in the queue                                                                                                                             |
+| `className`      | `string`                                | `""`         | Additional CSS classes to apply to the component                                                                                                                    |
+| `autoPlay`       | `boolean`                               | `false`      | Whether to start playback automatically                                                                                                                             |
+| `showEqualizer`  | `boolean`                               | `true`       | Show animated equalizer bars next to the track title                                                                                                                |
+| `accentColor`    | `string`                                | cover colour | Accent color for the played waveform, equalizer bars, toggle indicators, and active queue row. Unset, it's taken from the artwork (theme foreground until it loads) |
+| `onPlayPause`    | `(isPlaying: boolean) => void`          | `undefined`  | Callback triggered when play/pause is toggled                                                                                                                       |
+| `onTimeChange`   | `(time: number) => void`                | `undefined`  | Callback triggered when playback time changes                                                                                                                       |
+| `onTrackEnd`     | `() => void`                            | `undefined`  | Callback triggered when track playback ends                                                                                                                         |
+| `onTrackChange`  | `(track: Track, index: number) => void` | `undefined`  | Callback triggered when track changes (next/previous)                                                                                                               |
+| `onVolumeChange` | `(volume: number) => void`              | `undefined`  | Callback triggered when volume changes                                                                                                                              |

@@ -58,6 +58,7 @@ export async function generateMetadata({
       image: absoluteUrl(`/api/og?type=templates&slug=${templateName}`),
       twitterCreator: "@nuvyx_ui",
       type: "article",
+      markdown: absoluteUrl(itemHref("templates", templateName) + ".md"),
     }),
     authors: [{ name: "Mihir Jaiswal", url: externalLinks.twitter }],
     creator: "Nyx UI",
@@ -119,6 +120,8 @@ export default async function TemplatePage({ params }: SlugPageProps) {
           description={template.description}
           tags={template.tags}
           links={template.links}
+          author={template.author}
+          date={template.date}
           linkLabels={{ doc: "Live Demo", api: "Source Code" }}
           primaryDocLink
         />

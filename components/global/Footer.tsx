@@ -67,6 +67,7 @@ const LINK_GROUPS: { title: string; links: FooterLink[] }[] = [
       { label: "Documentation", href: siteLinks.docs },
       { label: "Pro", href: "/pro" },
       { label: "Design Engineering", href: "/design-engineering" },
+      { label: "Sponsor", href: siteLinks.sponsor },
     ],
   },
   {

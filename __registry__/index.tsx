@@ -699,6 +699,142 @@ export const Index: Record<string, RegistryEntry> = {
     }),
     meta: undefined,
   },
+  "magnetic-button": {
+    name: "magnetic-button",
+    description:
+      "A button whose surface is pulled toward the cursor while hovering, with a secondary parallax on its inner label/icon.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/magnetic-button.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/magnetic-button"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "magnetic-button") };
+    }),
+    meta: undefined,
+  },
+  "encrypt-text": {
+    name: "encrypt-text",
+    description:
+      "Letters scramble through a pool of random characters before settling on the target text, one character at a time. Triggers on mount, hover, scroll into view, or manually.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/encrypt-text.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/encrypt-text"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "encrypt-text") };
+    }),
+    meta: undefined,
+  },
+  "orbit-loader": {
+    name: "orbit-loader",
+    description:
+      "A compact loader made of nested orbit rings; each spins at a different speed and starting phase so the dots never align. Pure CSS, zero JS runtime.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/orbit-loader.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/orbit-loader"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "orbit-loader") };
+    }),
+    meta: undefined,
+  },
+  "scroll-image-trail": {
+    name: "scroll-image-trail",
+    description:
+      "Drops a trail of image clones behind the cursor as it moves across the wrapped area. Each image fades out after a short lifetime; a cap keeps the total count bounded.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/scroll-image-trail.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/scroll-image-trail"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "scroll-image-trail") };
+    }),
+    meta: undefined,
+  },
+  "ripple-pond": {
+    name: "ripple-pond",
+    description:
+      "A procedural 2-D wave canvas. Clicks and optional hover inject amplitude at the cursor; waves propagate and interfere until they decay.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/ripple-pond.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import("@/registry/ui/ripple-pond")) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "ripple-pond") };
+    }),
+    meta: undefined,
+  },
+  "audio-waveform": {
+    name: "audio-waveform",
+    description:
+      "A live visualiser for an HTML audio source. Uses WebAudio's AnalyserNode to drive canvas bars or a continuous waveform line; exposes a ref handle with play/pause/seek.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/audio-waveform.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/audio-waveform"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "audio-waveform") };
+    }),
+    meta: undefined,
+  },
+  "card-stack": {
+    name: "card-stack",
+    description:
+      "A Tinder-style stack of draggable cards. The top card flicks left or right past a threshold and fires onSwipe; below it, two more are shown scaled and offset for depth.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/card-stack.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import("@/registry/ui/card-stack")) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "card-stack") };
+    }),
+    meta: undefined,
+  },
   "ascii-text-demo": {
     name: "ascii-text-demo",
     description:
@@ -1743,6 +1879,141 @@ export const Index: Record<string, RegistryEntry> = {
         "@/registry/example/shuffle-loader-demo"
       )) as RegistryModule;
       return { default: pickRegistryComponent(mod, "shuffle-loader-demo") };
+    }),
+    meta: undefined,
+  },
+  "magnetic-button-demo": {
+    name: "magnetic-button-demo",
+    description: "Example showing a Magnetic Button that tracks the cursor.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/magnetic-button.json"],
+    files: [
+      {
+        path: "registry/example/magnetic-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/magnetic-button-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "magnetic-button-demo") };
+    }),
+    meta: undefined,
+  },
+  "encrypt-text-demo": {
+    name: "encrypt-text-demo",
+    description: "A rotating tagline that scrambles into place on each change.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/encrypt-text.json"],
+    files: [
+      {
+        path: "registry/example/encrypt-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/encrypt-text-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "encrypt-text-demo") };
+    }),
+    meta: undefined,
+  },
+  "orbit-loader-demo": {
+    name: "orbit-loader-demo",
+    description: "Three Orbit Loaders at different sizes and ring counts.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/orbit-loader.json"],
+    files: [
+      {
+        path: "registry/example/orbit-loader-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/orbit-loader-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "orbit-loader-demo") };
+    }),
+    meta: undefined,
+  },
+  "scroll-image-trail-demo": {
+    name: "scroll-image-trail-demo",
+    description: "A hover area that drops a trail of images behind the cursor.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/scroll-image-trail.json"],
+    files: [
+      {
+        path: "registry/example/scroll-image-trail-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/scroll-image-trail-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "scroll-image-trail-demo") };
+    }),
+    meta: undefined,
+  },
+  "ripple-pond-demo": {
+    name: "ripple-pond-demo",
+    description: "An interactive wave simulation surface.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/ripple-pond.json"],
+    files: [
+      {
+        path: "registry/example/ripple-pond-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/ripple-pond-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "ripple-pond-demo") };
+    }),
+    meta: undefined,
+  },
+  "audio-waveform-demo": {
+    name: "audio-waveform-demo",
+    description:
+      "A compact audio player with a play/pause button and a live AnalyserNode visualiser.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/audio-waveform.json"],
+    files: [
+      {
+        path: "registry/example/audio-waveform-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/audio-waveform-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "audio-waveform-demo") };
+    }),
+    meta: undefined,
+  },
+  "card-stack-demo": {
+    name: "card-stack-demo",
+    description:
+      "A stack of quote cards you can drag and flick off; resets when empty.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/card-stack.json"],
+    files: [
+      {
+        path: "registry/example/card-stack-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/card-stack-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "card-stack-demo") };
     }),
     meta: undefined,
   },

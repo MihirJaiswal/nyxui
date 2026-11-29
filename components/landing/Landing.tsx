@@ -4,6 +4,7 @@ import { LandingHeroIntro } from "./hero/LandingHeroIntro";
 import { ComponentCompass } from "./hero/ComponentCompass";
 import { LandingFeatureGrid } from "./hero/LandingFeatureGrid";
 import { LandingActions } from "./hero/LandingActions";
+import { PoweredByStrip } from "./sponsor/PoweredByStrip";
 
 interface LandingHeroProps {
   components: LandingComponent[];
@@ -23,6 +24,9 @@ export function Landing({ components }: LandingHeroProps): React.ReactElement {
         </div>
         <LandingActions />
         <LandingFeatureGrid />
+        <div className="border-b border-border/60 px-6 py-4 sm:px-10">
+          <PoweredByStrip />
+        </div>
       </div>
     </section>
   );

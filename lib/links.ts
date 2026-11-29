@@ -10,6 +10,7 @@ export const siteLinks = {
   category: "/category",
   playground: "/playground",
   pro: "/pro",
+  sponsor: "/sponsor",
 } as const;
 
 export const externalLinks = {

@@ -27,6 +27,8 @@ export default function MusicPlayerCardsDemo() {
   return (
     <div className="flex flex-col items-center w-full relative">
       <div className="flex flex-col w-full max-w-sm">
+        {/* Like a song for the heart's burst. The bars, waveform and glow read
+            the audio, and the accent comes from each cover. */}
         <MusicPlayer
           currentTrack={queue[0]}
           queue={queue}

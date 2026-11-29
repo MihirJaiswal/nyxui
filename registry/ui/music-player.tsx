@@ -7,7 +7,12 @@ import React, {
   useMemo,
   useCallback,
 } from "react";
-import { motion, AnimatePresence, MotionConfig } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+  useReducedMotion,
+} from "motion/react";
 import {
   Play,
   Pause,
@@ -51,10 +56,11 @@ export interface MusicPlayerProps {
   autoPlay?: boolean;
   showEqualizer?: boolean;
   /**
-   * Color used for "active" states — playing waveform, shuffle/repeat/queue
-   * toggles, active queue row. Defaults to the theme's foreground color so it
-   * stays legible in both light and dark mode. Pass a hex/hsl value (e.g. a
-   * neon accent) to brand it.
+   * Color used for "active" states — the played part of the waveform, the
+   * equalizer bars, shuffle/repeat/queue toggles and the active queue row.
+   * Left unset, it is taken from the current track's artwork (falling back to
+   * the theme's foreground color until the artwork loads, or if it can't be
+   * read). Pass a hex/hsl value (e.g. a neon accent) to brand it.
    */
   accentColor?: string;
   onPlayPause?: (isPlaying: boolean) => void;
@@ -125,6 +131,512 @@ const formatTime = (s: number) => {
   return `${m}:${sec < 10 ? "0" + sec : sec}`;
 };
 
+/** The cover slides out the way you skipped, and the next slides in behind it. */
+const coverSlide = {
+  enter: (d: number) => ({ x: `${d * 100}%`, opacity: 0.4 }),
+  center: { x: "0%", opacity: 1 },
+  exit: (d: number) => ({ x: `${d * -100}%`, opacity: 0.4 }),
+};
+const coverSlideTransition = {
+  duration: 0.45,
+  ease: [0.22, 1, 0.36, 1] as const,
+};
+// The audio fades out before a track change and back in after it (seconds).
+const FADE_OUT = 0.28;
+const FADE_IN = 0.38;
+
+type RGB = [number, number, number];
+
+/**
+ * Web Audio can only read a cross-origin file the server allows with CORS;
+ * routed through an AudioContext without it, the track goes silent. So the
+ * audio-reactive parts (live bars, glow, crossfades) only switch on for
+ * same-origin audio. Anything else plays exactly as a plain <audio> would.
+ */
+const isSameOrigin = (url: string) => {
+  try {
+    return new URL(url, window.location.href).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+};
+
+const peakCache = new Map<string, Promise<number[]>>();
+
+/**
+ * The track's waveform: the file is fetched and decoded once, split into
+ * `bins` slices, and each slice's loudest sample kept (0 to 1). Resolves to
+ * [] if the file can't be fetched or decoded, which draws a flat waveform.
+ */
+function loadPeaks(url: string, bins = 96): Promise<number[]> {
+  const key = `${url}#${bins}`;
+  let p = peakCache.get(key);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => r.arrayBuffer())
+      .then((buf) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(buf))
+      .then((audio) => {
+        const data = audio.getChannelData(0);
+        const step = Math.floor(data.length / bins);
+        const peaks: number[] = [];
+        for (let i = 0; i < bins; i++) {
+          let max = 0;
+          for (let j = i * step; j < (i + 1) * step; j += 16)
+            max = Math.max(max, Math.abs(data[j]));
+          peaks.push(max);
+        }
+        const top = Math.max(...peaks) || 1;
+        return peaks.map((v) => v / top);
+      })
+      .catch(() => []);
+    peakCache.set(key, p);
+  }
+  return p;
+}
+
+const colourCache = new Map<string, Promise<RGB | null>>();
+
+/**
+ * The artwork's dominant colour. The image is shrunk to 24×24, its pixels
+ * sorted into twelve hue buckets weighted by how vivid they are (greys and
+ * near-black or near-white count for nothing), and the heaviest bucket's
+ * average lifted until it reads on a dark card. Resolves to null if the image
+ * has no vivid colour or can't be read (e.g. a remote image without CORS).
+ */
+function colourOf(src: string): Promise<RGB | null> {
+  let p = colourCache.get(src);
+  if (!p) {
+    p = new Promise<RGB | null>((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = c.height = 24;
+          const ctx = c.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return resolve(null);
+          ctx.drawImage(img, 0, 0, 24, 24);
+          const px = ctx.getImageData(0, 0, 24, 24).data;
+          const buckets = Array.from({ length: 12 }, () => ({
+            w: 0,
+            r: 0,
+            g: 0,
+            b: 0,
+          }));
+          for (let i = 0; i < px.length; i += 4) {
+            const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const sat = max ? (max - min) / max : 0;
+            const val = max / 255;
+            const w = val > 0.12 && val < 0.97 ? sat * sat * val : 0;
+            if (!w) continue;
+            const d = max - min || 1;
+            const h =
+              max === r
+                ? ((g - b) / d) % 6
+                : max === g
+                  ? (b - r) / d + 2
+                  : (r - g) / d + 4;
+            const k =
+              buckets[Math.floor((((h * 60 + 360) % 360) / 360) * 12) % 12];
+            k.w += w;
+            k.r += r * w;
+            k.g += g * w;
+            k.b += b * w;
+          }
+          const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
+          if (!best.w) return resolve(null);
+          let rgb: RGB = [best.r / best.w, best.g / best.w, best.b / best.w];
+          const lum =
+            (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+          if (lum < 0.45) {
+            const f = 0.45 / Math.max(lum, 0.05);
+            rgb = rgb.map((v) => Math.min(255, v * f)) as RGB;
+          }
+          resolve(rgb.map(Math.round) as RGB);
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+    colourCache.set(src, p);
+  }
+  return p;
+}
+
+/**
+ * Bars that move with the music: each frame reads the analyser's frequency
+ * bins, groups them on a log scale (so the bass doesn't take every bar), and
+ * eases each bar towards its new height, quickly up and slowly down.
+ */
+const Spectrum = ({
+  analyser,
+  playing,
+  bars = 4,
+  height = 12,
+  color,
+  className = "w-[14px]",
+}: {
+  analyser: AnalyserNode;
+  playing: boolean;
+  bars?: number;
+  height?: number;
+  color: string;
+  className?: string;
+}) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    // A canvas can't paint with a CSS variable, so read the resolved colour
+    // back from the canvas element's own `color`.
+    const fill = getComputedStyle(canvas).color;
+    const dpr = window.devicePixelRatio || 1;
+    const levels = new Float32Array(bars);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    let raf = 0;
+    const draw = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      // Not laid out yet: try again next frame.
+      if (w < bars * 2 || h <= 0) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      if (playing) analyser.getByteFrequencyData(data);
+      const gap = bars > 6 ? 2 : 1.5;
+      const bw = (w - gap * (bars - 1)) / bars;
+      for (let i = 0; i < bars; i++) {
+        let target = 0.12;
+        if (playing) {
+          const n = data.length * 0.7;
+          const a = Math.floor(Math.pow(n, i / bars));
+          const b = Math.max(a + 1, Math.floor(Math.pow(n, (i + 1) / bars)));
+          let sum = 0;
+          for (let j = a; j < b; j++) sum += data[j];
+          target = Math.max(0.12, sum / (b - a) / 255);
+        }
+        levels[i] += (target - levels[i]) * (target > levels[i] ? 0.5 : 0.12);
+        const bh = Math.max(2, levels[i] * h);
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.roundRect(
+          i * (bw + gap),
+          h - bh,
+          bw,
+          bh,
+          Math.max(0, Math.min(1.5, bw / 2)),
+        );
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [analyser, playing, bars, color]);
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className={cn("block", className)}
+      style={{ height, color }}
+    />
+  );
+};
+
+/** Live bars when the audio can be read, the animated CSS bars otherwise. */
+const Equalizer = ({
+  analyser,
+  playing,
+  color,
+  height,
+}: {
+  analyser: AnalyserNode | null;
+  playing: boolean;
+  color: string;
+  height: number;
+}) =>
+  analyser ? (
+    <Spectrum
+      analyser={analyser}
+      playing={playing}
+      height={height}
+      color={color}
+    />
+  ) : (
+    <WaveBars playing={playing} color={color} height={height} />
+  );
+
+/**
+ * The track's waveform as the seek bar: the played part in the accent, drag
+ * anywhere to seek. Before the waveform loads (or in simulated mode) it shows
+ * a flat row of bars.
+ */
+const Waveform = ({
+  peaks,
+  progress,
+  color,
+  height = 26,
+  onSeek,
+  onScrub,
+  valueMax,
+  valueNow,
+  valueText,
+}: {
+  peaks: number[];
+  progress: number;
+  color: string;
+  height?: number;
+  onSeek: (p: number) => void;
+  onScrub: (p: number | null) => void;
+  valueMax: number;
+  valueNow: number;
+  valueText: string;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const at = (x: number) => {
+    const r = ref.current!.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (x - r.left) / r.width));
+  };
+  const n = peaks.length || 96;
+  return (
+    // ←/→ seeking comes from the player's own keyboard shortcuts.
+    <div
+      ref={ref}
+      role="slider"
+      tabIndex={0}
+      aria-label="Seek"
+      aria-valuemin={0}
+      aria-valuemax={valueMax}
+      aria-valuenow={valueNow}
+      aria-valuetext={valueText}
+      onPointerDown={(e) => {
+        dragging.current = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        onSeek(at(e.clientX));
+      }}
+      onPointerMove={(e) => {
+        onScrub(at(e.clientX));
+        if (dragging.current) onSeek(at(e.clientX));
+      }}
+      onPointerUp={() => (dragging.current = false)}
+      onPointerCancel={() => (dragging.current = false)}
+      onPointerLeave={() => !dragging.current && onScrub(null)}
+      className="relative flex w-full cursor-pointer touch-none items-center gap-[2px] outline-none"
+      style={{ height }}
+    >
+      {Array.from({ length: n }, (_, i) => {
+        const v = peaks.length ? peaks[i] : 0.12;
+        const played = (i + 0.5) / n <= progress;
+        return (
+          <span
+            key={i}
+            className="flex-1 rounded-full transition-[height] duration-300"
+            style={{
+              height: `${Math.max(10, v * 100)}%`,
+              backgroundColor: played
+                ? color
+                : "color-mix(in oklab, var(--foreground) 16%, transparent)",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
+/** The bass right now: the lowest eight frequency bands, averaged, 0 to 1. */
+const readBass = (analyser: AnalyserNode, data: Uint8Array<ArrayBuffer>) => {
+  analyser.getByteFrequencyData(data);
+  let sum = 0;
+  for (let i = 0; i < 8; i++) sum += data[i];
+  return sum / 8 / 255;
+};
+
+/**
+ * A glow in the cover's colour that only shows while music plays, and moves
+ * with its beat. Loudness alone won't do: a bass-heavy track is loud all the
+ * time, and the glow would sit at full. So it keeps a slow running average of
+ * the bass and reacts to how far each moment rises above it, the hits. The
+ * level rises fast and falls slowly; paused, it fades away and stops drawing.
+ */
+const MusicGlow = ({
+  analyser,
+  playing,
+  rgb,
+}: {
+  analyser: AnalyserNode | null;
+  playing: boolean;
+  rgb: RGB | null;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const level = useRef(0);
+  const average = useRef(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !rgb || !analyser) return;
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    let raf = 0;
+    const draw = () => {
+      let target = 0;
+      if (playing) {
+        const bass = readBass(analyser, data);
+        average.current += (bass - average.current) * 0.02;
+        const hit = Math.max(0, Math.min(1, (bass - average.current) * 5));
+        target = 0.3 + 0.7 * hit; // a low glow while playing, swelling on each hit
+      }
+      level.current +=
+        (target - level.current) * (target > level.current ? 0.3 : 0.06);
+      const v = level.current;
+      el.style.opacity = String(Math.min(0.7, v));
+      el.style.background = `radial-gradient(${60 + v * 20}% ${30 + v * 18}% at 50% 100%, rgb(${rgb.join(" ")} / ${0.08 + v * 0.18}), transparent 75%)`;
+      // Keep drawing while playing, or until the glow has faded out.
+      if (playing || v > 0.005) raf = requestAnimationFrame(draw);
+      else el.style.opacity = "0";
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [analyser, playing, rgb]);
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+      style={{ opacity: 0 }}
+    />
+  );
+};
+
+const LIKE_BURST_PAIRS = 7;
+const LIKE_BURST_COLORS = [
+  "#f43f5e",
+  "#fb7185",
+  "#f59e0b",
+  "#a78bfa",
+  "#38bdf8",
+  "#34d399",
+  "#f472b6",
+];
+
+/**
+ * A heart that celebrates being liked: it pops in from small on a bouncy
+ * spring, a ring expands behind it and thins out, and seven pairs of dots fly
+ * out in a circle. Unliking just eases it back. The burst only plays on the
+ * change to liked, never on mount, and never under reduced motion.
+ */
+const LikeHeart = ({ liked, size = 14 }: { liked: boolean; size?: number }) => {
+  const reduce = useReducedMotion();
+  const [burst, setBurst] = useState(0);
+  const was = useRef(liked);
+  useEffect(() => {
+    if (liked && !was.current && !reduce) setBurst((b) => b + 1);
+    was.current = liked;
+  }, [liked, reduce]);
+
+  return (
+    <span
+      className="relative flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
+      {/* Its own presence: the heart sits under the player's AnimatePresence
+          with initial={false}, which Motion passes down to anything that
+          mounts inside it later, so the burst would start at its end and never
+          be seen. A fresh AnimatePresence here resets that. */}
+      <AnimatePresence>
+        {burst > 0 && (
+          <span
+            key={burst}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            {/* the ring */}
+            <motion.span
+              className="absolute rounded-full border-solid"
+              style={{
+                width: size * 2,
+                height: size * 2,
+                borderColor: "#f43f5e",
+              }}
+              initial={{ scale: 0.2, opacity: 1, borderWidth: size * 0.5 }}
+              animate={{ scale: 1.4, opacity: 0, borderWidth: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            />
+            {/* the dots: a big one and a small one at each angle */}
+            {Array.from({ length: LIKE_BURST_PAIRS }, (_, i) => {
+              const a = (i / LIKE_BURST_PAIRS) * Math.PI * 2 - Math.PI / 2;
+              return [0, 1].map((k) => {
+                const angle = a + (k ? 0.32 : 0);
+                const r = size * (k ? 1.35 : 1.6);
+                const d = Math.max(2, size * (k ? 0.2 : 0.28));
+                return (
+                  <motion.span
+                    key={`${i}-${k}`}
+                    className="absolute rounded-full"
+                    style={{
+                      width: d,
+                      height: d,
+                      background:
+                        LIKE_BURST_COLORS[
+                          (i + k * 3) % LIKE_BURST_COLORS.length
+                        ],
+                    }}
+                    initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                    animate={{
+                      x: Math.cos(angle) * r,
+                      y: Math.sin(angle) * r,
+                      scale: [0, 1, 0.4],
+                      opacity: [1, 1, 0],
+                    }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.12,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  />
+                );
+              });
+            })}
+          </span>
+        )}
+      </AnimatePresence>
+      {/* The heart, in a presence of its own: popLayout lifts the old heart
+          out of the layout the moment it's swapped, so two never sit side by
+          side. */}
+      <AnimatePresence mode="popLayout">
+        <motion.span
+          key={liked ? `on-${burst}` : "off"}
+          className="relative block"
+          initial={liked && !reduce ? { scale: 0.2 } : { scale: 0.85 }}
+          animate={{ scale: 1 }}
+          transition={
+            liked
+              ? { type: "spring", stiffness: 520, damping: 11, delay: 0.08 }
+              : { duration: 0.18 }
+          }
+        >
+          <Heart
+            className={
+              liked ? "fill-rose-500 text-rose-500" : "text-foreground"
+            }
+            style={{ width: size, height: size }}
+          />
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
+
 export const MusicPlayer = ({
   currentTrack,
   queue = [],
@@ -132,7 +644,7 @@ export const MusicPlayer = ({
   className = "",
   autoPlay = false,
   showEqualizer = true,
-  accentColor = "var(--foreground)",
+  accentColor,
   onPlayPause,
   onTimeChange,
   onTrackEnd,
@@ -153,13 +665,33 @@ export const MusicPlayer = ({
   const [hoverTime, setHoverTime] = useState<number | null>(null);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(currentIndex);
-  const progressRef = useRef<HTMLDivElement>(null);
+  // The audio graph, the waveform, the cover's colour and which way we skipped.
+  const graphRef = useRef<{
+    el: HTMLAudioElement;
+    ctx: AudioContext;
+    gain: GainNode;
+  } | null>(null);
+  const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
+  const [peaks, setPeaks] = useState<number[]>([]);
+  const [coverRgb, setCoverRgb] = useState<RGB | null>(null);
+  const [direction, setDirection] = useState(1);
+  // The current state's height, so the player's own height can ease between
+  // the pill and the card.
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [shellHeight, setShellHeight] = useState<number | "auto">("auto");
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setShellHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isCollapsed, mounted]);
   const volumeRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const simTimeRef = useRef(0);
-  const isDraggingProgressRef = useRef(false);
   const isDraggingVolumeRef = useRef(false);
+  const isHoveringVolumeRef = useRef(false);
 
   const track =
     queue.length > 0
@@ -181,6 +713,62 @@ export const MusicPlayer = ({
     document.head.appendChild(style);
   }, []);
 
+  // The waveform and the cover's colour for the current track.
+  useEffect(() => {
+    let live = true;
+    if (track.url && isSameOrigin(track.url))
+      loadPeaks(track.url).then((p) => live && setPeaks(p));
+    else setPeaks([]);
+    colourOf(track.artwork).then((c) => live && setCoverRgb(c));
+    return () => {
+      live = false;
+    };
+  }, [track.url, track.artwork]);
+
+  // element → gain (for fades) → analyser → speakers, built on the first play,
+  // since browsers only start audio after a gesture. Same-origin audio only:
+  // see isSameOrigin.
+  const ensureGraph = useCallback(() => {
+    const el = audioRef.current;
+    if (!el || !el.currentSrc || !isSameOrigin(el.currentSrc)) return null;
+    if (graphRef.current?.el === el) return graphRef.current;
+    // The <audio> element was replaced (a track without a url came between):
+    // drop the old graph and build one for the new element.
+    graphRef.current?.ctx.close().catch(() => {});
+    try {
+      const ctx = new AudioContext();
+      const source = ctx.createMediaElementSource(el);
+      const gain = ctx.createGain();
+      const an = ctx.createAnalyser();
+      an.fftSize = 256;
+      an.smoothingTimeConstant = 0.78;
+      source.connect(gain).connect(an).connect(ctx.destination);
+      graphRef.current = { el, ctx, gain };
+      setAnalyser(an);
+    } catch {
+      graphRef.current = null;
+      setAnalyser(null);
+    }
+    return graphRef.current;
+  }, []);
+
+  // Close the audio graph with the player.
+  useEffect(
+    () => () => {
+      graphRef.current?.ctx.close().catch(() => {});
+    },
+    [],
+  );
+
+  const fadeTo = (value: number, seconds: number) => {
+    const g = graphRef.current;
+    if (!g) return;
+    const now = g.ctx.currentTime;
+    g.gain.gain.cancelScheduledValues(now);
+    g.gain.gain.setValueAtTime(g.gain.gain.value, now);
+    g.gain.gain.linearRampToValueAtTime(value, now + seconds);
+  };
+
   const hasAudio = !!track.url;
   const audioUrl = track.url;
 
@@ -188,6 +776,8 @@ export const MusicPlayer = ({
     const audio = audioRef.current;
     if (audio && track.url) {
       if (audio.paused) {
+        const g = ensureGraph();
+        if (g?.ctx.state === "suspended") g.ctx.resume();
         audio.play().catch(() => {});
         setIsPlaying(true);
         onPlayPause?.(true);
@@ -202,7 +792,7 @@ export const MusicPlayer = ({
         return !p;
       });
     }
-  }, [onPlayPause, track.url]);
+  }, [onPlayPause, track.url, ensureGraph]);
 
   const resetTime = useCallback(() => {
     simTimeRef.current = 0;
@@ -221,6 +811,7 @@ export const MusicPlayer = ({
     }
     if (repeatMode === "all" || activeIndex < queue.length - 1) {
       const next = activeIndex + 1 >= queue.length ? 0 : activeIndex + 1;
+      setDirection(1);
       setActiveIndex(next);
       resetTime();
       onTrackChange?.(queue[next], next);
@@ -358,42 +949,12 @@ export const MusicPlayer = ({
     return () => clearInterval(interval);
   }, [isPlaying, hasAudio, track.duration, onTimeChange, handleTrackEnd]);
 
-  const seekTo = useCallback(
-    (clientX: number) => {
-      if (!progressRef.current) return;
-      const { left, width } = progressRef.current.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (clientX - left) / width));
-      const t = Math.floor(track.duration * pct);
-      simTimeRef.current = t;
-      setCurrentTime(t);
-      if (audioRef.current && track.url) {
-        audioRef.current.currentTime = t;
-      }
-      onTimeChange?.(t);
-    },
-    [track.duration, track.url, onTimeChange],
-  );
-
-  // Pointer events (not click/mousemove) so scrubbing works with mouse,
-  // touch, and pen alike, and so the thumb can actually be dragged instead
-  // of only jumping to click position.
-  const handleProgressPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingProgressRef.current = true;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    seekTo(e.clientX);
-  };
-
-  const handleProgressPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!progressRef.current) return;
-    const { left, width } = progressRef.current.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - left) / width));
-    setHoverTime(Math.floor(track.duration * pct));
-    if (isDraggingProgressRef.current) seekTo(e.clientX);
-  };
-
-  const handleProgressPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingProgressRef.current = false;
-    e.currentTarget.releasePointerCapture(e.pointerId);
+  const seekFraction = (pct: number) => {
+    const t = Math.floor(track.duration * pct);
+    simTimeRef.current = t;
+    setCurrentTime(t);
+    if (audioRef.current && track.url) audioRef.current.currentTime = t;
+    onTimeChange?.(t);
   };
 
   const toggleMute = () => {
@@ -431,9 +992,50 @@ export const MusicPlayer = ({
     e.currentTarget.releasePointerCapture(e.pointerId);
   };
 
+  // The volume popover closes by itself 2.5s after it was last touched, never
+  // mid-drag or while the pointer is on it. (The Popover already closes on a
+  // click outside and on Escape.)
+  useEffect(() => {
+    if (!showVolumeSlider) return;
+    let timer = 0;
+    const arm = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (isDraggingVolumeRef.current || isHoveringVolumeRef.current) arm();
+        else setShowVolumeSlider(false);
+      }, 2500);
+    };
+    arm();
+    return () => window.clearTimeout(timer);
+    // re-armed whenever the volume or mute changes, so using it keeps it open
+  }, [showVolumeSlider, volume, isMuted]);
+
+  // Collapsing the player closes it too.
+  useEffect(() => {
+    if (isCollapsed) setShowVolumeSlider(false);
+  }, [isCollapsed]);
+
   const toggleRepeat = () => {
     const modes: ("off" | "all" | "one")[] = ["off", "all", "one"];
     setRepeatMode(modes[(modes.indexOf(repeatMode) + 1) % modes.length]);
+  };
+
+  /** Fade out, swap the source while it's silent, fade back in. */
+  const changeTrack = (next: number, dir: number) => {
+    setDirection(dir);
+    const swap = () => {
+      setActiveIndex(next);
+      resetTime();
+      onTrackChange?.(queue[next], next);
+    };
+    const audio = audioRef.current;
+    if (graphRef.current && audio && !audio.paused) {
+      fadeTo(0, FADE_OUT);
+      window.setTimeout(() => {
+        swap();
+        fadeTo(1, FADE_IN);
+      }, FADE_OUT * 1000);
+    } else swap();
   };
 
   const skipTrack = (dir: "next" | "prev") => {
@@ -450,15 +1052,11 @@ export const MusicPlayer = ({
     } else {
       next = activeIndex === 0 ? queue.length - 1 : activeIndex - 1;
     }
-    setActiveIndex(next);
-    resetTime();
-    onTrackChange?.(queue[next], next);
+    changeTrack(next, dir === "next" ? 1 : -1);
   };
 
-  const selectFromQueue = (t: Track, i: number) => {
-    setActiveIndex(i);
-    resetTime();
-    onTrackChange?.(t, i);
+  const selectFromQueue = (_t: Track, i: number) => {
+    changeTrack(i, i >= activeIndex ? 1 : -1);
     setShowQueue(false);
   };
 
@@ -470,6 +1068,9 @@ export const MusicPlayer = ({
   if (!mounted) return null;
 
   const effectiveVolume = isMuted ? 0 : volume;
+  const accent =
+    accentColor ??
+    (coverRgb ? `rgb(${coverRgb.join(" ")})` : "var(--foreground)");
   const repeatLabel =
     repeatMode === "one"
       ? "Repeat one"
@@ -495,17 +1096,23 @@ export const MusicPlayer = ({
       )}
 
       <MotionConfig transition={morphTransition}>
-        <motion.div className="relative">
+        <motion.div
+          className="relative"
+          initial={false}
+          animate={{ height: shellHeight }}
+          transition={morphTransition}
+        >
           <AnimatePresence mode="popLayout" initial={false}>
             {isCollapsed ? (
               /* ===== Collapsed: compact pill bar ===== */
               <motion.div
                 key="collapsed"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                className="overflow-hidden rounded-2xl bg-card ring-1 ring-border backdrop-blur-2xl"
+                ref={shellRef}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                className="rounded-2xl bg-card ring-1 ring-border backdrop-blur-2xl"
               >
                 <div className="flex items-center gap-3 p-2.5">
                   {/* Thumbnail — morphs into artwork (wrapper fixes img layoutId distortion) */}
@@ -513,25 +1120,37 @@ export const MusicPlayer = ({
                     whileTap={{ scale: 0.96 }}
                     onClick={() => setIsCollapsed(false)}
                     aria-label="Expand player"
-                    className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg ring-1 ring-border"
+                    className="relative h-12 w-12 flex-shrink-0"
                   >
+                    {/* The radius lives on the morphing element as a style,
+                        so Motion animates it instead of stretching it. */}
                     <motion.div
                       layoutId={`artwork-${uid}`}
                       transition={morphTransition}
-                      className="absolute inset-0"
+                      className="absolute inset-0 overflow-hidden ring-1 ring-border"
+                      style={{ borderRadius: 8 }}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={track.artwork}
-                        alt={track.title}
-                        className="h-full w-full object-cover"
-                      />
+                      <AnimatePresence initial={false} custom={direction}>
+                        <motion.img
+                          key={track.id}
+                          src={track.artwork}
+                          alt={track.title}
+                          custom={direction}
+                          variants={coverSlide}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={coverSlideTransition}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </AnimatePresence>
                     </motion.div>
                   </motion.button>
 
                   {/* Title + artist — morphs into track info */}
                   <motion.button
                     layoutId={`track-info-${uid}`}
+                    layout="position"
                     transition={morphTransition}
                     onClick={() => setIsCollapsed(false)}
                     aria-label="Expand player"
@@ -541,9 +1160,10 @@ export const MusicPlayer = ({
                       <span className="truncate">{track.title}</span>
                       {isPlaying && showEqualizer && (
                         <span className="flex-shrink-0">
-                          <WaveBars
+                          <Equalizer
+                            analyser={analyser}
                             playing={isPlaying}
-                            color={accentColor}
+                            color={accent}
                             height={10}
                           />
                         </span>
@@ -602,12 +1222,19 @@ export const MusicPlayer = ({
               /* ===== Expanded: immersive card ===== */
               <motion.div
                 key="expanded"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                ref={shellRef}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
               >
-                <div className="overflow-hidden rounded-[2rem] bg-card p-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] ring-1 ring-border">
+                <div className="relative overflow-hidden rounded-[2rem] bg-card p-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] ring-1 ring-border">
+                  {/* The cover's colour, glowing with the music while it plays. */}
+                  <MusicGlow
+                    analyser={analyser}
+                    playing={isPlaying}
+                    rgb={coverRgb}
+                  />
                   {/* ===== Artwork — image appears fully ===== */}
                   <div
                     className="relative aspect-square w-full overflow-hidden rounded-[1.5rem]"
@@ -619,14 +1246,23 @@ export const MusicPlayer = ({
                     <motion.div
                       layoutId={`artwork-${uid}`}
                       transition={morphTransition}
-                      className="absolute inset-0"
+                      className="absolute inset-0 overflow-hidden"
+                      style={{ borderRadius: 24 }}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={track.artwork}
-                        alt={`${track.title} by ${track.artist}`}
-                        className="h-full w-full object-cover"
-                      />
+                      <AnimatePresence initial={false} custom={direction}>
+                        <motion.img
+                          key={track.id}
+                          src={track.artwork}
+                          alt={`${track.title} by ${track.artist}`}
+                          custom={direction}
+                          variants={coverSlide}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={coverSlideTransition}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </AnimatePresence>
                     </motion.div>
 
                     {/* Bottom scrim for text legibility */}
@@ -652,6 +1288,12 @@ export const MusicPlayer = ({
                       >
                         <PopoverTrigger asChild>
                           <Button
+                            onPointerEnter={() =>
+                              (isHoveringVolumeRef.current = true)
+                            }
+                            onPointerLeave={() =>
+                              (isHoveringVolumeRef.current = false)
+                            }
                             variant="ghost"
                             size="icon"
                             aria-label="Adjust volume"
@@ -668,6 +1310,12 @@ export const MusicPlayer = ({
                           side="bottom"
                           align="end"
                           className="z-40 w-auto rounded-2xl border-border bg-primary/40 p-3 backdrop-blur-2xl"
+                          onPointerEnter={() =>
+                            (isHoveringVolumeRef.current = true)
+                          }
+                          onPointerLeave={() =>
+                            (isHoveringVolumeRef.current = false)
+                          }
                         >
                           <div className="flex flex-col items-center gap-2">
                             <span className="text-xs tabular-nums text-background">
@@ -685,6 +1333,15 @@ export const MusicPlayer = ({
                               onPointerDown={handleVolumePointerDown}
                               onPointerMove={handleVolumePointerMove}
                               onPointerUp={handleVolumePointerUp}
+                              // a drag ends however the pointer goes (a cancelled
+                              // touch, a lost capture), so the popover can't be
+                              // left thinking it's still being dragged
+                              onPointerCancel={() =>
+                                (isDraggingVolumeRef.current = false)
+                              }
+                              onLostPointerCapture={() =>
+                                (isDraggingVolumeRef.current = false)
+                              }
                               className="relative h-24 w-2 cursor-pointer touch-none rounded-full bg-background/20"
                             >
                               <div
@@ -713,6 +1370,7 @@ export const MusicPlayer = ({
                     {/* Track info — overlaid on cover */}
                     <motion.div
                       layoutId={`track-info-${uid}`}
+                      layout="position"
                       transition={morphTransition}
                       aria-live="polite"
                       aria-atomic="true"
@@ -722,9 +1380,10 @@ export const MusicPlayer = ({
                         <span className="truncate">{track.title}</span>
                         {isPlaying && showEqualizer && (
                           <span className="flex-shrink-0">
-                            <WaveBars
+                            <Equalizer
+                              analyser={analyser}
                               playing={isPlaying}
-                              color={accentColor}
+                              color={accent}
                               height={12}
                             />
                           </span>
@@ -741,34 +1400,24 @@ export const MusicPlayer = ({
                   {/* ===== Bottom section: seek + controls ===== */}
                   <div className="rounded-[1.5rem] bg-muted/30 pt-3 pb-1 px-3">
                     {/* Seek bar as divider */}
-                    <div
-                      ref={progressRef}
-                      role="slider"
-                      tabIndex={0}
-                      aria-label="Seek"
-                      aria-valuemin={0}
-                      aria-valuemax={Math.round(track.duration)}
-                      aria-valuenow={Math.round(currentTime)}
-                      aria-valuetext={`${formatTime(currentTime)} of ${formatTime(track.duration)}`}
-                      className="group relative h-1 w-full cursor-pointer touch-none rounded-full bg-muted-foreground/15"
-                      onPointerDown={handleProgressPointerDown}
-                      onPointerMove={handleProgressPointerMove}
-                      onPointerUp={handleProgressPointerUp}
-                      onPointerLeave={() =>
-                        !isDraggingProgressRef.current && setHoverTime(null)
-                      }
-                    >
-                      <div
-                        className="absolute inset-y-0 left-0 rounded-full bg-foreground transition-[width] duration-300 ease-out"
-                        style={{ width: `${progress}%` }}
-                      />
-                      <div
-                        className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100"
-                        style={{ left: `${progress}%`, marginLeft: "-6px" }}
+                    <div className="relative">
+                      <Waveform
+                        peaks={peaks}
+                        progress={progress / 100}
+                        color={accent}
+                        onSeek={seekFraction}
+                        onScrub={(p) =>
+                          setHoverTime(
+                            p === null ? null : Math.floor(track.duration * p),
+                          )
+                        }
+                        valueMax={Math.round(track.duration)}
+                        valueNow={Math.round(currentTime)}
+                        valueText={`${formatTime(currentTime)} of ${formatTime(track.duration)}`}
                       />
                       {hoverTime !== null && (
                         <div
-                          className="pointer-events-none absolute -top-8 rounded-md bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground ring-1 ring-border"
+                          className="pointer-events-none absolute -top-7 rounded-md bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground ring-1 ring-border"
                           style={{
                             left: `${(hoverTime / track.duration) * 100}%`,
                             transform: "translateX(-50%)",
@@ -800,22 +1449,7 @@ export const MusicPlayer = ({
                         aria-pressed={liked}
                         className="h-10 w-10 flex-shrink-0 rounded-full bg-muted/40 text-foreground backdrop-blur-2xl ring-1 ring-border hover:bg-muted/60"
                       >
-                        <motion.span
-                          animate={
-                            liked ? { scale: [1, 1.35, 1] } : { scale: 1 }
-                          }
-                          transition={{ duration: 0.35 }}
-                          className="block"
-                        >
-                          <Heart
-                            className={cn(
-                              "h-3.5 w-3.5",
-                              liked
-                                ? "fill-rose-500 text-rose-500"
-                                : "text-foreground",
-                            )}
-                          />
-                        </motion.span>
+                        <LikeHeart liked={liked} size={14} />
                       </MotionButton>
 
                       {/* Glass control dock */}
@@ -827,9 +1461,7 @@ export const MusicPlayer = ({
                           onClick={() => setIsShuffled(!isShuffled)}
                           aria-label="Toggle shuffle"
                           aria-pressed={isShuffled}
-                          style={
-                            isShuffled ? { color: accentColor } : undefined
-                          }
+                          style={isShuffled ? { color: accent } : undefined}
                           className="h-7 w-7 rounded-full text-muted-foreground hover:bg-transparent hover:text-foreground"
                         >
                           <Shuffle className="h-3 w-3" />
@@ -900,9 +1532,7 @@ export const MusicPlayer = ({
                           onClick={toggleRepeat}
                           aria-label={repeatLabel}
                           style={
-                            repeatMode !== "off"
-                              ? { color: accentColor }
-                              : undefined
+                            repeatMode !== "off" ? { color: accent } : undefined
                           }
                           className="h-7 w-7 rounded-full text-muted-foreground hover:bg-transparent hover:text-foreground"
                         >
@@ -924,7 +1554,7 @@ export const MusicPlayer = ({
                         aria-label={showQueue ? "Hide queue" : "Show queue"}
                         aria-pressed={showQueue}
                         aria-expanded={showQueue}
-                        style={showQueue ? { color: accentColor } : undefined}
+                        style={showQueue ? { color: accent } : undefined}
                         className="h-10 w-10 flex-shrink-0 rounded-full bg-muted/40 text-foreground backdrop-blur-2xl ring-1 ring-border hover:bg-muted/60"
                       >
                         <List className="h-3.5 w-3.5" />
@@ -983,9 +1613,10 @@ export const MusicPlayer = ({
                                     />
                                     {active && isPlaying && showEqualizer && (
                                       <div className="absolute inset-0 flex items-end justify-center bg-primary/50 pb-1.5">
-                                        <WaveBars
+                                        <Equalizer
+                                          analyser={analyser}
                                           playing={isPlaying}
-                                          color={accentColor}
+                                          color={accent}
                                           height={12}
                                         />
                                       </div>
@@ -995,7 +1626,7 @@ export const MusicPlayer = ({
                                     <p
                                       className="truncate text-sm"
                                       style={{
-                                        color: active ? accentColor : undefined,
+                                        color: active ? accent : undefined,
                                       }}
                                     >
                                       <span

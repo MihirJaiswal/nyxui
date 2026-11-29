@@ -54,6 +54,7 @@ const documents = defineCollection({
     tags: z.array(z.string()).optional(),
     published: z.boolean().default(true),
     date: z.string().optional(),
+    author: z.string().optional(),
     links: z
       .object({
         doc: z.string().optional(),

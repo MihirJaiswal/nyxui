@@ -53,6 +53,7 @@ export async function generateMetadata({
     ],
     canonical,
     image: absoluteUrl(`/api/og?type=blocks&slug=${slug[0]}`),
+    markdown: absoluteUrl(itemHref("blocks", slug[0]) + ".md"),
   });
 }
 
@@ -73,6 +74,8 @@ export default async function BlockPage({ params }: SlugPageProps) {
     url: absoluteUrl(itemHref("blocks", slug[0])),
     applicationCategory: "UI Component",
     operatingSystem: "Web",
+    datePublished: doc.date || new Date().toISOString().split("T")[0],
+    dateModified: new Date().toISOString(),
     offers: {
       "@type": "Offer",
       price: "0",
@@ -108,7 +111,12 @@ export default async function BlockPage({ params }: SlugPageProps) {
               { label: block.title },
             ]}
           />
-          <DocPageHeader title={block.title} description={block.description} />
+          <DocPageHeader
+            title={block.title}
+            description={block.description}
+            author={doc.author}
+            date={doc.date}
+          />
         </>
       )}
 

@@ -15,6 +15,10 @@ interface DocPageHeaderProps {
   description?: string;
   tags?: string[];
   tagBasePath?: string;
+  author?: string;
+  /** ISO date string for the page. Rendered inside a <time> tag. */
+  date?: string;
+  authorHref?: string;
   links?: {
     doc?: string;
     api?: string;
@@ -24,17 +28,31 @@ interface DocPageHeaderProps {
   action?: ReactNode;
 }
 
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export function DocPageHeader({
   title,
   description,
   tags,
   tagBasePath = "/category",
+  author,
+  date,
+  authorHref = "https://mihirjaiswal.com",
   links,
   linkLabels = { doc: "Docs", api: "API Reference" },
   primaryDocLink = false,
   action,
 }: DocPageHeaderProps) {
   const hasTags = Boolean(tags?.length);
+  const hasByline = Boolean(author || date);
 
   return (
     <div className="py-3 space-y-4 mx-auto max-w-[120ch] w-full">
@@ -44,6 +62,37 @@ export function DocPageHeader({
 
       {description && (
         <p className="leading-relaxed text-muted-foreground">{description}</p>
+      )}
+
+      {hasByline && (
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+          {author && (
+            <>
+              <span>By</span>
+              {authorHref ? (
+                <a
+                  href={authorHref}
+                  target="_blank"
+                  rel="noopener author"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  {author}
+                </a>
+              ) : (
+                <span className="font-medium text-foreground">{author}</span>
+              )}
+            </>
+          )}
+          {author && date && <span aria-hidden="true">·</span>}
+          {date && (
+            <span>
+              Updated{" "}
+              <time dateTime={date} className="text-foreground">
+                {formatDate(date)}
+              </time>
+            </span>
+          )}
+        </p>
       )}
 
       {(hasTags || action) && (

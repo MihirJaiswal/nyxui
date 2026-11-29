@@ -734,4 +734,109 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "magnetic-button",
+    type: "registry:ui",
+    title: "Magnetic Button",
+    description:
+      "A button whose surface is pulled toward the cursor while hovering, with a secondary parallax on its inner label/icon.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/magnetic-button.tsx",
+        type: "registry:ui",
+        target: "components/ui/magnetic-button.tsx",
+      },
+    ],
+  },
+  {
+    name: "encrypt-text",
+    type: "registry:ui",
+    title: "Encrypt Text",
+    description:
+      "Letters scramble through a pool of random characters before settling on the target text, one character at a time. Triggers on mount, hover, scroll into view, or manually.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/encrypt-text.tsx",
+        type: "registry:ui",
+        target: "components/ui/encrypt-text.tsx",
+      },
+    ],
+  },
+  {
+    name: "orbit-loader",
+    type: "registry:ui",
+    title: "Orbit Loader",
+    description:
+      "A compact loader made of nested orbit rings; each spins at a different speed and starting phase so the dots never align. Pure CSS, zero JS runtime.",
+    dependencies: [],
+    files: [
+      {
+        path: "registry/ui/orbit-loader.tsx",
+        type: "registry:ui",
+        target: "components/ui/orbit-loader.tsx",
+      },
+    ],
+  },
+  {
+    name: "scroll-image-trail",
+    type: "registry:ui",
+    title: "Scroll Image Trail",
+    description:
+      "Drops a trail of image clones behind the cursor as it moves across the wrapped area. Each image fades out after a short lifetime; a cap keeps the total count bounded.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/scroll-image-trail.tsx",
+        type: "registry:ui",
+        target: "components/ui/scroll-image-trail.tsx",
+      },
+    ],
+  },
+  {
+    name: "ripple-pond",
+    type: "registry:ui",
+    title: "Ripple Pond",
+    description:
+      "A procedural 2-D wave canvas. Clicks and optional hover inject amplitude at the cursor; waves propagate and interfere until they decay.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/ripple-pond.tsx",
+        type: "registry:ui",
+        target: "components/ui/ripple-pond.tsx",
+      },
+    ],
+  },
+  {
+    name: "audio-waveform",
+    type: "registry:ui",
+    title: "Audio Waveform",
+    description:
+      "A live visualiser for an HTML audio source. Uses WebAudio's AnalyserNode to drive canvas bars or a continuous waveform line; exposes a ref handle with play/pause/seek.",
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "registry/ui/audio-waveform.tsx",
+        type: "registry:ui",
+        target: "components/ui/audio-waveform.tsx",
+      },
+    ],
+  },
+  {
+    name: "card-stack",
+    type: "registry:ui",
+    title: "Card Stack",
+    description:
+      "A Tinder-style stack of draggable cards. The top card flicks left or right past a threshold and fires onSwipe; below it, two more are shown scaled and offset for depth.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/card-stack.tsx",
+        type: "registry:ui",
+        target: "components/ui/card-stack.tsx",
+      },
+    ],
+  },
 ];

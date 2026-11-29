@@ -29,7 +29,12 @@ export const INNER = {
 export type ContainerVariant = keyof typeof CONTAINER;
 
 /** Routes that use the narrow container. Everything else is wide. */
-const NARROW_ROUTES = new Set<string>(["/", "/design-engineering", "/pro"]);
+const NARROW_ROUTES = new Set<string>([
+  "/",
+  "/design-engineering",
+  "/pro",
+  "/sponsor",
+]);
 
 export function containerVariantFor(pathname: string): ContainerVariant {
   return NARROW_ROUTES.has(pathname) ? "narrow" : "wide";

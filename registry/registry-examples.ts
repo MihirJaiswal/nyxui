@@ -768,4 +768,104 @@ export const examples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "magnetic-button-demo",
+    type: "registry:example",
+    title: "Magnetic Button Demo",
+    description: "Example showing a Magnetic Button that tracks the cursor.",
+    registryDependencies: ["https://nyxui.com/r/magnetic-button.json"],
+    files: [
+      {
+        path: "registry/example/magnetic-button-demo.tsx",
+        type: "registry:example",
+        target: "components/magnetic-button-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "encrypt-text-demo",
+    type: "registry:example",
+    title: "Encrypt Text Demo",
+    description: "A rotating tagline that scrambles into place on each change.",
+    registryDependencies: ["https://nyxui.com/r/encrypt-text.json"],
+    files: [
+      {
+        path: "registry/example/encrypt-text-demo.tsx",
+        type: "registry:example",
+        target: "components/encrypt-text-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "orbit-loader-demo",
+    type: "registry:example",
+    title: "Orbit Loader Demo",
+    description: "Three Orbit Loaders at different sizes and ring counts.",
+    registryDependencies: ["https://nyxui.com/r/orbit-loader.json"],
+    files: [
+      {
+        path: "registry/example/orbit-loader-demo.tsx",
+        type: "registry:example",
+        target: "components/orbit-loader-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "scroll-image-trail-demo",
+    type: "registry:example",
+    title: "Scroll Image Trail Demo",
+    description: "A hover area that drops a trail of images behind the cursor.",
+    registryDependencies: ["https://nyxui.com/r/scroll-image-trail.json"],
+    files: [
+      {
+        path: "registry/example/scroll-image-trail-demo.tsx",
+        type: "registry:example",
+        target: "components/scroll-image-trail-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "ripple-pond-demo",
+    type: "registry:example",
+    title: "Ripple Pond Demo",
+    description: "An interactive wave simulation surface.",
+    registryDependencies: ["https://nyxui.com/r/ripple-pond.json"],
+    files: [
+      {
+        path: "registry/example/ripple-pond-demo.tsx",
+        type: "registry:example",
+        target: "components/ripple-pond-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "audio-waveform-demo",
+    type: "registry:example",
+    title: "Audio Waveform Demo",
+    description:
+      "A compact audio player with a play/pause button and a live AnalyserNode visualiser.",
+    registryDependencies: ["https://nyxui.com/r/audio-waveform.json"],
+    files: [
+      {
+        path: "registry/example/audio-waveform-demo.tsx",
+        type: "registry:example",
+        target: "components/audio-waveform-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "card-stack-demo",
+    type: "registry:example",
+    title: "Card Stack Demo",
+    description:
+      "A stack of quote cards you can drag and flick off; resets when empty.",
+    registryDependencies: ["https://nyxui.com/r/card-stack.json"],
+    files: [
+      {
+        path: "registry/example/card-stack-demo.tsx",
+        type: "registry:example",
+        target: "components/card-stack-demo.tsx",
+      },
+    ],
+  },
 ];
