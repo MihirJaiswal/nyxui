@@ -54,3 +54,9 @@ next-env.d.ts
 # on fresh clones without first running the obfuscator.
 app/pro-obf.css
 
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars*
+!.dev.vars.example

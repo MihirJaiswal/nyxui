@@ -1,37 +1,13 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { NextResponse } from "next/server";
+import { allDocs } from "content-collections";
 
-const docsRoot = path.join(process.cwd(), "content", "docs");
-
-async function walkMdxFiles(dir: string): Promise<string[]> {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map(async (entry) => {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) return walkMdxFiles(fullPath);
-      if (!entry.name.endsWith(".mdx")) return [];
-      return [fullPath];
-    }),
-  );
-  return files.flat();
-}
-
+// Every MDX doc as { slug, content }. Reads from the content-collections
+// build output instead of walking content/docs at request time, so it works
+// on runtimes with no filesystem (Cloudflare Workers).
 export async function GET() {
-  try {
-    const files = await walkMdxFiles(docsRoot);
-    const docs = await Promise.all(
-      files.map(async (filePath: string) => {
-        const raw = await fs.readFile(filePath, "utf8");
-        const slug = path
-          .relative(docsRoot, filePath)
-          .replace(/\.mdx$/, "")
-          .replace(/\\/g, "/");
-        return { slug, content: raw };
-      }),
-    );
-    return NextResponse.json(docs);
-  } catch {
-    return NextResponse.json({ error: "Failed to load docs" }, { status: 500 });
-  }
+  const docs = allDocs.map((doc) => ({
+    slug: doc._meta.path,
+    content: doc.body.raw,
+  }));
+  return NextResponse.json(docs);
 }

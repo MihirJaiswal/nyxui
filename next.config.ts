@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { withContentCollections } from "@content-collections/next";
 import withPlaiceholder from "@plaiceholder/next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const withBundlerAnalyzer = require("@next/bundle-analyzer")({
   enabled: process.env.ANALYZE === "true",
@@ -155,3 +156,6 @@ const nextConfig: NextConfig = withBundlerAnalyzer({
 });
 
 export default withContentCollections(withPlaiceholder(nextConfig));
+
+// Gives `next dev` access to Cloudflare bindings (R2, Images) via wrangler.
+initOpenNextCloudflareForDev();

@@ -9,15 +9,13 @@ import { ImageResponse } from "next/og";
  * `metadata.openGraph.images` for THIS route only (sub-pages fall back to
  * their own opengraph-image.tsx, or the metadata image if none).
  *
- * Rendered via Satori on the edge/node runtime at request time (or build
- * time if the page is static). No images or custom fonts loaded — keeps
+ * Rendered via Satori at build time (the route is static). No images or custom fonts loaded — keeps
  * the generator fast and dependency-free. Satoshi/Geist can't be used
  * without converting to ttf/otf and bundling, which isn't worth the
  * complexity for a 1200×630 crop that's compressed by every social
  * platform anyway.
  */
 
-export const runtime = "edge";
 export const alt = "Nyx UI — Animated React Component Library";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -33,8 +31,10 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background:
-            "radial-gradient(ellipse 60% 50% at 85% 15%, rgba(232, 111, 50, 0.35) 0%, transparent 60%), radial-gradient(ellipse 60% 60% at 10% 90%, rgba(232, 111, 50, 0.15) 0%, transparent 55%), #050506",
+          // Satori needs the colour and the gradients as separate properties.
+          backgroundColor: "#050506",
+          backgroundImage:
+            "radial-gradient(ellipse 60% 50% at 85% 15%, rgba(232, 111, 50, 0.35) 0%, transparent 60%), radial-gradient(ellipse 60% 60% at 10% 90%, rgba(232, 111, 50, 0.15) 0%, transparent 55%)",
           fontFamily: "system-ui, -apple-system, sans-serif",
           color: "white",
         }}

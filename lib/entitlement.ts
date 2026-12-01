@@ -1,4 +1,4 @@
-import { adminDb } from "@/lib/firebase-admin";
+import { firestoreGet, firestoreMerge } from "@/lib/firebase-admin";
 
 /**
  * Pro entitlements, keyed by the customer's email.
@@ -39,21 +39,18 @@ export async function setEntitlement(
   entitlement: Omit<Entitlement, "updatedAt">,
 ): Promise<void> {
   const email = entitlement.email.toLowerCase();
-  await adminDb()
-    .collection(COLLECTION)
-    .doc(email)
-    .set({ ...entitlement, email, updatedAt: Date.now() }, { merge: true });
+  await firestoreMerge(COLLECTION, email, {
+    ...entitlement,
+    email,
+    updatedAt: Date.now(),
+  });
 }
 
 export async function getEntitlement(
   email: string,
 ): Promise<Entitlement | null> {
-  const snapshot = await adminDb()
-    .collection(COLLECTION)
-    .doc(email.toLowerCase())
-    .get();
-
-  return snapshot.exists ? (snapshot.data() as Entitlement) : null;
+  const doc = await firestoreGet(COLLECTION, email.toLowerCase());
+  return doc ? (doc as unknown as Entitlement) : null;
 }
 
 /**

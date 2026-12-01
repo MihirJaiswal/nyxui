@@ -44,9 +44,10 @@ const serverEventSchema = z.object({
 
 export type ServerEvent = z.infer<typeof serverEventSchema>;
 
-// A single PostHog client per lambda warm-start. `flushAt: 1` sends every
-// capture immediately rather than buffering — serverless has no graceful
-// shutdown, so batching risks losing events on cold-start recycling.
+// A single PostHog client per warm instance. Events are sent with the
+// `*Immediate` methods and awaited: serverless and Workers runtimes can stop
+// the instance as soon as the response is returned, so anything still
+// buffered or in flight would be lost.
 let client: PostHog | null = null;
 
 function getClient(): PostHog | null {
@@ -94,7 +95,7 @@ export async function trackServerEvent(input: ServerEvent): Promise<void> {
   }
 
   try {
-    ph.capture({
+    await ph.captureImmediate({
       distinctId: event.distinctId,
       event: event.name,
       properties,
@@ -120,7 +121,7 @@ export async function identifyServer(input: {
     properties.email_hash = hashEmail(input.email);
   }
   try {
-    ph.identify({
+    await ph.identifyImmediate({
       distinctId: input.distinctId,
       properties,
     });
