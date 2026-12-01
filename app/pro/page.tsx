@@ -51,6 +51,11 @@ const faqs = [
   },
 ];
 
+// Render per request: the Polar product ids are runtime secrets on Cloudflare
+// and don't exist at build time, so a statically built page would ship
+// without them and show "Checkout is being set up."
+export const dynamic = "force-dynamic";
+
 export default function ProPage() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
