@@ -9,12 +9,22 @@ const AI_CRAWLERS = [
   "CCBot", // Common Crawl (used by many model trainers)
   "ChatGPT-User", // ChatGPT user-triggered fetches
   "Claude-SearchBot", // Claude web search
+  "Claude-User", // Claude user-triggered fetches
   "ClaudeBot", // Anthropic training
   "GPTBot", // OpenAI training
   "Google-Extended", // Gemini/Vertex training (not Google Search)
   "OAI-SearchBot", // ChatGPT search
+  "Perplexity-User", // Perplexity user-triggered fetches
   "PerplexityBot", // Perplexity
 ];
+
+// /_next/static/ is deliberately NOT disallowed: it holds the CSS and JS that
+// crawlers (Googlebot especially) need to render pages. Blocking it makes
+// pages look broken to them and hurts how they're understood and ranked.
+const DISALLOW = ["/api/", "/admin/", "/*.json"];
+// AI agents may fetch the /r/*.json component registry to install components,
+// so their rules leave JSON open.
+const AI_DISALLOW = ["/api/", "/admin/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -22,17 +32,18 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/", "/api/md/"],
-        disallow: ["/api/", "/_next/static/", "/admin/", "/*.json"],
+        disallow: DISALLOW,
       },
       {
+        // Googlebot reads only its own group, so it repeats the shared rules.
         userAgent: "Googlebot",
         allow: ["/", "/api/md/"],
-        disallow: ["/api/", "/_next/static/"],
+        disallow: DISALLOW,
       },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: ["/", "/api/md/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/", "/_next/static/"],
+        disallow: AI_DISALLOW,
       })),
     ],
     sitemap: "https://nyxui.com/sitemap.xml",
