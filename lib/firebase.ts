@@ -1,6 +1,5 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -15,8 +14,11 @@ const firebaseConfig = {
 // Guard against re-initializing across hot reloads and route handlers.
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-// Firestore
-export const db = getFirestore(app);
+// No client Firestore on purpose: entitlements are read and written only on
+// the server (lib/entitlement.ts). Importing firebase/firestore here pulled
+// protobuf.js into every server render, and its runtime code generation
+// (`new Function`) is forbidden on Cloudflare Workers — it crashed every page
+// rendered per request with "EvalError: Code generation from strings".
 
 /**
  * Google sign-in for Pro access.

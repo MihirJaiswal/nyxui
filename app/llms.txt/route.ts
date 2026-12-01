@@ -42,7 +42,7 @@ export function GET() {
     `- [Blocks](${externalLinks.site}/blocks): Larger page sections.`,
     `- [Templates](${externalLinks.site}/templates): Full-page starters.`,
     `- [Playground](${externalLinks.site}/playground): Interactive component explorer.`,
-    `- [Pricing](${externalLinks.site}/pricing): Nyx UI Pro plans.`,
+    `- [Pricing](${externalLinks.site}/pro): Nyx UI Pro plans.`,
     "",
   ];
 

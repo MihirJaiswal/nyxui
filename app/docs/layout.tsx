@@ -6,7 +6,7 @@ import { externalLinks, siteLinks } from "@/lib/links";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${externalLinks.site}/`),
-  title: "Docs | Nyx UI",
+  title: "Docs",
   description:
     "Comprehensive documentation for Nyx UI - a premium collection of responsive, accessible React components built with Tailwind CSS, Framer Motion, and TypeScript for modern Next.js applications.",
   keywords: [

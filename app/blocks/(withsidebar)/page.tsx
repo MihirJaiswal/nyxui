@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = absoluteUrl("/blocks");
 
   return createBaseMetadata({
-    title: `Nyx UI | Blocks`,
+    title: `Blocks`,
     description: `Browse ${blockCount}+ modern React UI blocks. Complete sections like hero, footer, CTA, and more. Built with TypeScript, Tailwind CSS & Framer Motion.`,
     keywords: [
       "nyx ui blocks",

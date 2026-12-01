@@ -4,7 +4,7 @@ import { absoluteUrl, cn } from "@/lib/utils";
 import PlaygroundClient from "@/components/playground/playground-shell/PlaygroundClient";
 
 export const metadata: Metadata = {
-  title: "Nyx UI | Component Playground",
+  title: "Component Playground",
   description:
     "Interactive playground to customize and edit React components. Live preview with real-time code generation.",
   keywords: [

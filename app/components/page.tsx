@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = absoluteUrl("/components");
 
   return createBaseMetadata({
-    title: ` Nyx UI | Components`,
+    title: `Components`,
     description: `Browse ${componentCount}+ premium React UI components. Built with TypeScript, Tailwind CSS & Framer Motion. Copy, paste, and ship faster with NyxUI component library.`,
     keywords: [
       "nyx ui components",

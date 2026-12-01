@@ -7,7 +7,7 @@ import { TiledImage } from "@/components/landing/features/TiledImage";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 
 export const metadata: Metadata = {
-  title: "Nyx UI | Design Engineering",
+  title: "Design Engineering",
   description:
     "What design engineering is, why it matters, and how Nyx UI is built around it.",
   keywords: [
