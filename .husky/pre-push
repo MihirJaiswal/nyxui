@@ -24,6 +24,7 @@ PRO_PATHS=(
   "registry/pro"
   "registry-data"
   "content/docs/pro"
+  "content/skills"
   "app/api/pro"
   "components/pro-only"
   "public/pro"

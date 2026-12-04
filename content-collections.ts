@@ -44,6 +44,77 @@ const prettyCodeOptions: Options = {
   },
 };
 
+type RehypePlugins = NonNullable<
+  NonNullable<Parameters<typeof compileMDX>[2]>["rehypePlugins"]
+>;
+
+const docRehypePlugins: RehypePlugins = [
+  rehypeSlug,
+  rehypeComponent,
+  () => (tree) => {
+    visit(tree, (node) => {
+      if (node?.type === "element" && node?.tagName === "pre") {
+        const [codeEl] = node.children;
+        if (codeEl.tagName !== "code") {
+          return;
+        }
+        if (codeEl.data?.meta) {
+          const regex = /event="([^"]*)"/;
+          const match = codeEl.data?.meta.match(regex);
+          if (match) {
+            node.__event__ = match ? match[1] : null;
+            codeEl.data.meta = codeEl.data.meta.replace(regex, "");
+          }
+        }
+        node.__rawString__ = codeEl.children?.[0].value;
+        node.__src__ = node.properties?.__src__;
+        node.__style__ = node.properties?.__style__;
+      }
+    });
+  },
+  [rehypePrettyCode, prettyCodeOptions],
+  () => (tree) => {
+    visit(tree, (node) => {
+      if (node?.type === "element" && node?.tagName === "figure") {
+        if (!("data-rehype-pretty-code-figure" in node.properties)) {
+          return;
+        }
+
+        const preElement = node.children.at(-1);
+        if (preElement.tagName !== "pre") {
+          return;
+        }
+
+        preElement.properties["__withMeta__"] =
+          node.children.at(0).tagName === "div";
+        preElement.properties["__rawString__"] = node.__rawString__;
+
+        if (node.__src__) {
+          preElement.properties["__src__"] = node.__src__;
+        }
+
+        if (node.__event__) {
+          preElement.properties["__event__"] = node.__event__;
+        }
+
+        if (node.__style__) {
+          preElement.properties["__style__"] = node.__style__;
+        }
+      }
+    });
+  },
+  rehypeNpmCommand,
+  [
+    rehypeAutolinkHeadings,
+    {
+      properties: {
+        className: ["subheading-anchor"],
+        ariaLabel: "Link to section",
+      },
+    },
+  ],
+];
+
 const documents = defineCollection({
   name: "Doc",
   directory: "content/docs",
@@ -72,72 +143,7 @@ const documents = defineCollection({
       .replace(/\/index$/, "");
     const body = await compileMDX(context, document, {
       remarkPlugins: [codeImport, remarkGfm],
-      rehypePlugins: [
-        rehypeSlug,
-        rehypeComponent,
-        () => (tree) => {
-          visit(tree, (node) => {
-            if (node?.type === "element" && node?.tagName === "pre") {
-              const [codeEl] = node.children;
-              if (codeEl.tagName !== "code") {
-                return;
-              }
-              if (codeEl.data?.meta) {
-                const regex = /event="([^"]*)"/;
-                const match = codeEl.data?.meta.match(regex);
-                if (match) {
-                  node.__event__ = match ? match[1] : null;
-                  codeEl.data.meta = codeEl.data.meta.replace(regex, "");
-                }
-              }
-              node.__rawString__ = codeEl.children?.[0].value;
-              node.__src__ = node.properties?.__src__;
-              node.__style__ = node.properties?.__style__;
-            }
-          });
-        },
-        [rehypePrettyCode, prettyCodeOptions],
-        () => (tree) => {
-          visit(tree, (node) => {
-            if (node?.type === "element" && node?.tagName === "figure") {
-              if (!("data-rehype-pretty-code-figure" in node.properties)) {
-                return;
-              }
-
-              const preElement = node.children.at(-1);
-              if (preElement.tagName !== "pre") {
-                return;
-              }
-
-              preElement.properties["__withMeta__"] =
-                node.children.at(0).tagName === "div";
-              preElement.properties["__rawString__"] = node.__rawString__;
-
-              if (node.__src__) {
-                preElement.properties["__src__"] = node.__src__;
-              }
-
-              if (node.__event__) {
-                preElement.properties["__event__"] = node.__event__;
-              }
-
-              if (node.__style__) {
-                preElement.properties["__style__"] = node.__style__;
-              }
-            }
-          });
-        },
-        rehypeNpmCommand,
-        [
-          rehypeAutolinkHeadings,
-          {
-            properties: {
-              className: ["subheading-anchor"],
-              ariaLabel: "Link to section",
-            },
-          },
-        ],
-      ],
+      rehypePlugins: docRehypePlugins,
     });
     return {
       ...document,
@@ -158,6 +164,53 @@ const documents = defineCollection({
   },
 });
 
+// Pro agent skills: `content/skills/<slug>/SKILL.md`, the same file users drop into
+// `.claude/skills/<slug>/`. The frontmatter stays agent-standard (name +
+// description); site-only fields are stripped from the downloaded file.
+// NOT the repo-root `skills/` dir: that holds private Pro/internal skills.
+// Bodies are Pro-gated (see lib/skill-access.ts); content/skills never
+// reaches the public mirror.
+const skills = defineCollection({
+  name: "Skill",
+  directory: "content/skills",
+  include: "*/SKILL.md",
+  schema: (z) => ({
+    name: z.string(),
+    description: z.string(),
+    title: z.string(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    // Keep in sync with SKILL_CATEGORIES in lib/skills.ts.
+    category: z.enum(["Motion", "Visual", "Product UI"]).default("Product UI"),
+    published: z.boolean().default(true),
+    order: z.number().default(100),
+  }),
+  transform: async (document, context) => {
+    const slug = document._meta.directory;
+    // The page renders its own <h1>, so drop the leading `# Title` line.
+    const content = document.content.replace(/^\s*# .*\n/, "");
+    const body = await compileMDX(
+      context,
+      { ...document, content },
+      {
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: docRehypePlugins,
+      },
+    );
+    // What the user installs: agent-standard frontmatter + the body.
+    const raw = [
+      "---",
+      `name: ${document.name}`,
+      `description: ${JSON.stringify(document.description)}`,
+      "---",
+      "",
+      document.content.trim(),
+      "",
+    ].join("\n");
+    return { ...document, slug, raw, body: { code: body } };
+  },
+});
+
 export default defineConfig({
-  collections: [documents],
+  collections: [documents, skills],
 });

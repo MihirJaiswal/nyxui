@@ -29,6 +29,7 @@ export default function Navbar(): React.ReactElement {
     { href: siteLinks.playground, label: "Playground" },
     { href: siteLinks.blocks, label: "Blocks" },
     { href: siteLinks.templates, label: "Templates" },
+    { href: siteLinks.skills, label: "Skills" },
     { href: siteLinks.pro, label: "Pricing" },
   ];
 

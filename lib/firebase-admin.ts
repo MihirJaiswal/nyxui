@@ -62,7 +62,9 @@ export async function verifyIdToken(
     const email = typeof payload.email === "string" ? payload.email : "";
     // Google sign-in always yields a verified address; refuse anything else,
     // since entitlements are keyed by email.
-    if (!uid || !email || payload.email_verified === false) return null;
+    // Require an explicit `true`: an absent claim must not pass, or an
+    // unverified email/password account could claim a buyer's address.
+    if (!uid || !email || payload.email_verified !== true) return null;
     return { uid, email: email.toLowerCase() };
   } catch {
     return null;

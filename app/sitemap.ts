@@ -3,6 +3,7 @@ import { allDocs } from "content-collections";
 import { absoluteUrl } from "@/lib/utils";
 import { categoryHref, itemHref, siteLinks } from "@/lib/links";
 import { componentsData } from "@/registry/Data";
+import { getSkills, skillHref } from "@/lib/skills";
 import { blockCategoryHref, getBlockCategory } from "@/lib/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,6 +47,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl(siteLinks.skills),
+      lastModified: date,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...getSkills().map(
+      (skill) =>
+        ({
+          url: absoluteUrl(skillHref(skill.slug)),
+          lastModified: date,
+          changeFrequency: "monthly",
+          priority: 0.7,
+        }) as MetadataRoute.Sitemap[number],
+    ),
     {
       url: absoluteUrl(siteLinks.playground),
       lastModified: date,

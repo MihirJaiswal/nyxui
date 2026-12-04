@@ -10,6 +10,7 @@ import {
   Home,
   LayoutTemplate,
   Play,
+  Sparkles,
 } from "lucide-react";
 import {
   CommandDialog,
@@ -73,6 +74,15 @@ const staticCommands: CommandEntry[] = [
     href: siteLinks.templates,
     keywords: "templates starters pages",
     icon: LayoutTemplate,
+  },
+  {
+    id: "skills",
+    section: "Pages",
+    title: "Skills",
+    description: "Agent skills for frontend UI",
+    href: siteLinks.skills,
+    keywords: "skills agent claude code cursor ai SKILL.md",
+    icon: Sparkles,
   },
   {
     id: "playground",

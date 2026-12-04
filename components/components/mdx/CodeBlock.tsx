@@ -94,7 +94,9 @@ export const Pre = ({
             aria-hidden="true"
             data-fade-overlay="true"
             className={cn(
-              "pointer-events-none absolute right-1 bottom-1 h-10 w-20 bg-linear-to-l from-background to-transparent opacity-0 transition-opacity group-hover/pre:opacity-100",
+              // Same color as the block (bg-card), flush with its rounded
+              // corner, and faded at the top so it never reads as a box.
+              "pointer-events-none absolute right-0 bottom-0 h-12 w-24 rounded-br-xl bg-linear-to-l from-card from-40% to-transparent opacity-0 transition-opacity [mask-image:linear-gradient(to_top,black_55%,transparent)] group-hover/pre:opacity-100",
             )}
           />
         </>

@@ -112,6 +112,9 @@ const PRO_EXCLUDES = [
   "registry/pro",
   "registry-data",
   "content/docs/pro",
+  // Agent skills are a Pro product: the SKILL.md sources stay private. The
+  // public site code (app/skills, components/skills) still syncs.
+  "content/skills",
   "app/api/pro",
   "components/pro-only",
   "public/pro",

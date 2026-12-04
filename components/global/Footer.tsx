@@ -63,6 +63,7 @@ const LINK_GROUPS: { title: string; links: FooterLink[] }[] = [
       { label: "Blocks", href: siteLinks.blocks },
       { label: "Templates", href: siteLinks.templates },
       { label: "Playground", href: siteLinks.playground },
+      { label: "Agent Skills", href: siteLinks.skills },
       { label: "Categories", href: siteLinks.category },
       { label: "Documentation", href: siteLinks.docs },
       { label: "Pro", href: "/pro" },
