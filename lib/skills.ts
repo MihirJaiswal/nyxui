@@ -137,9 +137,13 @@ export function skillTriggers(skill: Skill): string | null {
 
 /** Page title: the topic first, then where it runs. */
 export function skillSeoTitle(skill: Skill): string {
+  // "Glassmorphism UI Skill", but not "UI Review UI Skill".
+  const name = /\bUI\b/.test(skill.title)
+    ? `${skill.title} Skill`
+    : `${skill.title} UI Skill`;
   return skill.free
-    ? `${skill.title} Skill for Claude Code (Free SKILL.md)`
-    : `${skill.title} Skill for Claude Code & AI Agents`;
+    ? `${name} for Claude Code (Free)`
+    : `${name} for Claude Code & AI Agents`;
 }
 
 /** Meta description: summary, then what you get, within ~158 characters. */
@@ -223,6 +227,7 @@ export function createSkillSchemas(
       mainEntityOfPage: url,
       keywords: [
         `${skill.title} skill`,
+        "UI skill",
         "Claude Code skill",
         "agent skill",
         "SKILL.md",

@@ -14,11 +14,16 @@ import { absoluteUrl } from "@/lib/utils";
 const total = getSkills().length;
 const freeCount = getSkills().filter((s) => s.free).length;
 
-const title = `Claude Code Skills for Frontend UI (${total} SKILL.md, ${freeCount} Free)`;
-const description = `${total} agent skills that teach Claude Code, Grok Build and Codex to build polished UI: motion, glassmorphism, dark mode, typography, forms and more. ${freeCount} free, one-line install.`;
+const title = `UI Skills for Claude Code & AI Agents (${total} SKILL.md, ${freeCount} Free)`;
+const description = `${total} UI skills that teach Claude Code, Grok Build and Codex to design polished frontend UI: motion, glassmorphism, dark mode, typography, forms and more. ${freeCount} free, one-line install.`;
 
 /** The questions people type before they find a skills library. */
 const FAQ = [
+  {
+    question: "What are UI skills?",
+    answer:
+      "UI skills are SKILL.md files that teach an AI coding agent how to design and build interfaces well: exact motion timings, contrast ratios, shadow stacks, layout rules and before/after code. Install one and your agent applies it whenever it builds UI.",
+  },
   {
     question: "What are Claude Code skills?",
     answer:
@@ -52,6 +57,12 @@ export const metadata: Metadata = createBaseMetadata({
   title,
   description,
   keywords: [
+    "ui skills",
+    "ui skill",
+    "ui design skills",
+    "frontend ui skills",
+    "ui skills for ai agents",
+    "claude code ui skills",
     "claude code skills",
     "claude skills",
     "agent skills",
@@ -110,20 +121,20 @@ export default function SkillsPage(): React.ReactElement {
         <LandingBackdrop />
         <div className="relative px-6 py-16 md:py-20 lg:px-12">
           <p className="mb-5 font-mono text-[10px] uppercase tracking-widest text-brand">
-            Agent skills
+            UI skills for AI agents
           </p>
           <h1 className="max-w-3xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl md:text-6xl">
-            Give your agent{" "}
+            UI skills that give your agent{" "}
             <span className="font-caveat text-brand text-5xl sm:text-6xl md:text-7xl">
               taste.
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-            {skills.length} Claude Code skills your coding agent loads when a
-            task calls for them: motion, glassmorphism, dark mode, type, color,
-            layout, forms and more, each with a live demo. {freeCount} are free
-            to install today; the rest come with Nyx UI Pro. One command, and
-            your agent stops shipping default-looking UI.
+            {skills.length} UI skills your coding agent loads when a task calls
+            for them: motion, glassmorphism, dark mode, type, color, layout,
+            forms and more, each with a live demo. {freeCount} are free to
+            install today; the rest come with Nyx UI Pro. One command, and your
+            agent stops shipping default-looking UI.
           </p>
         </div>
       </Band>

@@ -50,6 +50,8 @@ export async function generateMetadata({
     description: skillSeoDescription(skill),
     keywords: [
       `${topic} skill`,
+      `${topic} ui skill`,
+      "ui skills",
       `${topic} claude code`,
       `${topic} claude skill`,
       `${topic} grok build`,
@@ -83,7 +85,7 @@ export default async function SkillPage({
 
   const breadcrumbData = createBreadcrumbSchema([
     { name: "Nyx UI", url: absoluteUrl("/") },
-    { name: "Skills", url: absoluteUrl(siteLinks.skills) },
+    { name: "UI Skills", url: absoluteUrl(siteLinks.skills) },
     { name: skill.title, url: absoluteUrl(skillHref(skill.slug)) },
   ]);
 
@@ -105,19 +107,8 @@ export default async function SkillPage({
               <ArrowLeft className="size-3.5" />
               All skills
             </Link>
-            <p className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand">
-              Skill {String(index + 1).padStart(2, "0")}
-              <span className="text-muted-foreground">·</span>
-              {skill.free ? (
-                <span className="text-emerald-600 dark:text-emerald-400">
-                  Free
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1">
-                  <Star aria-hidden className="size-2.5 fill-brand" />
-                  Pro
-                </span>
-              )}
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-brand">
+              UI skill {String(index + 1).padStart(2, "0")}
             </p>
             <h1 className="text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
               {skill.title}

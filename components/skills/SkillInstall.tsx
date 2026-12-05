@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  ArrowRight,
+  Star,
   CheckIcon,
   CopyIcon,
   DownloadIcon,
@@ -24,6 +26,10 @@ interface SkillInstallProps {
   /** The SKILL.md of a free skill: no sign-in, no token, ready immediately. */
   freeRaw?: string;
 }
+
+/** Small pill action under the install command. */
+const NOTE_ACTION =
+  "inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.06] px-3 text-xs font-medium text-foreground transition-colors hover:bg-foreground/[0.1] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none";
 
 const ICON_ACTION =
   "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40";
@@ -47,7 +53,7 @@ export function SkillInstall({
   const reduce = useReducedMotion();
   const pillId = useId();
   const { state, retry } = useProSkill(slug, !free);
-  const { user, signIn } = useProAccess();
+  const { user } = useProAccess();
   const ready = free
     ? { raw: freeRaw, token: "" }
     : state.status === "ready"
@@ -213,44 +219,31 @@ export function SkillInstall({
       )}
 
       {locked && (
-        <p className="mt-2 text-xs text-muted-foreground">
+        <div className="mt-3 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+          <p className="flex min-w-0 items-center gap-1.5">
+            <Star
+              aria-hidden
+              className="size-3 shrink-0 fill-brand text-brand"
+            />
+            <span className="truncate">
+              {user && failed
+                ? "Couldn't load your install command."
+                : user
+                  ? `${user.email} has no active plan.`
+                  : "Included with Nyx UI Pro."}
+            </span>
+          </p>
           {user && failed ? (
-            <>
-              Couldn&apos;t load your install command.{" "}
-              <button
-                type="button"
-                onClick={retry}
-                className="text-foreground underline underline-offset-4"
-              >
-                Try again
-              </button>
-            </>
+            <button type="button" onClick={retry} className={NOTE_ACTION}>
+              Try again
+            </button>
           ) : user ? (
-            <>
-              {user.email} has no active plan.{" "}
-              <Link
-                href={PRO_URL}
-                prefetch={false}
-                className="text-foreground underline underline-offset-4"
-              >
-                Get Pro
-              </Link>{" "}
-              to install this skill.
-            </>
-          ) : (
-            <>
-              Part of Nyx UI Pro.{" "}
-              <button
-                type="button"
-                onClick={() => void signIn().catch(() => {})}
-                className="text-foreground underline underline-offset-4"
-              >
-                Sign in
-              </button>{" "}
-              if you already have it.
-            </>
-          )}
-        </p>
+            <Link href={PRO_URL} prefetch={false} className={NOTE_ACTION}>
+              Get Pro
+              <ArrowRight aria-hidden className="size-3" />
+            </Link>
+          ) : null}
+        </div>
       )}
     </div>
   );
