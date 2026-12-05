@@ -119,11 +119,11 @@ export function SkillsGallery({
                   </h2>
                   {/* Same marker as Pro blocks; sits above the card link. */}
                   {skill.free ? (
-                    <span className="shrink-0 rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                    <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                       Free
                     </span>
                   ) : (
-                    <span className="relative z-30 flex shrink-0 items-center rounded-full border border-border bg-muted px-1.5 py-1">
+                    <span className="relative z-30 flex shrink-0 items-center p-1">
                       <ProBadge label="Pro skill" />
                     </span>
                   )}
