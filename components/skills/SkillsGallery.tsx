@@ -65,7 +65,7 @@ export function SkillsGallery({
           aria-label="Filter skills by category"
           className="flex gap-1 overflow-x-auto [scrollbar-width:none]"
         >
-          {filters.map(({ name, count }) => {
+          {filters.map(({ name }) => {
             const selected = name === active;
             return (
               <button
@@ -92,12 +92,7 @@ export function SkillsGallery({
                     }
                   />
                 )}
-                <span className="relative">
-                  {name}
-                  <span className="ml-1.5 font-mono text-xs text-muted-foreground tabular-nums">
-                    {count}
-                  </span>
-                </span>
+                <span className="relative">{name}</span>
               </button>
             );
           })}
