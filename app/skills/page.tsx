@@ -4,6 +4,7 @@ import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { MorphLink } from "@/components/ui/morph-link";
 import { Band } from "@/components/skills/Band";
 import { SkillsGallery } from "@/components/skills/SkillsGallery";
+import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import { JsonLd } from "@/components/global/JsonLd";
 import { createBaseMetadata } from "@/lib/docs";
 import { siteLinks } from "@/lib/links";
@@ -14,7 +15,7 @@ const total = getSkills().length;
 const freeCount = getSkills().filter((s) => s.free).length;
 
 const title = `Claude Code Skills for Frontend UI (${total} SKILL.md, ${freeCount} Free)`;
-const description = `${total} agent skills that teach Claude Code, Cursor and Codex to build polished UI: motion, glassmorphism, dark mode, typography, forms and more. ${freeCount} free, one-line install.`;
+const description = `${total} agent skills that teach Claude Code, Grok Build and Codex to build polished UI: motion, glassmorphism, dark mode, typography, forms and more. ${freeCount} free, one-line install.`;
 
 /** The questions people type before they find a skills library. */
 const FAQ = [
@@ -29,7 +30,7 @@ const FAQ = [
       "Open any skill and copy its one-line command, for example curl -fsSL nyxui.com/i/glassmorphism | sh. It writes .claude/skills/<name>/SKILL.md, and your agent uses it the next time a task calls for it.",
   },
   {
-    question: "Do these skills work with Cursor, Codex or Windsurf?",
+    question: "Do these skills work with Grok Build, Codex or Windsurf?",
     answer:
       "Yes. Each skill is plain Markdown. Claude Code loads it natively; other coding agents can read the same file through their rules or AGENTS.md.",
   },
@@ -59,7 +60,7 @@ export const metadata: Metadata = createBaseMetadata({
     "claude code frontend skills",
     "frontend design skill",
     "ui design skill",
-    "cursor rules ui",
+    "grok build skills",
     "codex skills",
     "ai frontend design",
     "nyx ui skills",
@@ -156,7 +157,7 @@ export default function SkillsPage(): React.ReactElement {
             Claude Code picks up skills from <code>.claude/skills/</code> in
             your project or <code>~/.claude/skills/</code> for every project.
             Other agents can read the same file as plain instructions: paste it
-            into Cursor rules or your <code>AGENTS.md</code>.
+            into Grok Build or your <code>AGENTS.md</code>.
           </p>
         </div>
       </Band>
@@ -165,24 +166,10 @@ export default function SkillsPage(): React.ReactElement {
         <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground">
           Questions
         </h2>
-        <div className="max-w-3xl divide-y divide-border/60 border-y border-border/60">
-          {FAQ.map((item) => (
-            <details key={item.question} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <span
-                  aria-hidden
-                  className="text-muted-foreground transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
-                {item.answer}
-              </p>
-            </details>
-          ))}
-        </div>
+        <LandingFaqAccordion
+          items={FAQ.map((f) => ({ q: f.question, a: f.answer }))}
+          className="-mx-6 sm:-mx-10 md:-mx-12"
+        />
       </Band>
 
       <Band innerClassName="flex flex-col items-center justify-between gap-4 px-6 py-10 sm:px-10 md:flex-row md:px-12">

@@ -179,7 +179,7 @@ export function skillFaq(skill: Skill, total: number): SkillFaq[] {
         : `Sign in with your Nyx UI Pro email and copy the one-line install command from this page. It saves the file to .claude/skills/${skill.slug}/SKILL.md, and Claude Code loads it automatically whenever a task matches.`,
     },
     {
-      question: "Does it work with Cursor, Codex and other coding agents?",
+      question: "Does it work with Grok Build, Codex and other coding agents?",
       answer:
         "Yes. A skill is a plain Markdown file. Claude Code reads it natively from .claude/skills; other agents can use the same file through their rules or AGENTS.md.",
     },

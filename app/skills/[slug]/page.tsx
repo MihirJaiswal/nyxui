@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Lock, Star } from "lucide-react";
+import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import { JsonLd } from "@/components/global/JsonLd";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { SkillExampleFrame } from "@/components/skills/SkillExample";
@@ -51,7 +52,7 @@ export async function generateMetadata({
       `${topic} skill`,
       `${topic} claude code`,
       `${topic} claude skill`,
-      `${topic} cursor rules`,
+      `${topic} grok build`,
       `${topic} skill.md`,
       "claude code skills",
       "agent skills",
@@ -245,24 +246,10 @@ export default async function SkillPage({
         <h2 className="text-xl font-medium tracking-tight text-foreground">
           {skill.title} skill FAQ
         </h2>
-        <div className="mt-6 divide-y divide-border/60 border-y border-border/60">
-          {faq.map((item) => (
-            <details key={item.question} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <span
-                  aria-hidden
-                  className="text-muted-foreground transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-2.5 max-w-3xl text-sm leading-6 text-muted-foreground">
-                {item.answer}
-              </p>
-            </details>
-          ))}
-        </div>
+        <LandingFaqAccordion
+          items={faq.map((f) => ({ q: f.question, a: f.answer }))}
+          className="-mx-6 mt-6 sm:-mx-10 md:-mx-12"
+        />
       </Band>
 
       {/* Related skills: internal links by topic */}

@@ -36,8 +36,14 @@ const NARROW_ROUTES = new Set<string>([
   "/sponsor",
 ]);
 
+/** Route prefixes that are narrow along with everything under them. */
+const NARROW_PREFIXES: readonly string[] = ["/skills"];
+
 export function containerVariantFor(pathname: string): ContainerVariant {
-  return NARROW_ROUTES.has(pathname) ? "narrow" : "wide";
+  return NARROW_ROUTES.has(pathname) ||
+    NARROW_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+    ? "narrow"
+    : "wide";
 }
 
 const TIGHT_GAP_ROUTES: readonly string[] = ["/docs"];
