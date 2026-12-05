@@ -47,7 +47,7 @@ export async function GET(
   const pageUrl = new URL(`/skills/${skill.slug}`, request.url).toString();
   const token = new URL(request.url).searchParams.get("t");
 
-  if (!(await verifyInstallToken(skill.slug, token))) {
+  if (!skill.free && !(await verifyInstallToken(skill.slug, token))) {
     return failScript([
       token
         ? `This install link has expired. Copy a fresh command from ${pageUrl}`
@@ -56,9 +56,11 @@ export async function GET(
     ]);
   }
 
-  const rawUrl = `${skillRawUrl(skill.slug)}?t=${encodeURIComponent(token ?? "")}`;
+  const rawUrl = skill.free
+    ? skillRawUrl(skill.slug)
+    : `${skillRawUrl(skill.slug)}?t=${encodeURIComponent(token ?? "")}`;
   const script = `#!/bin/sh
-# Nyx UI Pro skill installer: ${skill.title.replace(/[\r\n]+/g, " ")}
+# Nyx UI skill installer: ${skill.title.replace(/[\r\n]+/g, " ")}
 set -e
 
 SLUG="${skill.slug}"

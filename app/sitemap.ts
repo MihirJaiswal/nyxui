@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(siteLinks.skills),
       lastModified: date,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.9,
     },
     ...getSkills().map(
       (skill) =>
@@ -59,7 +59,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
           url: absoluteUrl(skillHref(skill.slug)),
           lastModified: date,
           changeFrequency: "monthly",
-          priority: 0.7,
+          // Free skills carry the full text, so they're the stronger pages.
+          priority: skill.free ? 0.8 : 0.7,
         }) as MetadataRoute.Sitemap[number],
     ),
     {

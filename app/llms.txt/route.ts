@@ -1,6 +1,6 @@
 import { allDocs } from "content-collections";
 import { externalLinks } from "@/lib/links";
-import { getSkills, skillHref } from "@/lib/skills";
+import { getSkills, skillHref, skillRawUrl } from "@/lib/skills";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -44,7 +44,7 @@ export function GET() {
     `- [Blocks](${externalLinks.site}/blocks): Larger page sections.`,
     `- [Templates](${externalLinks.site}/templates): Full-page starters.`,
     `- [Playground](${externalLinks.site}/playground): Interactive component explorer.`,
-    `- [Agent Skills](${externalLinks.site}/skills): SKILL.md files that teach coding agents frontend UI craft (Nyx UI Pro).`,
+    `- [Agent Skills](${externalLinks.site}/skills): SKILL.md files that teach coding agents frontend UI craft; a few are free, the rest are Nyx UI Pro.`,
     `- [Pricing](${externalLinks.site}/pro): Nyx UI Pro plans.`,
     "",
   ];
@@ -70,8 +70,11 @@ export function GET() {
 
   lines.push("## Skills");
   for (const skill of getSkills()) {
+    // Free skills link straight to the markdown so agents can read them.
     lines.push(
-      `- [${skill.title}](${absoluteUrl(skillHref(skill.slug))}): ${skill.summary} (Nyx UI Pro)`,
+      skill.free
+        ? `- [${skill.title}](${skillRawUrl(skill.slug)}): ${skill.summary} (free)`
+        : `- [${skill.title}](${absoluteUrl(skillHref(skill.slug))}): ${skill.summary} (Nyx UI Pro)`,
     );
   }
   lines.push("");

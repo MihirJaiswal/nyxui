@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { ProBadge } from "@/components/components/gallery/ProBadge";
 import { Band } from "@/components/skills/Band";
 import { SkillExamplePreview } from "@/components/skills/SkillExample";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export interface GallerySkill {
   tags: string[];
   category: string;
   number: number;
+  free: boolean;
 }
 
 interface SkillsGalleryProps {
@@ -24,6 +26,7 @@ interface SkillsGalleryProps {
 }
 
 const ALL = "All";
+const FREE = "Free";
 
 /**
  * Card surface, identical to ComponentCard on the components gallery.
@@ -42,15 +45,13 @@ export function SkillsGallery({
   const reduce = useReducedMotion();
   const pillId = useId();
 
-  const filters = [ALL, ...categories].map((name) => ({
+  const matches = (s: GallerySkill, name: string): boolean =>
+    name === ALL || (name === FREE ? s.free : s.category === name);
+  const filters = [ALL, FREE, ...categories].map((name) => ({
     name,
-    count:
-      name === ALL
-        ? skills.length
-        : skills.filter((s) => s.category === name).length,
+    count: skills.filter((s) => matches(s, name)).length,
   }));
-  const visible =
-    active === ALL ? skills : skills.filter((s) => s.category === active);
+  const visible = skills.filter((s) => matches(s, active));
 
   return (
     <section aria-label="Skills">
@@ -121,6 +122,16 @@ export function SkillsGallery({
                       {skill.title}
                     </Link>
                   </h2>
+                  {/* Same marker as Pro blocks; sits above the card link. */}
+                  {skill.free ? (
+                    <span className="shrink-0 rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      Free
+                    </span>
+                  ) : (
+                    <span className="relative z-30 flex shrink-0 items-center rounded-full border border-border bg-muted px-1.5 py-1">
+                      <ProBadge label="Pro skill" />
+                    </span>
+                  )}
                 </div>
 
                 <div className="inset-ring-shadow relative overflow-hidden rounded-2xl border border-background bg-background after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-2xl after:shadow-[inset_0_0_0.1px_var(--preview-inset),inset_0_1px_1px_var(--preview-inset)]">

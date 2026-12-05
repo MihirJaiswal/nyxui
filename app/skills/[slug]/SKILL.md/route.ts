@@ -1,7 +1,7 @@
 import { checkSkillAccess, verifyInstallToken } from "@/lib/skill-access";
 import { getSkill } from "@/lib/skills";
 
-// Pro-gated: every request is checked, nothing is prerendered or cached.
+// Free skills are public; Pro skills are checked on every request.
 export const dynamic = "force-dynamic";
 
 /**
@@ -22,6 +22,7 @@ export async function GET(
 
   const token = new URL(request.url).searchParams.get("t");
   const allowed =
+    skill.free ||
     (await verifyInstallToken(skill.slug, token)) ||
     (await checkSkillAccess(request)).ok;
 
@@ -42,7 +43,12 @@ export async function GET(
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Content-Disposition": `inline; filename="SKILL.md"`,
-      "Cache-Control": "private, no-store",
+      // Free files can be cached; Pro files never are.
+      "Cache-Control": skill.free
+        ? "public, max-age=300, s-maxage=3600"
+        : "private, no-store",
+      // The page is the canonical result, not the raw file.
+      "X-Robots-Tag": "noindex",
     },
   });
 }

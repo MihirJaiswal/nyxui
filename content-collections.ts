@@ -168,8 +168,8 @@ const documents = defineCollection({
 // `.claude/skills/<slug>/`. The frontmatter stays agent-standard (name +
 // description); site-only fields are stripped from the downloaded file.
 // NOT the repo-root `skills/` dir: that holds private Pro/internal skills.
-// Bodies are Pro-gated (see lib/skill-access.ts); content/skills never
-// reaches the public mirror.
+// Bodies are Pro-gated unless `free: true` (see lib/skill-access.ts);
+// content/skills never reaches the public mirror.
 const skills = defineCollection({
   name: "Skill",
   directory: "content/skills",
@@ -184,11 +184,25 @@ const skills = defineCollection({
     category: z.enum(["Motion", "Visual", "Product UI"]).default("Product UI"),
     published: z.boolean().default(true),
     order: z.number().default(100),
+    /** Free skills are public end to end; the rest are Nyx UI Pro. */
+    free: z.boolean().default(false),
   }),
   transform: async (document, context) => {
     const slug = document._meta.directory;
     // The page renders its own <h1>, so drop the leading `# Title` line.
     const content = document.content.replace(/^\s*# .*\n/, "");
+    // The opening paragraph, as plain text: a public teaser for search and
+    // the page intro, even when the rest of the skill is Pro.
+    const intro =
+      content
+        .trim()
+        .split(/\n\s*\n/)[0]
+        ?.replace(/\s+/g, " ")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/\*([^*]+)\*/g, "$1")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .trim() ?? "";
     const body = await compileMDX(
       context,
       { ...document, content },
@@ -207,7 +221,7 @@ const skills = defineCollection({
       document.content.trim(),
       "",
     ].join("\n");
-    return { ...document, slug, raw, body: { code: body } };
+    return { ...document, slug, intro, raw, body: { code: body } };
   },
 });
 

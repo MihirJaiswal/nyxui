@@ -21,6 +21,8 @@ interface SkillInstallProps {
   slug: string;
   options: SkillInstallOption[];
   className?: string;
+  /** The SKILL.md of a free skill: no sign-in, no token, ready immediately. */
+  freeRaw?: string;
 }
 
 const ICON_ACTION =
@@ -35,28 +37,37 @@ export function SkillInstall({
   slug,
   options,
   className,
+  freeRaw,
 }: SkillInstallProps): React.ReactElement {
+  const free = freeRaw !== undefined;
   const [activeId, setActiveId] = useState(options[0]?.id);
   const active = options.find((o) => o.id === activeId) ?? options[0];
   const command = useCopyToClipboard();
   const file = useCopyToClipboard();
   const reduce = useReducedMotion();
   const pillId = useId();
-  const { state, retry } = useProSkill(slug);
+  const { state, retry } = useProSkill(slug, !free);
   const { user, signIn } = useProAccess();
-  const ready = state.status === "ready" ? state.data : null;
-  const locked = state.status === "locked" || state.status === "error";
+  const ready = free
+    ? { raw: freeRaw, token: "" }
+    : state.status === "ready"
+      ? state.data
+      : null;
+  const locked =
+    !free && (state.status === "locked" || state.status === "error");
   // A network or backend error is not a missing plan: don't send them to buy.
   const failed =
     state.status === "error" &&
     state.reason !== "no_plan" &&
     state.reason !== "signin";
 
-  // Quoted, since `?` is a glob character in zsh.
+  // Quoted, since `?` is a glob character in zsh. Free skills need no token.
   const tokenQuery = ready ? `?t=${ready.token}` : "?t=";
-  const fullCommand = active
-    ? `${active.parts.tool} "${active.parts.url}${tokenQuery}" ${active.parts.pipe}`
-    : "";
+  const fullCommand = !active
+    ? ""
+    : free
+      ? `${active.parts.tool} ${active.parts.url} ${active.parts.pipe}`
+      : `${active.parts.tool} "${active.parts.url}${tokenQuery}" ${active.parts.pipe}`;
 
   const download = (): void => {
     if (!ready) return;
@@ -158,9 +169,11 @@ export function SkillInstall({
               <span className="text-neutral-900 dark:text-neutral-100">
                 {active.parts.url}
               </span>
-              <span className="text-neutral-400 dark:text-neutral-600">
-                ?t={ready ? "••••••" : "pro"}
-              </span>{" "}
+              {!free && (
+                <span className="text-neutral-400 dark:text-neutral-600">
+                  ?t={ready ? "••••••" : "pro"}
+                </span>
+              )}{" "}
               <span className="text-brand">{active.parts.pipe}</span>
             </code>
           </div>
@@ -169,7 +182,11 @@ export function SkillInstall({
               type="button"
               onClick={() => command.copy(fullCommand)}
               aria-label="Copy install command"
-              title="Works for 10 minutes once copied"
+              title={
+                free
+                  ? "Copy install command"
+                  : "Works for 10 minutes once copied"
+              }
               className="flex w-11 shrink-0 items-center justify-center border-l border-black/5 text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 focus-visible:bg-black/5 focus-visible:outline-none dark:border-white/5 dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-neutral-100 dark:focus-visible:bg-white/5"
             >
               {command.hasCopied ? (

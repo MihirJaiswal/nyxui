@@ -90,7 +90,11 @@ function fetchSkill(
  * The full skill for signed-in Pro customers, or "locked" for everyone else.
  * Keeps the install token fresh while the page stays open.
  */
-export function useProSkill(slug: string): {
+export function useProSkill(
+  slug: string,
+  /** False for free skills: nothing to fetch, the page already has it. */
+  enabled = true,
+): {
   state: ProSkillState;
   retry: () => void;
 } {
@@ -134,6 +138,7 @@ export function useProSkill(slug: string): {
   }, [uid]);
 
   useEffect(() => {
+    if (!enabled) return;
     if (loading) {
       setState((s) => (s.status === "ready" ? s : { status: "loading" }));
       return;
@@ -143,7 +148,7 @@ export function useProSkill(slug: string): {
       return;
     }
     load();
-  }, [entitled, load, loading]);
+  }, [enabled, entitled, load, loading]);
 
   // Renew the install token shortly before it expires.
   useEffect(() => {

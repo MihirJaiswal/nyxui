@@ -4,25 +4,63 @@ import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { MorphLink } from "@/components/ui/morph-link";
 import { Band } from "@/components/skills/Band";
 import { SkillsGallery } from "@/components/skills/SkillsGallery";
+import { JsonLd } from "@/components/global/JsonLd";
 import { createBaseMetadata } from "@/lib/docs";
 import { siteLinks } from "@/lib/links";
 import { getSkills, SKILL_CATEGORIES, skillHref } from "@/lib/skills";
 import { absoluteUrl } from "@/lib/utils";
 
-const title = "Agent Skills for Frontend UI";
-const description =
-  "Agent skills that teach Claude Code, Cursor and other coding agents to build polished frontend UI: motion design, shadows and surfaces, dark mode and design review. One command to install.";
+const total = getSkills().length;
+const freeCount = getSkills().filter((s) => s.free).length;
+
+const title = `Claude Code Skills for Frontend UI (${total} SKILL.md, ${freeCount} Free)`;
+const description = `${total} agent skills that teach Claude Code, Cursor and Codex to build polished UI: motion, glassmorphism, dark mode, typography, forms and more. ${freeCount} free, one-line install.`;
+
+/** The questions people type before they find a skills library. */
+const FAQ = [
+  {
+    question: "What are Claude Code skills?",
+    answer:
+      "A skill is a folder with a SKILL.md file: a short description that tells the agent when to use it, and instructions it loads only when a task matches. Claude Code picks skills up from .claude/skills in your project or ~/.claude/skills for every project.",
+  },
+  {
+    question: "How do I install a skill?",
+    answer:
+      "Open any skill and copy its one-line command, for example curl -fsSL nyxui.com/i/glassmorphism | sh. It writes .claude/skills/<name>/SKILL.md, and your agent uses it the next time a task calls for it.",
+  },
+  {
+    question: "Do these skills work with Cursor, Codex or Windsurf?",
+    answer:
+      "Yes. Each skill is plain Markdown. Claude Code loads it natively; other coding agents can read the same file through their rules or AGENTS.md.",
+  },
+  {
+    question: "Which skills are free?",
+    answer: `${freeCount} skills are free to read and install with no account: ${getSkills()
+      .filter((s) => s.free)
+      .map((s) => s.title)
+      .join(", ")}. The rest come with Nyx UI Pro.`,
+  },
+  {
+    question: "What makes these different from a prompt or a rules file?",
+    answer:
+      "Each skill is specific: exact durations, easing curves, contrast ratios, shadow stacks and before/after code, plus a checklist the agent runs before it finishes. Every one has a live demo of the result.",
+  },
+] as const;
 
 export const metadata: Metadata = createBaseMetadata({
   title,
   description,
   keywords: [
     "claude code skills",
+    "claude skills",
     "agent skills",
-    "frontend skills",
-    "ui design skill",
     "SKILL.md",
+    "free claude code skills",
+    "claude code frontend skills",
+    "frontend design skill",
+    "ui design skill",
     "cursor rules ui",
+    "codex skills",
     "ai frontend design",
     "nyx ui skills",
   ],
@@ -32,8 +70,41 @@ export const metadata: Metadata = createBaseMetadata({
 export default function SkillsPage(): React.ReactElement {
   const skills = getSkills();
 
+  const url = absoluteUrl(siteLinks.skills);
+  const schemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: skills.length,
+        itemListElement: skills.map((skill, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: absoluteUrl(skillHref(skill.slug)),
+          name: `${skill.title} skill`,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ];
+
   return (
     <main className="relative min-h-dvh w-full overflow-x-clip bg-background">
+      {schemas.map((schema, i) => (
+        <JsonLd key={i} data={schema} />
+      ))}
       <Band as="header" innerClassName="overflow-x-clip">
         <LandingBackdrop />
         <div className="relative px-6 py-16 md:py-20 lg:px-12">
@@ -47,11 +118,11 @@ export default function SkillsPage(): React.ReactElement {
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-            {skills.length} instruction files your coding agent loads when a
-            task calls for them: motion, scroll, type, color, layout, forms and
-            more, each with a live before and after. Included with Nyx UI Pro:
-            install one with a single command and your agent stops shipping
-            default-looking UI.
+            {skills.length} Claude Code skills your coding agent loads when a
+            task calls for them: motion, glassmorphism, dark mode, type, color,
+            layout, forms and more, each with a live demo. {freeCount} are free
+            to install today; the rest come with Nyx UI Pro. One command, and
+            your agent stops shipping default-looking UI.
           </p>
         </div>
       </Band>
@@ -66,6 +137,7 @@ export default function SkillsPage(): React.ReactElement {
           tags: skill.tags,
           category: skill.category,
           number: i + 1,
+          free: skill.free,
         }))}
       />
 
@@ -86,6 +158,30 @@ export default function SkillsPage(): React.ReactElement {
             Other agents can read the same file as plain instructions: paste it
             into Cursor rules or your <code>AGENTS.md</code>.
           </p>
+        </div>
+      </Band>
+
+      <Band innerClassName="px-6 py-12 sm:px-10 md:px-12">
+        <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground">
+          Questions
+        </h2>
+        <div className="max-w-3xl divide-y divide-border/60 border-y border-border/60">
+          {FAQ.map((item) => (
+            <details key={item.question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span
+                  aria-hidden
+                  className="text-muted-foreground transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </Band>
 
