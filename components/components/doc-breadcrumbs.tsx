@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 export interface BreadcrumbItem {
   label: string;
@@ -21,7 +22,7 @@ export function DocBreadcrumbs({ items, className }: DocBreadcrumbsProps) {
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={getT().docs.breadcrumbs.ariaLabel}
       className={cn("mb-6 text-sm text-muted-foreground", className)}
     >
       <ol className="flex flex-wrap items-center gap-1.5">

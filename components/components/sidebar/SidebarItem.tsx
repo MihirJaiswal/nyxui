@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import React, { useState, useEffect } from "react";
 import { animate, motion, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";

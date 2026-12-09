@@ -26,6 +26,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface LivePreviewProps {
   componentKey: string;
@@ -37,14 +39,16 @@ interface LivePreviewProps {
   onConfigChange: (property: string, value: ComponentPropValue) => void;
 }
 
-const codeTabs: Array<{
+function getCodeTabs(fullCodeLabel: string): Array<{
   value: CodeVariant;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
-}> = [
-  { value: "jsx", label: "JSX", icon: Code },
-  { value: "full", label: "Full Code", icon: FileCode2 },
-];
+}> {
+  return [
+    { value: "jsx", label: "JSX", icon: Code },
+    { value: "full", label: fullCodeLabel, icon: FileCode2 },
+  ];
+}
 
 // Keys are lowercase because html-react-parser normalizes tag names
 // (`<Divider />` becomes `<divider>`).
@@ -90,9 +94,10 @@ function parseJSXString(jsxString: string): React.ReactNode {
 }
 
 function PreviewFallback(): React.ReactElement {
+  const t = useT();
   return (
     <div className="flex min-h-64 items-center justify-center text-sm text-muted-foreground">
-      Loading component...
+      {t.docs.playground.loadingComponent}
     </div>
   );
 }
@@ -106,6 +111,8 @@ const LivePreview = ({
   onCopyCode,
   onConfigChange,
 }: LivePreviewProps) => {
+  const t = useT().docs.playground;
+  const codeTabs = getCodeTabs(t.fullCode);
   const [highlightedCode, setHighlightedCode] = useState("");
   const [refreshKey, setRefreshKey] = useState(componentKey);
   const [copiedVariant, setCopiedVariant] = useState<CodeVariant | null>(null);
@@ -183,11 +190,10 @@ const LivePreview = ({
       return (
         <div className="flex min-h-64 flex-col items-center justify-center rounded-[20px] border border-border/60 bg-card p-8 text-center">
           <h3 className="text-lg font-semibold text-foreground">
-            Component Import Missing
+            {t.importMissingTitle}
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            {component.name} is registered but does not have a playground
-            loader.
+            {format(t.importMissingBody, { name: component.name })}
           </p>
         </div>
       );
@@ -237,13 +243,13 @@ const LivePreview = ({
               value="preview"
               className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
             >
-              <span>Preview</span>
+              <span>{t.preview}</span>
             </TabsTrigger>
             <TabsTrigger
               value="code"
               className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
             >
-              <span>Code</span>
+              <span>{t.code}</span>
             </TabsTrigger>
           </TabsList>
 
@@ -252,7 +258,7 @@ const LivePreview = ({
               <button
                 onClick={() => setRefreshKey(`${componentKey}-${Date.now()}`)}
                 className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                title="Refresh component"
+                title={t.refresh}
               >
                 <RefreshCw className="size-4" />
               </button>
@@ -295,7 +301,7 @@ const LivePreview = ({
                   <SelectTrigger
                     size="sm"
                     className="lg:hidden h-7 w-fit gap-1 px-2 text-xs -mt-3"
-                    aria-label="Code variant"
+                    aria-label={t.codeVariant}
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -321,7 +327,7 @@ const LivePreview = ({
                   "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground -mt-3 lg:mt-0",
                   copiedVariant === codeVariant && "bg-muted text-foreground",
                 )}
-                title={copiedVariant === codeVariant ? "Copied" : "Copy code"}
+                title={copiedVariant === codeVariant ? t.copied : t.copyCode}
               >
                 {copiedVariant === codeVariant ? (
                   <Check className="size-4 text-brand" />

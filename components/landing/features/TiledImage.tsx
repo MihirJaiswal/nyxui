@@ -2,6 +2,8 @@
 
 import type React from "react";
 import { useCallback, useState } from "react";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface TiledImageProps {
   src?: string;
@@ -20,6 +22,7 @@ export function TiledImage({
   className,
 }: TiledImageProps): React.ReactElement {
   const [active, setActive] = useState<Set<number>>(new Set());
+  const t = useT();
 
   const toggleTile = useCallback((i: number) => {
     setActive((prev) => {
@@ -36,7 +39,7 @@ export function TiledImage({
   return (
     <div
       role="img"
-      aria-label="Interactive preview grid of design-engineered components. Hover to blur, tap or click to invert a tile."
+      aria-label={t.landing.features.tiledImageAriaLabel}
       className={`mx-auto grid w-full overflow-hidden shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] dark:smooth-shadow-ring-xl ${className ?? ""}`}
       style={{
         aspectRatio: imageAspect,
@@ -54,7 +57,7 @@ export function TiledImage({
             type="button"
             onClick={() => toggleTile(i)}
             aria-pressed={isActive}
-            aria-label={`Tile ${i + 1}`}
+            aria-label={format(t.landing.features.tileLabel, { number: i + 1 })}
             className="relative w-full cursor-pointer border-0 bg-(image:--tile-img) p-0 outline-none
                        transition-[filter,transform] duration-300 ease-out
                        filter-[blur(var(--hover-blur,0px))_invert(var(--active,0))]

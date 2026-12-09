@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/event";
 import { NpmCommands } from "@/types/unist";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as React from "react";
+import { useT } from "@/components/i18n/I18nProvider";
 
 const packageManagers = ["npm", "pnpm", "yarn", "bun"] as const;
 
@@ -17,6 +18,7 @@ export function CodeBlockCommand({
   __pnpmCommand__,
   __bunCommand__,
 }: React.ComponentProps<"pre"> & NpmCommands) {
+  const t = useT();
   const [config, setConfig] = useConfig();
   const { copy, hasCopied } = useCopyToClipboard();
   const mounted = useMounted();
@@ -116,7 +118,9 @@ export function CodeBlockCommand({
         className="absolute right-2 bottom-2 z-10 h-7 w-7 rounded-md border border-border/70 bg-muted/50 text-muted-foreground opacity-0 transition-all hover:bg-muted/80 dark:hover:bg-muted/80 hover:text-foreground active:scale-95 group-hover:opacity-100 [&_svg]:h-3.5 [&_svg]:w-3.5"
         onClick={copyCommand}
       >
-        <span className="sr-only">{hasCopied ? "Copied" : "Copy"}</span>
+        <span className="sr-only">
+          {hasCopied ? t.docs.code.copied : t.docs.code.copy}
+        </span>
         {hasCopied ? <CheckIcon className="text-brand" /> : <CopyIcon />}
       </Button>
     </div>

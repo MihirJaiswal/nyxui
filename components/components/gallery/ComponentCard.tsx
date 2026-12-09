@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { cn } from "@/lib/utils";
 import { ProBadge } from "./ProBadge";
 import { PRO_URL } from "@/registry/Data";

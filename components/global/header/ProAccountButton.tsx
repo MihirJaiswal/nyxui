@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import { useProAccess } from "@/components/providers/pro-access-provider";
@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 /** Polar customer portal — where Pro customers manage billing. */
 const POLAR_PORTAL_URL =
@@ -35,6 +36,7 @@ const FALLBACK_AVATAR = "/blocks/images/avatars/gradient.avif";
 export function ProAccountButton() {
   const { user, entitled, plan, loading, signIn, signOut } = useProAccess();
   const [busy, setBusy] = useState(false);
+  const t = useT();
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   const avatarSrc =
@@ -76,7 +78,7 @@ export function ProAccountButton() {
         {busy ? (
           <Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
         ) : (
-          <span>Login</span>
+          <span>{t.global.account.login}</span>
         )}
       </button>
     );
@@ -87,7 +89,7 @@ export function ProAccountButton() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Account menu"
+          aria-label={t.global.account.accountMenu}
           className={cn(
             "ml-1 relative inline-flex h-9 items-center gap-2 rounded-full border border-transparent pl-1 pr-2.5",
             "transition-colors hover:border-border/60 hover:bg-muted/60 data-[state=open]:border-border/60 data-[state=open]:bg-muted/60",
@@ -106,14 +108,18 @@ export function ProAccountButton() {
             {entitled && (
               <span
                 aria-hidden="true"
-                title={plan === "lifetime" ? "Lifetime Pro" : "Annual Pro"}
+                title={
+                  plan === "lifetime"
+                    ? t.global.account.lifetimePro
+                    : t.global.account.annualPro
+                }
                 className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-brand ring-2 ring-background"
               />
             )}
           </span>
           {entitled && (
             <span className="hidden font-mono text-[10px] font-semibold tracking-wider text-brand uppercase lg:inline">
-              Pro
+              {t.global.account.proBadge}
             </span>
           )}
         </button>
@@ -133,7 +139,7 @@ export function ProAccountButton() {
             />
             <div className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium text-foreground">
-                {user.displayName ?? "Signed in"}
+                {user.displayName ?? t.global.account.signedIn}
               </span>
               <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                 {user.email}
@@ -145,10 +151,14 @@ export function ProAccountButton() {
             <span className="font-mono text-[10px] font-semibold tracking-wider uppercase">
               {entitled ? (
                 <span className="text-brand">
-                  {plan === "lifetime" ? "Lifetime Pro" : "Annual Pro"}
+                  {plan === "lifetime"
+                    ? t.global.account.lifetimePro
+                    : t.global.account.annualPro}
                 </span>
               ) : (
-                <span className="text-muted-foreground">Free plan</span>
+                <span className="text-muted-foreground">
+                  {t.global.account.freePlan}
+                </span>
               )}
             </span>
           </div>
@@ -163,14 +173,14 @@ export function ProAccountButton() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Manage billing
+              {t.global.account.manageBilling}
             </a>
           </DropdownMenuItem>
         )}
         {!entitled && (
           <DropdownMenuItem asChild>
             <Link href="/pro" className="text-brand focus:text-brand">
-              Get Pro access
+              {t.global.account.getProAccess}
             </Link>
           </DropdownMenuItem>
         )}
@@ -181,7 +191,7 @@ export function ProAccountButton() {
           onSelect={() => void signOut()}
           className="text-muted-foreground"
         >
-          Sign out
+          {t.global.account.signOut}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

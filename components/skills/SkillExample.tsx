@@ -5,6 +5,7 @@ import { useInView, useReducedMotion } from "motion/react";
 import { Check, Pause, Play, ZoomIn, ZoomOut } from "lucide-react";
 import { Band } from "@/components/skills/Band";
 import { skillExamples } from "@/components/skills/examples";
+import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
 const TICK_MS = 1600;
@@ -64,6 +65,7 @@ export function SkillExampleFrame({
   /** For aria-labelledby on the surrounding section. */
   headingId?: string;
 }): React.ReactElement | null {
+  const copy = useT().skills.example;
   const example = skillExamples[slug];
   const reduce = useReducedMotion();
   const [playing, setPlaying] = useState(true);
@@ -73,7 +75,8 @@ export function SkillExampleFrame({
 
   if (!example) return null;
   const { Before, After } = example;
-  const title = heading ?? (Before ? "See the difference" : "See it in action");
+  const title =
+    heading ?? (Before ? copy.headingCompare : copy.headingShowcase);
 
   return (
     <div ref={ref}>
@@ -83,7 +86,7 @@ export function SkillExampleFrame({
       >
         <div className="min-w-0">
           <p className="mb-2 font-mono text-[10px] tracking-widest text-brand uppercase">
-            Live demo
+            {copy.eyebrow}
           </p>
           <h2
             id={headingId}
@@ -106,7 +109,7 @@ export function SkillExampleFrame({
               ) : (
                 <Play className="size-3.5" />
               )}
-              {playing ? "Pause" : "Play"}
+              {playing ? copy.pause : copy.play}
             </ControlButton>
           )}
           {example.controls.includes("zoom") && (
@@ -119,7 +122,7 @@ export function SkillExampleFrame({
               ) : (
                 <ZoomIn className="size-3.5" />
               )}
-              {zoomed ? "Reset zoom" : "Zoom edge"}
+              {zoomed ? copy.resetZoom : copy.zoomEdge}
             </ControlButton>
           )}
         </div>
@@ -136,11 +139,11 @@ export function SkillExampleFrame({
           {[
             {
               key: "before",
-              label: "Without skill",
+              label: copy.withoutSkill,
               Pane: Before,
               good: false,
             },
-            { key: "after", label: "With skill", Pane: After, good: true },
+            { key: "after", label: copy.withSkill, Pane: After, good: true },
           ].map(({ key, label, Pane, good }) => (
             <figure
               key={key}

@@ -2,8 +2,9 @@ import { badgeVariants } from "@/components/ui/badge";
 import { categoryHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { ExternalLinkIcon } from "@radix-ui/react-icons";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import type { ReactNode } from "react";
+import { getLocale, getT } from "@/lib/i18n/server";
 
 interface DocLinkLabels {
   doc: string;
@@ -28,10 +29,10 @@ interface DocPageHeaderProps {
   action?: ReactNode;
 }
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(locale === "en" ? "en-US" : locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -47,10 +48,13 @@ export function DocPageHeader({
   date,
   authorHref = "https://mihirjaiswal.com",
   links,
-  linkLabels = { doc: "Docs", api: "API Reference" },
+  linkLabels,
   primaryDocLink = false,
   action,
 }: DocPageHeaderProps) {
+  const t = getT().docs.docPageHeader;
+  const locale = getLocale();
+  const labels = linkLabels ?? { doc: t.docs, api: t.apiReference };
   const hasTags = Boolean(tags?.length);
   const hasByline = Boolean(author || date);
 
@@ -68,7 +72,7 @@ export function DocPageHeader({
         <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           {author && (
             <>
-              <span>By</span>
+              <span>{t.by}</span>
               {authorHref ? (
                 <a
                   href={authorHref}
@@ -86,9 +90,9 @@ export function DocPageHeader({
           {author && date && <span aria-hidden="true">·</span>}
           {date && (
             <span>
-              Updated{" "}
+              {t.updated}{" "}
               <time dateTime={date} className="text-foreground">
-                {formatDate(date)}
+                {formatDate(date, locale)}
               </time>
             </span>
           )}
@@ -133,7 +137,7 @@ export function DocPageHeader({
                 "gap-1",
               )}
             >
-              {linkLabels.doc}
+              {labels.doc}
               <ExternalLinkIcon className="size-3" />
             </a>
           )}
@@ -144,7 +148,7 @@ export function DocPageHeader({
               rel="noopener noreferrer"
               className={cn(badgeVariants({ variant: "secondary" }), "gap-1")}
             >
-              {linkLabels.api}
+              {labels.api}
               <ExternalLinkIcon className="size-3" />
             </a>
           )}

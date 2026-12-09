@@ -321,7 +321,7 @@ async function main() {
   // The private root layout imports ./pro-obf.css to mangle pro block preview
   // classnames. That file is excluded from the mirror (PRO_EXCLUDES above),
   // so keeping the import breaks the public `next build`. Strip the line.
-  const mirrorLayout = join(mirror, "app/layout.tsx");
+  const mirrorLayout = join(mirror, "app/[lang]/layout.tsx");
   if (existsSync(mirrorLayout)) {
     const src = readFileSync(mirrorLayout, "utf8");
     const stripped = src
@@ -330,7 +330,7 @@ async function main() {
       .join("\n");
     if (stripped !== src) {
       writeFileSync(mirrorLayout, stripped);
-      info("rewrote app/layout.tsx: removed pro-obf.css import");
+      info("rewrote app/[lang]/layout.tsx: removed pro-obf.css import");
     }
   }
 

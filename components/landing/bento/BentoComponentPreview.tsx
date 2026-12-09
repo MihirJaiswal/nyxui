@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useIsMobile } from "@/hooks/use-media-query";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export type BentoComponentName =
   | "Custom Pointer"
@@ -45,6 +46,7 @@ export function BentoComponentPreview({
   name,
 }: BentoComponentPreviewProps): React.ReactElement {
   const isMobile = useIsMobile();
+  const t = useT();
   if (name === "Image Ripple") {
     return (
       <div className="absolute inset-4 flex items-center justify-center overflow-hidden rounded-2xl">
@@ -86,14 +88,8 @@ export function BentoComponentPreview({
         <div className="w-full origin-center scale-60 sm:scale-55 md:scale-60 lg:scale-90 grid lg:block items-center justify-center">
           <InteractiveTerminal
             command="npx shadcn add @nyxui/keyboard"
-            steps={[
-              "Connecting to the Nyx registry…",
-              "Resolving keyboard component…",
-              "Installing dependencies…",
-              "Writing component files…",
-              "Updating imports…",
-            ]}
-            finalMessage="Keyboard added. Ready to customize."
+            steps={[...t.landing.bento.terminal.steps]}
+            finalMessage={t.landing.bento.terminal.finalMessage}
             autoExecute
             repeat
             repeatDelay={4200}
@@ -116,7 +112,7 @@ export function BentoComponentPreview({
         bgClassName="bg-zinc-900"
         textClassName="text-white"
       >
-        Ship it
+        {t.landing.bento.glitchButton}
       </GlitchButton>
     </div>
   );

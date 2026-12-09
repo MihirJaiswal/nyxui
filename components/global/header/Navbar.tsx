@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
+import Link from "@/components/i18n/link";
 import { useTheme } from "next-themes";
 import { Search } from "lucide-react";
 import { ProAccountButton } from "@/components/global/header/ProAccountButton";
@@ -12,25 +12,28 @@ import { CommandPalette } from "@/components/global/CommandPalette";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import Logo from "@/components/global/Logo";
 import { MobileNav } from "./MobileNav";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useT } from "@/components/i18n/I18nProvider";
 import { externalLinks, siteLinks } from "@/lib/links";
 import { useProAccess } from "@/components/providers/pro-access-provider";
 import { ANNUAL_PRICE } from "@/components/components/pro/pricing-plans";
 import { INNER, containerVariantFor } from "@/lib/layout";
 
 export default function Navbar(): React.ReactElement {
-  const activeLink = usePathname();
+  const activeLink = useSitePathname();
   const isPreview = activeLink.startsWith("/preview");
   const { entitled } = useProAccess();
+  const t = useT();
 
   if (isPreview) return <></>;
 
   const navLinks = [
-    { href: siteLinks.components, label: "Components" },
-    { href: siteLinks.playground, label: "Playground" },
-    { href: siteLinks.blocks, label: "Blocks" },
-    { href: siteLinks.templates, label: "Templates" },
-    { href: siteLinks.skills, label: "Skills" },
-    { href: siteLinks.pro, label: "Pricing" },
+    { href: siteLinks.components, label: t.global.nav.components },
+    { href: siteLinks.playground, label: t.global.nav.playground },
+    { href: siteLinks.blocks, label: t.global.nav.blocks },
+    { href: siteLinks.templates, label: t.global.nav.templates },
+    { href: siteLinks.skills, label: t.global.nav.skills },
+    { href: siteLinks.pro, label: t.global.nav.pricing },
   ];
 
   const moreLinks: { href: string; label: string }[] = [];
@@ -85,15 +88,17 @@ export default function Navbar(): React.ReactElement {
 
           <button
             type="button"
-            aria-label="Search"
+            aria-label={t.global.navbar.search}
             onClick={openSearch}
             className="inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
           >
             <Search className="size-4" />
-            <span className="sr-only">Search</span>
+            <span className="sr-only">{t.global.navbar.search}</span>
           </button>
 
           <ThemeToggle />
+
+          <LanguageSwitcher />
 
           <a
             aria-label="GitHub"
@@ -115,7 +120,7 @@ export default function Navbar(): React.ReactElement {
               className="ml-1 h-8 gap-1.5 rounded-lg px-3 text-[13px]"
             >
               <Link href="/pro">
-                <span>Get Pro</span>
+                <span>{t.global.navbar.getPro}</span>
                 <span className="text-shadow-none font-semibold">
                   {ANNUAL_PRICE}
                 </span>
@@ -126,6 +131,7 @@ export default function Navbar(): React.ReactElement {
 
         {/* Mobile cluster */}
         <div className="flex items-center gap-1 lg:hidden">
+          <LanguageSwitcher />
           <ProAccountButton />
           <MobileNav
             activeLink={activeLink}
@@ -142,13 +148,14 @@ export default function Navbar(): React.ReactElement {
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const t = useT();
 
   useEffect(() => setMounted(true), []);
 
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
+      aria-label={t.global.navbar.toggleTheme}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
     >

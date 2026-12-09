@@ -12,6 +12,8 @@ import {
 import type { ComponentPropValue } from "@/types/playground";
 import { cn } from "@/lib/utils";
 import CodeEditor from "./CodeEditor";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n/messages";
 
 type JsonRecord = Record<string, ComponentPropValue>;
 type JsonContainer = ComponentPropValue[] | JsonRecord;
@@ -43,13 +45,18 @@ function formatFieldLabel(label: string): string {
     .replace(/^./, (character) => character.toUpperCase());
 }
 
-function valueSummary(value: JsonContainer): string {
+function valueSummary(
+  value: JsonContainer,
+  t: Messages["docs"]["playground"],
+): string {
   if (Array.isArray(value)) {
-    return `${value.length} ${value.length === 1 ? "item" : "items"}`;
+    return format(value.length === 1 ? t.itemsOne : t.itemsOther, {
+      count: value.length,
+    });
   }
 
   const count = Object.keys(value).length;
-  return `${count} ${count === 1 ? "field" : "fields"}`;
+  return format(count === 1 ? t.fieldsOne : t.fieldsOther, { count });
 }
 
 function createEmptyItem(items: ComponentPropValue[]): ComponentPropValue {
@@ -103,12 +110,13 @@ function JsonArray({
   onChange: (next: ComponentPropValue[]) => void;
   depth: number;
 }): ReactElement {
+  const t = useT().docs.playground;
   return (
     <div className="space-y-3">
       {value.map((item, index) => (
         <JsonValueField
           key={`${index}-${typeof item}`}
-          label={`Item ${index + 1}`}
+          label={format(t.itemN, { n: index + 1 })}
           value={item}
           depth={depth}
           onChange={(nextValue) => {
@@ -128,7 +136,7 @@ function JsonArray({
         className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border/70 text-xs text-muted-foreground transition-colors hover:border-brand/60 hover:text-brand"
       >
         <Plus className="size-3" />
-        Add item
+        {t.addItem}
       </button>
     </div>
   );
@@ -141,6 +149,7 @@ function JsonValueField({
   onRemove,
   depth,
 }: JsonValueFieldProps): ReactElement {
+  const t = useT().docs.playground;
   if (isJsonContainer(value)) {
     return (
       <Collapsible
@@ -158,7 +167,7 @@ function JsonValueField({
                 {formatFieldLabel(label)}
               </span>
               <span className="shrink-0 text-[11px] text-muted-foreground">
-                {valueSummary(value)}
+                {valueSummary(value, t)}
               </span>
             </button>
           </CollapsibleTrigger>
@@ -188,13 +197,13 @@ function JsonValueField({
       {typeof value === "boolean" ? (
         <div className="flex h-9 items-center justify-between rounded-md border border-border/60 bg-background px-2.5">
           <span className="text-xs text-muted-foreground">
-            {value ? "Enabled" : "Disabled"}
+            {value ? t.enabled : t.disabled}
           </span>
           <Switch checked={value} onCheckedChange={onChange} />
         </div>
       ) : value === null ? (
         <div className="flex h-9 items-center rounded-md border border-border/60 bg-muted/30 px-2.5 font-mono text-xs text-muted-foreground">
-          null — edit in Advanced JSON
+          {t.nullHint}
         </div>
       ) : (
         <Input
@@ -224,13 +233,15 @@ function RemoveButton({
   onClick: () => void;
   label: string;
 }): ReactElement {
+  const t = useT().docs.playground;
+  const text = format(t.remove, { label: formatFieldLabel(label) });
   return (
     <button
       type="button"
       onClick={onClick}
       className="rounded p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-      aria-label={`Remove ${formatFieldLabel(label)}`}
-      title={`Remove ${formatFieldLabel(label)}`}
+      aria-label={text}
+      title={text}
     >
       <Trash2 className="size-3" />
     </button>
@@ -244,6 +255,7 @@ export function JsonObjectEditor({
   const [draft, setDraft] = useState(
     () => JSON.stringify(value, null, 2) ?? "",
   );
+  const t = useT().docs.playground;
   const [error, setError] = useState<string | null>(null);
   const serializedValue = JSON.stringify(value, null, 2) ?? "";
 
@@ -273,7 +285,7 @@ export function JsonObjectEditor({
               "hover:text-foreground",
             )}
           >
-            Advanced JSON
+            {t.advancedJson}
             <ChevronDown className="size-3" />
           </button>
         </CollapsibleTrigger>
@@ -286,7 +298,7 @@ export function JsonObjectEditor({
                 try {
                   const parsed: unknown = JSON.parse(nextDraft);
                   if (!isJsonContainer(parsed)) {
-                    setError("JSON data must be an object or array.");
+                    setError(t.jsonMustBeContainer);
                     return;
                   }
                   setError(null);
@@ -295,7 +307,7 @@ export function JsonObjectEditor({
                   setError(
                     parseError instanceof Error
                       ? parseError.message
-                      : "Invalid JSON",
+                      : t.invalidJson,
                   );
                 }
               }}

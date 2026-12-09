@@ -31,6 +31,7 @@ import {
   SPRING_CONFIG,
   LABEL_TRANSITION,
 } from "@/components/global/GuideLine";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface ComponentSelectorProps {
   components: ComponentRegistry;
@@ -131,6 +132,7 @@ const ComponentSelector = ({
   selectedComponent,
   onSelect,
 }: ComponentSelectorProps) => {
+  const t = useT().docs.playground;
   const [searchQuery, setSearchQuery] = useState("");
   const [highlightedValue, setHighlightedValue] = useState("");
   const [isInputFocused, setIsInputFocused] = useState(false);
@@ -201,7 +203,7 @@ const ComponentSelector = ({
             onKeyDown={handleSearchKeyDown}
             onFocus={() => setIsInputFocused(true)}
             onBlur={() => setIsInputFocused(false)}
-            placeholder="Search components..."
+            placeholder={t.searchComponents}
             className="h-9 rounded-lg text-sm pr-16"
             wrapperClassName="border rounded-lg"
           />
@@ -222,7 +224,7 @@ const ComponentSelector = ({
         onMouseLeave={() => mouseY.set(HOVER_NONE)}
       >
         <CommandGroup>
-          <CategoryHeading title="Components" variant="muted" />
+          <CategoryHeading title={t.componentsHeading} variant="muted" />
           {filteredEntries.map(([key, component], index) => (
             <SelectorItem
               key={key}

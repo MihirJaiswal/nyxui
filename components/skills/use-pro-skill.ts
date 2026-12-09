@@ -72,7 +72,8 @@ function fetchSkill(
       };
       if (!response.ok || !data.code || !data.raw || !data.token) {
         throw new ProSkillError(
-          data.message ?? data.error ?? "Couldn't load the skill.",
+          // Empty: the UI shows its own localized fallback.
+          data.message ?? data.error ?? "",
           data.reason ?? "network",
         );
       }
@@ -117,10 +118,7 @@ export function useProSkill(
             ? s
             : {
                 status: "error",
-                message:
-                  error instanceof Error
-                    ? error.message
-                    : "Couldn't load the skill.",
+                message: error instanceof Error ? error.message : "",
                 reason:
                   error instanceof ProSkillError ? error.reason : "network",
               },

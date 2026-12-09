@@ -225,6 +225,24 @@ const skills = defineCollection({
   },
 });
 
+// Translated skill title/summary/intro, one file per language:
+// `content/skills/_i18n/<locale>.json`. Private like the skills themselves.
+const skillTranslations = defineCollection({
+  name: "SkillTranslation",
+  directory: "content/skills/_i18n",
+  include: "*.json",
+  parser: "json",
+  schema: (z) => ({
+    skills: z.record(
+      z.object({ title: z.string(), summary: z.string(), intro: z.string() }),
+    ),
+  }),
+  transform: async (document) => ({
+    ...document,
+    locale: document._meta.path,
+  }),
+});
+
 export default defineConfig({
-  collections: [documents, skills],
+  collections: [documents, skills, skillTranslations],
 });

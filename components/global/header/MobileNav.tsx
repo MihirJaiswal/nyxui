@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Sheet,
@@ -22,6 +22,7 @@ import { ModeToggle } from "@/components/global/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { CategoryHeading } from "@/components/global/CategoryHeading";
 import { PhantomLine } from "@/components/global/PhantomLine";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface NavLink {
   href: string;
@@ -58,6 +59,7 @@ const ITEM_TRANSITION = {
 
 export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  const t = useT();
   const closeSheet = () => setSheetOpen(false);
   const { components } = componentsData;
   const componentEntries = Object.entries(components);
@@ -116,13 +118,13 @@ export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetTrigger asChild>
           <Button
-            aria-label="Open Menu"
+            aria-label={t.global.mobileNav.openMenu}
             variant="ghost"
             size="icon"
             className="h-8 w-8 rounded-full p-0 text-muted-foreground hover:bg-muted/80 hover:text-foreground"
           >
             <Menu className="h-4 w-4" />
-            <span className="sr-only">Open Menu</span>
+            <span className="sr-only">{t.global.mobileNav.openMenu}</span>
           </Button>
         </SheetTrigger>
         <SheetContent
@@ -163,7 +165,7 @@ export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
                       variants={SECTION_VARIANTS}
                       transition={SECTION_TRANSITION}
                     >
-                      <CategoryHeading title="Navigation" />
+                      <CategoryHeading title={t.global.mobileNav.navigation} />
                       <div className="grid grid-flow-row auto-rows-max text-sm">
                         {navLinks.map((link, index) =>
                           renderItem(
@@ -191,7 +193,7 @@ export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
                       variants={SECTION_VARIANTS}
                       transition={SECTION_TRANSITION}
                     >
-                      <CategoryHeading title="Components" />
+                      <CategoryHeading title={t.global.mobileNav.components} />
                       <div className="grid grid-flow-row auto-rows-max text-sm">
                         {componentEntries.map(([slug, comp], index) =>
                           renderItem(

@@ -2,6 +2,7 @@ import { componentsData } from "@/registry/Data";
 import { ComponentSidebarClient } from "./ComponentSidebarClient";
 import { itemHref, getComponentCategory, getBlockCategory } from "@/lib/links";
 import type { CategoryItem } from "@/types/sidebar";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface ComponentSidebarProps {
   type?: "components" | "blocks";
@@ -44,6 +45,7 @@ function labelForSidebar(title: string): string {
 export const ComponentSidebar = ({
   type = "components",
 }: ComponentSidebarProps) => {
+  const t = useT();
   const processedComponents = toSortedItems(
     componentsData.components,
     (key, component) => ({
@@ -91,7 +93,7 @@ export const ComponentSidebar = ({
         <div className="flex h-full flex-col">
           <ComponentSidebarClient
             gettingStartedSection={{
-              title: "Getting Started",
+              title: t.docs.sidebar.gettingStarted,
               items: gettingStartedItems,
             }}
             componentItems={processedComponents}

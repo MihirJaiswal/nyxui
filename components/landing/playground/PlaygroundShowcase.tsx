@@ -4,10 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { siteLinks } from "@/lib/links";
 import { MorphLink } from "@/components/ui/morph-link";
+import { useT } from "@/components/i18n/I18nProvider";
+import { Gap } from "@/components/i18n/Gap";
 
 export function PlaygroundShowcase(): React.ReactElement {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -38,24 +41,26 @@ export function PlaygroundShowcase(): React.ReactElement {
         <div className="grid gap-10 border-b border-border/60 px-6 py-10 sm:py-16 md:grid-cols-[1fr_0.8fr] md:px-12 md:py-20">
           <div>
             <p className="mb-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand">
-              The Nyx playground
+              {t.landing.playground.eyebrow}
             </p>
             <h2 className="max-w-xl text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
-              A playground,
+              {t.landing.playground.titleLine1}
               <br />
-              not a{" "}
-              <span className="font-caveat text-brand text-6xl">showroom.</span>
+              {t.landing.playground.titleLine2}
+              <Gap />
+              <span className="font-caveat text-brand text-6xl">
+                {t.landing.playground.titleAccent}
+              </span>
             </h2>
           </div>
 
           <div className="flex flex-col justify-end">
             <p className="max-w-lg text-base leading-7 text-muted-foreground">
-              Choose any component, tune its props, test every state, and copy
-              production-ready code without leaving the canvas.
+              {t.landing.playground.description}
             </p>
             <MorphLink href={siteLinks.playground} className="mt-7 w-fit">
               <div className="flex items-center gap-1">
-                <span>Open the playground</span>
+                <span>{t.landing.playground.cta}</span>
                 <ArrowUpRight className="inline size-4" />
               </div>
             </MorphLink>

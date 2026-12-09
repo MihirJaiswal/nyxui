@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -17,6 +17,8 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import type { SkillInstallOption } from "@/lib/skills";
 import { cn } from "@/lib/utils";
 import { PRO_URL } from "@/registry/Data";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 import { useProSkill } from "./use-pro-skill";
 
 interface SkillInstallProps {
@@ -45,6 +47,7 @@ export function SkillInstall({
   className,
   freeRaw,
 }: SkillInstallProps): React.ReactElement {
+  const copy = useT().skills.install;
   const free = freeRaw !== undefined;
   const [activeId, setActiveId] = useState(options[0]?.id);
   const active = options.find((o) => o.id === activeId) ?? options[0];
@@ -92,7 +95,7 @@ export function SkillInstall({
       <div className="mb-2 flex items-center justify-between gap-3">
         <div
           role="tablist"
-          aria-label="Install scope"
+          aria-label={copy.scopeAriaLabel}
           className="flex rounded-lg bg-foreground/5 p-0.5"
         >
           {options.map((option) => {
@@ -103,7 +106,7 @@ export function SkillInstall({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                title={`Saves to ${option.path}. ${option.hint}`}
+                title={`${format(copy.savesTo, { path: option.path })} ${option.hint}`}
                 onClick={() => setActiveId(option.id)}
                 className={cn(
                   "relative rounded-md px-2.5 py-1 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
@@ -133,8 +136,8 @@ export function SkillInstall({
             type="button"
             onClick={() => ready && file.copy(ready.raw)}
             disabled={!ready}
-            aria-label="Copy SKILL.md contents"
-            title={ready ? "Copy SKILL.md" : "Pro only"}
+            aria-label={copy.copyFileAriaLabel}
+            title={ready ? copy.copyFileTitle : copy.proOnly}
             className={ICON_ACTION}
           >
             {file.hasCopied ? (
@@ -147,8 +150,8 @@ export function SkillInstall({
             type="button"
             onClick={download}
             disabled={!ready}
-            aria-label="Download SKILL.md"
-            title={ready ? "Download SKILL.md" : "Pro only"}
+            aria-label={copy.downloadAriaLabel}
+            title={ready ? copy.downloadTitle : copy.proOnly}
             className={ICON_ACTION}
           >
             <DownloadIcon className="size-4" />
@@ -164,7 +167,7 @@ export function SkillInstall({
                 "font-mono text-[13px] whitespace-nowrap transition-opacity",
                 !ready && "opacity-60",
               )}
-              title={`Saves to ${active.path}`}
+              title={format(copy.savesTo, { path: active.path })}
             >
               <span className="select-none text-neutral-400 dark:text-neutral-600">
                 ${" "}
@@ -187,12 +190,8 @@ export function SkillInstall({
             <button
               type="button"
               onClick={() => command.copy(fullCommand)}
-              aria-label="Copy install command"
-              title={
-                free
-                  ? "Copy install command"
-                  : "Works for 10 minutes once copied"
-              }
+              aria-label={copy.copyCommandAriaLabel}
+              title={free ? copy.copyCommandTitle : copy.tokenExpiryTitle}
               className="flex w-11 shrink-0 items-center justify-center border-l border-black/5 text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 focus-visible:bg-black/5 focus-visible:outline-none dark:border-white/5 dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-neutral-100 dark:focus-visible:bg-white/5"
             >
               {command.hasCopied ? (
@@ -212,7 +211,7 @@ export function SkillInstall({
               )}
             >
               <LockIcon className="size-3.5 text-brand" />
-              Pro
+              {copy.proButton}
             </Link>
           )}
         </div>
@@ -227,19 +226,19 @@ export function SkillInstall({
             />
             <span className="truncate">
               {user && failed
-                ? "Couldn't load your install command."
+                ? copy.loadFailed
                 : user
-                  ? `${user.email} has no active plan.`
-                  : "Included with Nyx UI Pro."}
+                  ? format(copy.noPlan, { email: user.email ?? "" })
+                  : copy.includedWithPro}
             </span>
           </p>
           {user && failed ? (
             <button type="button" onClick={retry} className={NOTE_ACTION}>
-              Try again
+              {copy.tryAgain}
             </button>
           ) : user ? (
             <Link href={PRO_URL} prefetch={false} className={NOTE_ACTION}>
-              Get Pro
+              {copy.getPro}
               <ArrowRight aria-hidden className="size-3" />
             </Link>
           ) : null}

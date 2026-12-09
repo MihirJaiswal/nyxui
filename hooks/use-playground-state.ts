@@ -13,6 +13,8 @@ import type { ComponentConfig, ComponentPropValue } from "@/types/playground";
 import { componentRegistry } from "@/components/playground/registry";
 import { generatePlaygroundCode, type CodeVariant } from "@/lib/codegen";
 import { playgroundComponentHref } from "@/lib/links";
+import { localizeHref } from "@/lib/i18n/config";
+import { useLocale } from "@/components/i18n/I18nProvider";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import {
   generateDefaultConfig,
@@ -32,6 +34,7 @@ export function usePlaygroundState(initialComponent?: string) {
   const isManualSelectionRef = useRef(false);
   const searchParams = useSearchParams();
   const router = useRouter();
+  const locale = useLocale();
 
   const { copy: copyLink, hasCopied: linkCopied } = useCopyToClipboard({
     timeout: 2000,
@@ -93,13 +96,16 @@ export function usePlaygroundState(initialComponent?: string) {
         setSelectedComponent(componentKey);
 
         startTransition(() => {
-          router.replace(playgroundComponentHref(componentKey), {
-            scroll: false,
-          });
+          router.replace(
+            localizeHref(playgroundComponentHref(componentKey), locale),
+            {
+              scroll: false,
+            },
+          );
         });
       }
     },
-    [selectedComponent, router],
+    [selectedComponent, router, locale],
   );
 
   const handlePropertyChange = useCallback(
@@ -141,8 +147,8 @@ export function usePlaygroundState(initialComponent?: string) {
     setSelectedComponent("");
     setComponentConfig({});
     localStorage.removeItem(PLAYGROUND_STORAGE_KEY);
-    router.replace("/playground", { scroll: false });
-  }, [router]);
+    router.replace(localizeHref("/playground", locale), { scroll: false });
+  }, [router, locale]);
 
   const handleCopyCode = useCallback(
     async (variant: CodeVariant = "jsx") => {
@@ -174,12 +180,12 @@ export function usePlaygroundState(initialComponent?: string) {
     }
 
     const url = new URL(window.location.href);
-    url.pathname = "/playground";
+    url.pathname = localizeHref("/playground", locale);
     url.searchParams.set("component", selectedComponent);
     url.searchParams.set("config", encodeConfig(componentConfig));
 
     copyLink(url.toString()).catch(() => toast("Failed to copy link"));
-  }, [selectedComponent, componentConfig, copyLink]);
+  }, [selectedComponent, componentConfig, copyLink, locale]);
 
   return {
     selectedComponent,

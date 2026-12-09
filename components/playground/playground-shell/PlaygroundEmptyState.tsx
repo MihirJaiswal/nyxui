@@ -7,6 +7,7 @@ import {
   MAIN_OUTER_CLASSNAME,
 } from "@/hooks/use-sidebar-panel-sizes";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export const PlaygroundEmptyState = () => {
   return (
@@ -26,6 +27,7 @@ export const PlaygroundEmptyState = () => {
 // Loading fallback — mirrors the "not measured yet" fallback in
 // PlaygroundContent so the SSR → client swap is pixel-identical.
 export const PlaygroundLoading = () => {
+  const t = useT().docs.playground;
   return (
     <div
       className="h-full flex flex-col bg-background w-full
@@ -39,7 +41,7 @@ export const PlaygroundLoading = () => {
               <div className="text-center">
                 <LoadingSpinner size={32} className="mx-auto mb-4" />
                 <p className="text-sm lg:text-base text-muted-foreground">
-                  Loading playground...
+                  {t.loading}
                 </p>
               </div>
             </div>
@@ -56,10 +58,10 @@ export const PlaygroundLoading = () => {
           <div className="sticky top-16 z-30 flex justify-start mt-3">
             <TabsList className="h-8 w-50">
               <TabsTrigger value="preview" className="text-sm">
-                Preview
+                {t.preview}
               </TabsTrigger>
               <TabsTrigger value="props" className="text-sm">
-                Props
+                {t.props}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -68,9 +70,7 @@ export const PlaygroundLoading = () => {
               <div className="flex-1 flex items-center justify-center p-6">
                 <div className="text-center">
                   <LoadingSpinner size={32} className="mx-auto mb-4" />
-                  <p className="text-sm text-muted-foreground">
-                    Loading playground...
-                  </p>
+                  <p className="text-sm text-muted-foreground">{t.loading}</p>
                 </div>
               </div>
             </div>

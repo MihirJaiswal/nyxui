@@ -7,6 +7,7 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { VariantProps } from "class-variance-authority";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface CopyButtonProps
   extends React.ComponentProps<"button">,
@@ -22,8 +23,10 @@ export function CopyButton({
   src,
   variant = "ghost",
   event,
+  "aria-label": ariaLabel,
   ...props
 }: CopyButtonProps) {
+  const t = useT();
   const { copy, hasCopied } = useCopyToClipboard();
 
   return (
@@ -47,9 +50,10 @@ export function CopyButton({
           }
         });
       }}
+      aria-label={ariaLabel ?? t.docs.code.copy}
       {...props}
     >
-      <span className="sr-only">Copy</span>
+      <span className="sr-only">{t.docs.code.copy}</span>
       {hasCopied ? <CheckIcon className="text-brand" /> : <CopyIcon />}
     </Button>
   );

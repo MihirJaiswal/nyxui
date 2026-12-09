@@ -22,10 +22,11 @@ import {
 } from "lucide-react";
 import { previewHref } from "@/lib/links";
 import { componentsData } from "@/registry/Data";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import * as React from "react";
 import { ReplayButton } from "./replay-button";
 import { ProSourceWarmer } from "@/components/components/code-block/pro-code-gate";
+import { useT } from "@/components/i18n/I18nProvider";
 
 /**
  * Mobile-only 3-dot menu. Replaces the crowded Preview/Code tabs +
@@ -41,6 +42,7 @@ function MobileMenu({
   isPro: boolean;
   onTabChange: (value: string) => void;
 }) {
+  const t = useT().docs.preview;
   const replay = () =>
     window.dispatchEvent(new CustomEvent("nyxui:replay", { detail: { name } }));
 
@@ -48,23 +50,23 @@ function MobileMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground dark:hover:bg-muted/50"
-        aria-label="More options"
+        aria-label={t.moreOptions}
       >
         <MoreVertical size={16} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuItem onClick={() => onTabChange("preview")}>
           <Eye />
-          Preview
+          {t.preview}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => onTabChange("code")}>
-          {isPro && <Lock aria-label="Pro" />}
-          Code
+          {isPro && <Lock aria-label={t.pro} />}
+          {t.code}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={replay}>
           <RotateCcw />
-          Replay
+          {t.replay}
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link
@@ -73,7 +75,7 @@ function MobileMenu({
             rel="noopener noreferrer"
           >
             <Maximize />
-            Full screen
+            {t.fullScreen}
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -100,6 +102,7 @@ export function ComponentPreview({
   titled = false,
   ...props
 }: ComponentPreviewProps) {
+  const t = useT().docs.preview;
   const Codes = React.Children.toArray(children) as React.ReactElement[];
   const Code = Codes[0];
 
@@ -110,17 +113,17 @@ export function ComponentPreview({
       console.error(`Component with name "${name}" not found in registry.`);
       return (
         <p className="text-sm text-muted-foreground">
-          Component{" "}
+          {t.notFoundBefore}{" "}
           <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">
             {name}
           </code>{" "}
-          not found in registry.
+          {t.notFoundAfter}
         </p>
       );
     }
 
     return <Component />;
-  }, [name]);
+  }, [name, t]);
   const isTallPreview = name === "3d-layered-card-demo";
   const isBlobPreview = name === "morphing-blob-demo";
   // Pro items get a lock icon in the Code tab so it's obvious the
@@ -165,15 +168,15 @@ export function ComponentPreview({
                   value="preview"
                   className="h-6 rounded-md border-0 bg-transparent px-2.5 py-0 text-xs font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                 >
-                  <span>Preview</span>
+                  <span>{t.preview}</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="code"
                   className="h-6 rounded-md border-0 bg-transparent px-2.5 py-0 text-xs font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    {isPro && <Lock aria-label="Pro" className="size-3" />}
-                    Code
+                    {isPro && <Lock aria-label={t.pro} className="size-3" />}
+                    {t.code}
                   </span>
                 </TabsTrigger>
               </TabsList>
@@ -184,7 +187,7 @@ export function ComponentPreview({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
-                  aria-label="Open in full screen"
+                  aria-label={t.openFullScreen}
                 >
                   <Maximize size={16} />
                 </Link>
@@ -203,7 +206,7 @@ export function ComponentPreview({
                 fallback={
                   <div className="flex min-h-72 w-full flex-1 items-center justify-center text-sm text-muted-foreground">
                     <Loader className="mr-2 size-4 animate-spin" />
-                    Loading...
+                    {t.loading}
                   </div>
                 }
               >
@@ -242,15 +245,15 @@ export function ComponentPreview({
                 value="preview"
                 className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
               >
-                <span>Preview</span>
+                <span>{t.preview}</span>
               </TabsTrigger>
               <TabsTrigger
                 value="code"
                 className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  {isPro && <Lock aria-label="Pro" className="size-3.5" />}
-                  Code
+                  {isPro && <Lock aria-label={t.pro} className="size-3.5" />}
+                  {t.code}
                 </span>
               </TabsTrigger>
             </TabsList>
@@ -259,7 +262,7 @@ export function ComponentPreview({
               target="_blank"
               rel="noopener noreferrer"
               className="hidden size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex dark:hover:bg-muted/50"
-              aria-label="Open in full screen"
+              aria-label={t.openFullScreen}
             >
               <Maximize size={16} />
             </Link>
@@ -285,7 +288,7 @@ export function ComponentPreview({
               fallback={
                 <div className="flex min-h-72 w-full flex-1 items-center justify-center text-sm text-muted-foreground">
                   <Loader className="mr-2 size-4 animate-spin" />
-                  Loading...
+                  {t.loading}
                 </div>
               }
             >

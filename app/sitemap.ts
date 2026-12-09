@@ -1,4 +1,11 @@
 import { MetadataRoute } from "next";
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  localizeHref,
+  stripLocale,
+} from "@/lib/i18n/config";
+import { languageAlternates } from "@/lib/i18n/seo";
 import { allDocs } from "content-collections";
 import { absoluteUrl } from "@/lib/utils";
 import { categoryHref, itemHref, siteLinks } from "@/lib/links";
@@ -146,5 +153,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (page, index, self) => index === self.findIndex((p) => p.url === page.url),
   );
 
-  return uniquePages;
+  // Every page in every language, each listing all its alternates, so
+  // search engines index the translations as their own pages.
+  return uniquePages.flatMap((page) => {
+    const { languages } = languageAlternates(page.url, DEFAULT_LOCALE);
+    return LOCALES.map((locale) => ({
+      ...page,
+      url: absoluteUrl(
+        localizeHref(stripLocale(new URL(page.url).pathname).path, locale),
+      ),
+      alternates: { languages: languages as Record<string, string> },
+    }));
+  });
 }

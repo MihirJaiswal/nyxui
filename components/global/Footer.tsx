@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/i18n/link";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import {
   blockCategoryHref,
   categoryHref,
@@ -14,78 +14,107 @@ import {
 import { INNER, containerVariantFor } from "@/lib/layout";
 import { cn, getCurrentYear } from "@/lib/utils";
 import { XTwitterIcon } from "./icons/XTwitterIcon";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n/messages";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
-const LINK_GROUPS: { title: string; links: FooterLink[] }[] = [
-  {
-    title: "Components",
-    links: [
-      {
-        label: "Cyberpunk Card",
-        href: itemHref("components", "cyberpunk-card"),
-      },
-      { label: "Morphing Blob", href: itemHref("components", "morphing-blob") },
-      { label: "Terminal", href: itemHref("components", "terminal") },
-      {
-        label: "Aurora Background",
-        href: itemHref("components", "bubble-background"),
-      },
-      { label: "Marquee", href: itemHref("components", "marquee") },
-      { label: "Shining Card", href: itemHref("components", "shining-card") },
-      { label: "Glow Card", href: itemHref("components", "glow-card") },
-      { label: "Logo Cycle", href: itemHref("components", "logo-cycle") },
-      { label: "Lamp Heading", href: itemHref("components", "lamp-heading") },
-      { label: "Animated Text", href: itemHref("components", "animated-text") },
-      { label: "Image Scanner", href: itemHref("components", "image-scanner") },
-      { label: "View all", href: siteLinks.components },
-    ],
-  },
-  {
-    title: "Blocks",
-    links: [
-      { label: "Hero Sections", href: blockCategoryHref("Hero") },
-      { label: "Navigation", href: blockCategoryHref("Navigation") },
-      { label: "Feature Sections", href: blockCategoryHref("Feature") },
-      { label: "Bento Grids", href: blockCategoryHref("Bento") },
-      { label: "Interactions", href: blockCategoryHref("Interactions") },
-      { label: "Logo Clouds", href: blockCategoryHref("Logo Cloud") },
-      { label: "Mockups", href: blockCategoryHref("Mockups") },
-      { label: "Pricing", href: blockCategoryHref("Pricing") },
-      { label: "Footers", href: blockCategoryHref("Footer") },
-      { label: "View all", href: siteLinks.blocks },
-    ],
-  },
-  {
-    title: "Library",
-    links: [
-      { label: "Components", href: siteLinks.components },
-      { label: "Blocks", href: siteLinks.blocks },
-      { label: "Templates", href: siteLinks.templates },
-      { label: "Playground", href: siteLinks.playground },
-      { label: "Agent Skills", href: siteLinks.skills },
-      { label: "Categories", href: siteLinks.category },
-      { label: "Documentation", href: siteLinks.docs },
-      { label: "Pro", href: "/pro" },
-      { label: "Design Engineering", href: "/design-engineering" },
-      { label: "Sponsor", href: siteLinks.sponsor },
-    ],
-  },
-  {
-    title: "Categories",
-    links: [
-      { label: "Cards", href: categoryHref("Cards") },
-      { label: "Animation", href: categoryHref("Animation") },
-      { label: "Typography", href: categoryHref("Typography") },
-      { label: "Interactive", href: categoryHref("Interactive") },
-      { label: "Effects", href: categoryHref("Effects") },
-      { label: "Loaders", href: categoryHref("Loaders") },
-      { label: "Logos", href: categoryHref("Logos") },
-      { label: "Backgrounds", href: categoryHref("Background") },
-      { label: "Media", href: categoryHref("Media") },
-    ],
-  },
-];
+type LinkGroupId = "components" | "blocks" | "library" | "categories";
+
+/**
+ * Footer columns. Component names stay in English (they are registry item
+ * names); everything else reads from the dictionary at render time.
+ */
+function getLinkGroups(
+  t: Messages,
+): { id: LinkGroupId; title: string; links: FooterLink[] }[] {
+  const f = t.global.footer;
+  return [
+    {
+      id: "components",
+      title: f.groups.components,
+      links: [
+        {
+          label: "Cyberpunk Card",
+          href: itemHref("components", "cyberpunk-card"),
+        },
+        {
+          label: "Morphing Blob",
+          href: itemHref("components", "morphing-blob"),
+        },
+        { label: "Terminal", href: itemHref("components", "terminal") },
+        {
+          label: "Aurora Background",
+          href: itemHref("components", "bubble-background"),
+        },
+        { label: "Marquee", href: itemHref("components", "marquee") },
+        { label: "Shining Card", href: itemHref("components", "shining-card") },
+        { label: "Glow Card", href: itemHref("components", "glow-card") },
+        { label: "Logo Cycle", href: itemHref("components", "logo-cycle") },
+        { label: "Lamp Heading", href: itemHref("components", "lamp-heading") },
+        {
+          label: "Animated Text",
+          href: itemHref("components", "animated-text"),
+        },
+        {
+          label: "Image Scanner",
+          href: itemHref("components", "image-scanner"),
+        },
+        { label: f.viewAll, href: siteLinks.components },
+      ],
+    },
+    {
+      id: "blocks",
+      title: f.groups.blocks,
+      links: [
+        { label: f.blocks.hero, href: blockCategoryHref("Hero") },
+        { label: f.blocks.navigation, href: blockCategoryHref("Navigation") },
+        { label: f.blocks.feature, href: blockCategoryHref("Feature") },
+        { label: f.blocks.bento, href: blockCategoryHref("Bento") },
+        {
+          label: f.blocks.interactions,
+          href: blockCategoryHref("Interactions"),
+        },
+        { label: f.blocks.logoCloud, href: blockCategoryHref("Logo Cloud") },
+        { label: f.blocks.mockups, href: blockCategoryHref("Mockups") },
+        { label: f.blocks.pricing, href: blockCategoryHref("Pricing") },
+        { label: f.blocks.footer, href: blockCategoryHref("Footer") },
+        { label: f.viewAll, href: siteLinks.blocks },
+      ],
+    },
+    {
+      id: "library",
+      title: f.groups.library,
+      links: [
+        { label: f.library.components, href: siteLinks.components },
+        { label: f.library.blocks, href: siteLinks.blocks },
+        { label: f.library.templates, href: siteLinks.templates },
+        { label: f.library.playground, href: siteLinks.playground },
+        { label: f.library.skills, href: siteLinks.skills },
+        { label: f.library.categories, href: siteLinks.category },
+        { label: f.library.docs, href: siteLinks.docs },
+        { label: f.library.pro, href: "/pro" },
+        { label: f.library.designEngineering, href: "/design-engineering" },
+        { label: f.library.sponsor, href: siteLinks.sponsor },
+      ],
+    },
+    {
+      id: "categories",
+      title: f.groups.categories,
+      links: [
+        { label: f.categories.cards, href: categoryHref("Cards") },
+        { label: f.categories.animation, href: categoryHref("Animation") },
+        { label: f.categories.typography, href: categoryHref("Typography") },
+        { label: f.categories.interactive, href: categoryHref("Interactive") },
+        { label: f.categories.effects, href: categoryHref("Effects") },
+        { label: f.categories.loaders, href: categoryHref("Loaders") },
+        { label: f.categories.logos, href: categoryHref("Logos") },
+        { label: f.categories.backgrounds, href: categoryHref("Background") },
+        { label: f.categories.media, href: categoryHref("Media") },
+      ],
+    },
+  ];
+}
 
 const SOCIALS = [
   { label: "X / Twitter", href: externalLinks.twitter, icon: XTwitterIcon },
@@ -138,10 +167,11 @@ function FooterLinkItem({ label, href, external }: FooterLink) {
 }
 
 function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
+  const t = useT();
   return (
     <motion.nav
       className="flex flex-col gap-4"
-      aria-label={`${title} links`}
+      aria-label={format(t.global.footer.groupLinks, { title })}
       variants={itemVariants}
     >
       <h2 className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted-foreground">
@@ -149,7 +179,7 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
       </h2>
       <div className="flex flex-col items-start gap-2.5">
         {links.map((link) => (
-          <FooterLinkItem key={link.label} {...link} />
+          <FooterLinkItem key={link.href} {...link} />
         ))}
       </div>
     </motion.nav>
@@ -157,20 +187,22 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
 }
 
 export default function FooterSection() {
+  const t = useT();
   const prefersReducedMotion = useReducedMotion();
   const initial = prefersReducedMotion ? undefined : ("hidden" as const);
   const animate = prefersReducedMotion ? undefined : ("visible" as const);
-  const isNarrow = containerVariantFor(usePathname()) === "narrow";
-  const container = INNER[containerVariantFor(usePathname())];
+  const isNarrow = containerVariantFor(useSitePathname()) === "narrow";
+  const container = INNER[containerVariantFor(useSitePathname())];
+  const linkGroups = getLinkGroups(t);
   const groups = isNarrow
-    ? LINK_GROUPS.filter((group) => group.title !== "Categories")
-    : LINK_GROUPS;
+    ? linkGroups.filter((group) => group.id !== "categories")
+    : linkGroups;
 
   return (
     <footer
       className="relative w-full border-t border-border/60 bg-background"
       role="contentinfo"
-      aria-label="Site footer"
+      aria-label={t.global.footer.siteFooter}
     >
       <div className={cn(container, "flex flex-col")}>
         <motion.div
@@ -191,7 +223,7 @@ export default function FooterSection() {
           >
             <Link
               href={siteLinks.home}
-              aria-label="nyxui — home"
+              aria-label={t.global.footer.homeLink}
               className="w-fit"
             >
               <p className="text-2xl leading-none font-semibold tracking-tight">
@@ -200,11 +232,10 @@ export default function FooterSection() {
               </p>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground max-w-84">
-              Modern components, blocks and templates for developers. Copy,
-              paste, ship.
+              {t.global.footer.tagline}
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Built by{" "}
+              {t.global.footer.builtBy}{" "}
               <a
                 href={externalLinks.portfolio}
                 target="_blank"
@@ -215,7 +246,7 @@ export default function FooterSection() {
               </a>
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Also by Mihir:{" "}
+              {t.global.footer.alsoBy}{" "}
               {SIBLING_SITES.map(({ label, href }, i) => (
                 <span key={label}>
                   {i > 0 && " · "}
@@ -232,7 +263,7 @@ export default function FooterSection() {
             </p>
             <div
               className="flex items-center gap-2"
-              aria-label="Social media links"
+              aria-label={t.global.footer.socialLinks}
             >
               {SOCIALS.map(({ label, href, icon: Icon }) => (
                 <motion.a
@@ -252,8 +283,8 @@ export default function FooterSection() {
             </div>
           </motion.div>
 
-          {groups.map(({ title, links }) => (
-            <LinkGroup key={title} title={title} links={links} />
+          {groups.map(({ id, title, links }) => (
+            <LinkGroup key={id} title={title} links={links} />
           ))}
         </motion.div>
       </div>
@@ -263,10 +294,10 @@ export default function FooterSection() {
       <div className={cn(container, "flex flex-col")}>
         <div className="flex flex-col items-center justify-between gap-3 py-5 sm:flex-row">
           <span className="font-mono text-xs text-muted-foreground">
-            © {getCurrentYear()} nyxui — Mihir Jaiswal. All rights reserved.
+            {format(t.global.footer.copyright, { year: getCurrentYear() })}
           </span>
           <span className="font-mono text-10 tracking-widest uppercase text-foreground/40">
-            Copy · Paste · Ship
+            {t.global.footer.motto}
           </span>
         </div>
       </div>

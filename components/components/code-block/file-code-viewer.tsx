@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronRight, File, Folder } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/components/code-block/copy-button";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export interface FileCodeViewerFile {
   /** Raw source (used for copy). */
@@ -244,6 +245,7 @@ export function FileCodeViewer({
   files: FileCodeViewerFile[];
   className?: string;
 }) {
+  const t = useT();
   const visibleFiles = React.useMemo(() => stripCommonPrefix(files), [files]);
 
   const [activePath, setActivePath] = React.useState(
@@ -274,7 +276,7 @@ export function FileCodeViewer({
       {showTree && (
         <div className="flex min-h-full w-full shrink-0 flex-col border-b border-border bg-muted/40 sm:w-64 sm:self-stretch sm:border-r sm:border-b-0">
           <div className="flex h-12 shrink-0 items-center border-b border-border px-4 text-sm font-medium text-muted-foreground">
-            Files
+            {t.docs.code.files}
           </div>
           <div className="flex flex-1 flex-col overflow-y-auto py-1">
             <FolderTree
@@ -301,7 +303,6 @@ export function FileCodeViewer({
             value={activeFile.code}
             src={activeFile.path}
             event="copy_source_code"
-            aria-label="Copy"
             data-slot="copy-button"
             data-variant="ghost"
             data-size="icon-xs"

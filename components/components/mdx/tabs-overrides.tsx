@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 export const stepOverrides = {
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
@@ -51,7 +52,7 @@ export const tabsOverrides = {
       )}
       {...props}
     >
-      {children === "CLI" ? "Command" : children}
+      {children === "CLI" ? getT().docs.code.command : children}
     </TabsTrigger>
   ),
   TabsContent: ({

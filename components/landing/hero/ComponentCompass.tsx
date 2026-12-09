@@ -19,6 +19,7 @@ import {
 } from "react";
 
 import { playHoverTick, preloadTick } from "@/lib/hover-tick";
+import { useT } from "@/components/i18n/I18nProvider";
 import { COMPASS_GEOMETRY } from "../../../lib/compass-geometry";
 import { CompassTrack } from "./CompassTrack";
 import type { LandingComponent } from "../../../types/landing";
@@ -121,6 +122,7 @@ export function ComponentCompass({
   const wheelTimerRef = useRef<number | null>(null);
   const lastSoundedLineRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const t = useT();
 
   const snapToRawIndex = useCallback(
     (rawIndex: number): void => {
@@ -331,7 +333,7 @@ export function ComponentCompass({
           onClickCapture={handleClickCapture}
           className="relative h-72 md:h-90 w-full max-w-295 cursor-grab touch-pan-y select-none overflow-hidden outline-none active:cursor-grabbing focus-visible:ring-1 focus-visible:ring-brand/60 mt-2"
           tabIndex={0}
-          aria-label="Curved component compass. Drag to rotate and browse."
+          aria-label={t.landing.compass.ariaLabel}
         >
           <div
             className="absolute top-0 aspect-square compass-wheel"

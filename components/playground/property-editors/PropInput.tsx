@@ -19,6 +19,8 @@ import {
   isColorArrayValue,
   isColorMapValue,
 } from "@/lib/playground-color-utils";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface PropInputProps {
   property: string;
@@ -28,6 +30,10 @@ interface PropInputProps {
 }
 
 export function PropInput({ property, prop, value, onChange }: PropInputProps) {
+  const t = useT().docs.playground;
+  const enterPlaceholder = (): string =>
+    prop.placeholder ||
+    format(t.enterValue, { label: prop.label.toLowerCase() });
   switch (prop.type) {
     case "string": {
       return (
@@ -47,7 +53,7 @@ export function PropInput({ property, prop, value, onChange }: PropInputProps) {
           type="text"
           value={String(value || "")}
           onChange={(e) => onChange(property, e.target.value)}
-          placeholder={prop.placeholder || "e.g. text-rose-300 font-bold"}
+          placeholder={prop.placeholder || t.classNamesPlaceholder}
           className="h-9 border-border/60 bg-background text-sm"
         />
       );
@@ -61,9 +67,7 @@ export function PropInput({ property, prop, value, onChange }: PropInputProps) {
             value={String(value || "")}
             onChange={(newValue) => onChange(property, newValue)}
             language="tsx"
-            placeholder={
-              prop.placeholder || `Enter ${prop.label.toLowerCase()}...`
-            }
+            placeholder={enterPlaceholder()}
             className="w-full"
             maxHeight={300}
           />
@@ -73,9 +77,7 @@ export function PropInput({ property, prop, value, onChange }: PropInputProps) {
         <Textarea
           value={String(value || "")}
           onChange={(e) => onChange(property, e.target.value)}
-          placeholder={
-            prop.placeholder || `Enter ${prop.label.toLowerCase()}...`
-          }
+          placeholder={enterPlaceholder()}
           className="min-h-24 resize-none border-border/60 bg-background text-sm"
           rows={4}
         />
@@ -127,7 +129,7 @@ export function PropInput({ property, prop, value, onChange }: PropInputProps) {
       return (
         <div className="flex h-9 items-center justify-between">
           <span className="text-sm text-muted-foreground">
-            {boolValue ? "Enabled" : "Disabled"}
+            {boolValue ? t.enabled : t.disabled}
           </span>
           <Switch
             checked={boolValue}
@@ -179,7 +181,7 @@ export function PropInput({ property, prop, value, onChange }: PropInputProps) {
             {objectValue.map((colorValue, index) => (
               <div key={index}>
                 <ColorValueControl
-                  label={`Color ${index + 1}`}
+                  label={format(t.colorN, { n: index + 1 })}
                   value={colorValue}
                   onValueChange={(nextValue) => {
                     const nextColors = [...objectValue];

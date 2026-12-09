@@ -3,10 +3,12 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 import {
   BentoComponentName,
   BentoComponentPreview,
 } from "./BentoComponentPreview";
+import { Gap } from "@/components/i18n/Gap";
 
 interface BentoCellDefinition {
   className: string;
@@ -154,33 +156,35 @@ function BentoCell({
 
 export function ComponentBentoGrid(): React.ReactElement {
   const shouldReduceMotion = useReducedMotion();
+  const t = useT();
   const [activeLayoutIndex] = useState(0);
   const activeLayout: BentoLayoutDefinition = BENTO_LAYOUTS[activeLayoutIndex];
 
   return (
     <section
-      aria-label="Featured component showcase"
+      aria-label={t.landing.bento.ariaLabel}
       className="relative left-1/2 w-screen -translate-x-1/2"
     >
       <div className="relative mx-auto max-w-295 border-x border-border/60 pt-12">
         <div className="grid border-b border-border/60 md:grid-cols-2">
           <div className="px-6 sm:py-14 sm:px-10 md:px-12 md:py-18">
             <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-brand">
-              The component collection
+              {t.landing.bento.eyebrow}
             </p>
             <h2 className="max-w-xl text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
-              Design basics.
+              {t.landing.bento.titleLine1}
               <br />
-              Defining{" "}
-              <span className="font-caveat text-brand text-6xl">details.</span>
+              {t.landing.bento.titleLine2}
+              <Gap />
+              <span className="font-caveat text-brand text-6xl">
+                {t.landing.bento.titleAccent}
+              </span>
             </h2>
           </div>
 
           <div className="flex items-end px-6 py-10 sm:px-10 md:px-12 md:py-18">
             <p className="max-w-lg text-base leading-7 text-muted-foreground">
-              From tactile controls to cinematic effects, every piece is built
-              to be copied, tuned, and shipped without sanding off its
-              personality.
+              {t.landing.bento.description}
             </p>
           </div>
         </div>

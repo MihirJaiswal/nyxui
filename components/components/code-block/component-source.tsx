@@ -13,7 +13,7 @@ export function ComponentSource({
 }: ComponentSourceProps) {
   return (
     <CodeBlockWrapper
-      expandButtonTitle="Expand"
+      compactLabel
       className={cn("my-6 overflow-hidden rounded-md", className)}
       {...props}
     >

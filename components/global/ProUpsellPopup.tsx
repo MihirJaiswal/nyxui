@@ -1,18 +1,20 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/i18n/link";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 import { Button } from "@/components/ui/button";
+import { useT } from "@/components/i18n/I18nProvider";
 
 const SESSION_KEY = "nyxui-pro-popup-dismissed";
 
 export function ProUpsellPopup() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useSitePathname();
+  const t = useT();
 
   useEffect(() => {
     if (window.sessionStorage.getItem(SESSION_KEY)) return;
@@ -47,7 +49,7 @@ export function ProUpsellPopup() {
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Close"
+              aria-label={t.global.proUpsell.close}
               className="absolute end-2 top-2 z-10 inline-flex size-6 items-center justify-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X className="size-4" />
@@ -58,19 +60,19 @@ export function ProUpsellPopup() {
           <div className="flex flex-col gap-3 p-4">
             <div className="flex flex-col gap-1.5">
               <h3 className="font-semibold text-base">
-                Build faster with Nyx UI Pro
+                {t.global.proUpsell.title}
               </h3>
               <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Premium blocks, templates, and patterns. Copy, paste, ship.
+                {t.global.proUpsell.description}
               </p>
             </div>
             <div className="flex items-center gap-2 pt-1">
               <Button variant="outline" size="sm" onClick={dismiss}>
-                Close
+                {t.global.proUpsell.close}
               </Button>
               <Button asChild size="sm" className="flex-1">
                 <Link href="/pro" onClick={dismiss}>
-                  Explore Pro
+                  {t.global.proUpsell.explore}
                 </Link>
               </Button>
             </div>

@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { hexToRgbString } from "@/lib/colors";
 import type { ComponentProp } from "@/types/playground";
 import { getColorPickerValue } from "@/lib/playground-color-utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface ColorValueControlProps {
   label: string;
@@ -18,6 +19,7 @@ export function ColorValueControl({
   onValueChange,
   colorFormat = "css",
 }: ColorValueControlProps) {
+  const t = useT();
   const pickerValue = getColorPickerValue(value);
 
   return (
@@ -32,7 +34,7 @@ export function ColorValueControl({
               : event.target.value,
           )
         }
-        aria-label={label || "Color value"}
+        aria-label={label || t.docs.playground.colorValue}
         className="h-10 w-10 shrink-0 cursor-pointer rounded-md bg-transparent p-0.5"
       />
       <div className="min-w-0 flex-1 space-y-1">

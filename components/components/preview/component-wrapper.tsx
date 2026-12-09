@@ -6,6 +6,7 @@ import { RotateCcw } from "lucide-react";
 import React from "react";
 import { OpenInV0Button } from "./open-in-v0-button";
 import { registryItemUrl } from "@/lib/links";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface ComponentWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
   name: string;
@@ -21,6 +22,7 @@ export const ComponentWrapper = ({
   stageClassName,
   type = "components",
 }: ComponentWrapperProps) => {
+  const t = useT();
   const [key, setKey] = React.useState(0);
   const isBlock = type === "blocks";
 
@@ -41,7 +43,7 @@ export const ComponentWrapper = ({
             className="relative z-30 size-7 rounded-[5px] border-none bg-transparent p-0 text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
             variant="ghost"
             size="icon"
-            aria-label="Replay"
+            aria-label={t.docs.preview.replay}
           >
             <RotateCcw size={16} />
           </Button>

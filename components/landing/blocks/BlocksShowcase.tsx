@@ -7,6 +7,8 @@ import { MorphLink } from "@/components/ui/morph-link";
 import { ComponentCard } from "@/components/components/gallery/ComponentCard";
 import { componentsData } from "@/registry/Data";
 import { blockCategoryHref, getBlockCategory } from "@/lib/links";
+import { useT } from "@/components/i18n/I18nProvider";
+import { Gap } from "@/components/i18n/Gap";
 
 const FEATURED_CATEGORIES = [
   "Navigation",
@@ -24,6 +26,7 @@ const CATEGORY_COVER: Record<string, string> = {
 export function BlocksShowcase(): React.ReactElement {
   const shouldReduceMotion = useReducedMotion();
   const reduceMotion = Boolean(shouldReduceMotion);
+  const t = useT();
 
   const featured = FEATURED_CATEGORIES.map((category) => {
     const blocksInCategory = Object.entries(componentsData.blocks).filter(
@@ -42,7 +45,7 @@ export function BlocksShowcase(): React.ReactElement {
 
   return (
     <section
-      aria-label="Blocks showcase"
+      aria-label={t.landing.blocks.ariaLabel}
       className="relative left-1/2 w-screen -translate-x-1/2 border-b border-border/60"
     >
       <div className="mx-auto max-w-295 border-x border-border/60 pt-12">
@@ -58,23 +61,23 @@ export function BlocksShowcase(): React.ReactElement {
         >
           <div>
             <p className="mb-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand">
-              Blocks
+              {t.landing.blocks.eyebrow}
             </p>
 
             <h2 className="max-w-xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
-              Awesome Sections
+              {t.landing.blocks.titleLine1}
               <br />
-              already{" "}
+              {t.landing.blocks.titleLine2}
+              <Gap />
               <span className="font-caveat text-brand text-5xl sm:text-6xl">
-                designed.
+                {t.landing.blocks.titleAccent}
               </span>
             </h2>
           </div>
 
           <div className="flex flex-col justify-end">
             <p className="max-w-lg text-base leading-7 text-muted-foreground">
-              Heroes, footers, bento grids, logo clouds and more — full-width
-              sections tuned for production, exclusive to nyx ui pro.
+              {t.landing.blocks.description}
             </p>
           </div>
         </motion.div>
@@ -114,7 +117,7 @@ export function BlocksShowcase(): React.ReactElement {
           <div className="absolute inset-x-0 bottom-10 flex justify-center">
             <MorphLink href="/blocks">
               <div className="flex items-center gap-1">
-                <span>Show more blocks</span>
+                <span>{t.landing.blocks.showMore}</span>
                 <ArrowUpRight className="inline size-4" />
               </div>
             </MorphLink>

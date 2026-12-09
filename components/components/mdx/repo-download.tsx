@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { externalLinks } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface RepoDownloadProps {
   url: string;
@@ -13,6 +14,7 @@ interface RepoDownloadProps {
 }
 
 export default function RepoDownload({ url, free = false }: RepoDownloadProps) {
+  const t = useT().docs.repoDownload;
   const [loading, setLoading] = useState(false);
 
   const handleDownload = async () => {
@@ -21,7 +23,7 @@ export default function RepoDownload({ url, free = false }: RepoDownloadProps) {
     try {
       window.location.href = url;
     } catch (error) {
-      toast.error("Error occured while downloading. Please try again.");
+      toast.error(t.error);
       console.error("error", error);
     } finally {
       setLoading(false);
@@ -38,7 +40,7 @@ export default function RepoDownload({ url, free = false }: RepoDownloadProps) {
           "not-prose group relative gap-2 rounded-lg",
         )}
       >
-        {loading ? "Downloading" : "Free Download"}
+        {loading ? t.downloading : t.freeDownload}
         {!loading && <Download className="size-4" />}
         {loading && <Loader className="size-4 animate-spin" />}
       </button>
@@ -58,7 +60,7 @@ export default function RepoDownload({ url, free = false }: RepoDownloadProps) {
       )}
     >
       <Github className="size-4" />
-      Buy Now
+      {t.buyNow}
       <ArrowRightIcon className="size-4 transition-all duration-300 ease-out group-hover:translate-x-1" />
     </a>
   );

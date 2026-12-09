@@ -1,6 +1,8 @@
+import { getT } from "@/lib/i18n/server";
 import { InstallCommandCopy } from "./InstallCommandCopy";
 
 export function LandingFeatureGrid(): React.ReactElement {
+  const t = getT();
   return (
     <div className="relative left-1/2 w-screen -translate-x-1/2 border-y border-border/60">
       <ul className="relative mx-auto grid max-w-295 divide-y divide-border/60 md:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -15,7 +17,7 @@ export function LandingFeatureGrid(): React.ReactElement {
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            Open source and free to use
+            {t.landing.featureGrid.openSource}
           </p>
         </li>
 
@@ -29,7 +31,7 @@ export function LandingFeatureGrid(): React.ReactElement {
             className="absolute -bottom-4 left-1/2 h-6 w-36 -translate-x-1/2 rounded-full bg-brand/35 blur-xl hidden dark:block"
           />
           <span className="relative z-10 font-caveat text-xl text-foreground/85">
-            Give it a try
+            {t.landing.featureGrid.tryIt}
           </span>
           <InstallCommandCopy />
         </li>
@@ -45,7 +47,7 @@ export function LandingFeatureGrid(): React.ReactElement {
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            Type-safe, customizable and easy to use
+            {t.landing.featureGrid.typeSafe}
           </p>
         </li>
       </ul>

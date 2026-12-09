@@ -6,13 +6,17 @@ import { useProAccess } from "@/components/providers/pro-access-provider";
 import { MorphLink } from "@/components/ui/morph-link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 import { CELL, Eyebrow, ProSection } from "./pro-section";
+import { Gap } from "@/components/i18n/Gap";
 
 /**
  * Full-bleed strip rendered between sections on pages that have a pricing
  * block and a signed-out user. Renders nothing when signed in.
  */
 export function SignInStrip() {
+  const t = useT();
   const { user, loading, signIn } = useProAccess();
   const [signingIn, setSigningIn] = useState(false);
 
@@ -32,14 +36,14 @@ export function SignInStrip() {
   return (
     <ProSection>
       <p className="px-6 py-6 text-sm text-muted-foreground sm:px-10 md:px-12">
-        Already bought, or want checkout pre-filled?{" "}
+        {t.pro.signIn.prompt}{" "}
         <button
           type="button"
           onClick={() => void handleSignIn()}
           disabled={signingIn || loading}
           className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-brand disabled:opacity-50"
         >
-          {signingIn ? "Signing in…" : "Sign in first."}
+          {signingIn ? t.pro.signIn.signingIn : t.pro.signIn.button}
         </button>
       </p>
     </ProSection>
@@ -61,25 +65,27 @@ interface PricingPlansProps {
   lifetimeProductId?: string;
 }
 
-const features = [
-  "Every Pro block, component & template",
-  "Full TypeScript source, CLI or copy-paste",
-  "New releases included",
-  "Unlimited personal & commercial projects",
-];
-
-const freeFeatures = [
-  "35 free animated components",
-  "CLI install or copy-paste",
-  "MIT licensed, use anywhere",
-  "Weekly additions to the free tier",
-];
-
 export function PricingPlans({
   annualProductId,
   lifetimeProductId,
 }: PricingPlansProps) {
+  const t = useT();
+  const copy = t.pro.pricing;
   const { user, entitled, plan } = useProAccess();
+
+  const features = [
+    copy.features.everything,
+    copy.features.source,
+    copy.features.releases,
+    copy.features.license,
+  ];
+
+  const freeFeatures = [
+    copy.freeFeatures.count,
+    copy.freeFeatures.install,
+    copy.freeFeatures.license,
+    copy.freeFeatures.weekly,
+  ];
 
   const checkoutHref = (productId?: string) => {
     if (!productId) return undefined;
@@ -94,22 +100,28 @@ export function PricingPlans({
     return (
       <ProSection>
         <div className={cn(CELL, "flex flex-col items-start")}>
-          <Eyebrow>Your plan</Eyebrow>
+          <Eyebrow>{copy.entitled.eyebrow}</Eyebrow>
           <h2 className="mt-5 max-w-2xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
-            You already have{" "}
+            {copy.entitled.titleLead}
+            <Gap />
             <span className="font-caveat text-5xl text-brand sm:text-6xl">
-              everything.
+              {copy.entitled.titleAccent}
             </span>
           </h2>
           <p className="mt-6 max-w-md text-muted-foreground">
-            {plan === "lifetime" ? "Lifetime access" : "Annual plan"}, active on{" "}
-            <span className="text-foreground">{user?.email}</span>. Every Pro
-            component is unlocked — open one and the code is right there.
+            {format(copy.entitled.activeOn, {
+              plan:
+                plan === "lifetime"
+                  ? copy.entitled.lifetime
+                  : copy.entitled.annual,
+            })}{" "}
+            <span className="text-foreground">{user?.email}</span>
+            {copy.entitled.unlocked}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <MorphLink href="/blocks">
               <div className="flex items-center gap-1">
-                <span>Browse Pro blocks</span>
+                <span>{copy.entitled.browseBlocks}</span>
                 <ArrowUpRight className="inline size-4" />
               </div>
             </MorphLink>
@@ -122,7 +134,7 @@ export function PricingPlans({
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              Manage billing
+              {copy.entitled.manageBilling}
             </a>
           </div>
         </div>
@@ -133,10 +145,11 @@ export function PricingPlans({
   const plans = [
     {
       id: "free" as const,
-      name: "Free",
+      name: copy.plans.free.name,
       price: "$0",
-      cadence: "forever",
-      blurb: "The open-source core. No account needed.",
+      cadence: copy.plans.free.cadence,
+      blurb: copy.plans.free.blurb,
+      cta: copy.browseFree,
       href: "/components",
       external: false,
       features: freeFeatures,
@@ -144,12 +157,13 @@ export function PricingPlans({
     },
     {
       id: "lifetime" as const,
-      name: "Lifetime",
+      name: copy.plans.lifetime.name,
       price: LIFETIME_PRICE,
       wasPrice: LIFETIME_WAS_PRICE,
-      offLabel: "17% off",
-      cadence: "one-time",
-      blurb: "Pay once. including everything added later.",
+      offLabel: format(copy.percentOff, { percent: 17 }),
+      cadence: copy.plans.lifetime.cadence,
+      blurb: copy.plans.lifetime.blurb,
+      cta: copy.plans.lifetime.cta,
       href: checkoutHref(lifetimeProductId),
       external: false,
       features,
@@ -157,12 +171,13 @@ export function PricingPlans({
     },
     {
       id: "annual" as const,
-      name: "Annual",
+      name: copy.plans.annual.name,
       price: ANNUAL_PRICE,
       wasPrice: ANNUAL_WAS_PRICE,
-      offLabel: "13% off",
-      cadence: "per year",
-      blurb: "Everything, renewed yearly. Cancel any time.",
+      offLabel: format(copy.percentOff, { percent: 13 }),
+      cadence: copy.plans.annual.cadence,
+      blurb: copy.plans.annual.blurb,
+      cta: copy.plans.annual.cta,
       href: checkoutHref(annualProductId),
       external: false,
       features,
@@ -173,9 +188,9 @@ export function PricingPlans({
   return (
     <ProSection>
       <div className={cn(CELL, "pb-6 sm:pb-8")}>
-        <Eyebrow>Pricing</Eyebrow>
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h2 className="mt-5 max-w-md text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl">
-          Pay once, build faster.
+          {copy.title}
         </h2>
       </div>
 
@@ -194,7 +209,7 @@ export function PricingPlans({
             >
               {tier.featured && (
                 <span className="absolute -top-2.5 left-6 rounded-full bg-brand px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-brand-foreground uppercase">
-                  Best value
+                  {copy.bestValue}
                 </span>
               )}
               {isPaid && tier.offLabel && (
@@ -247,15 +262,13 @@ export function PricingPlans({
                     className="w-full group"
                   >
                     <a href={tier.href}>
-                      {isPaid
-                        ? `Get ${tier.name.toLowerCase()}`
-                        : "Browse free components"}
+                      {tier.cta}
                       <ArrowUpRight className="size-4 transition-transform duration-200 ease-in group-hover:-translate-y-0.25" />
                     </a>
                   </Button>
                 ) : (
                   <p className="text-center font-mono text-xs text-muted-foreground">
-                    Checkout is being set up.
+                    {copy.checkoutPending}
                   </p>
                 )}
               </div>
@@ -264,14 +277,14 @@ export function PricingPlans({
                 {isPaid ? (
                   user ? (
                     <>
-                      Billing to{" "}
+                      {copy.billingTo}{" "}
                       <span className="text-foreground">{user.email}</span>
                     </>
                   ) : (
-                    "Access tied to your checkout email"
+                    copy.accessTiedToEmail
                   )
                 ) : (
-                  "No sign-in required"
+                  copy.noSignInRequired
                 )}
               </p>
             </div>

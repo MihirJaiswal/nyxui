@@ -1,13 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { ArrowUpRight, Loader2, Lock, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProAccess } from "@/components/providers/pro-access-provider";
 import { PRO_URL } from "@/registry/Data";
 import { ProDummyCode } from "./pro-dummy-code";
 import { FileCodeViewer, type FileCodeViewerFile } from "./file-code-viewer";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface ProCodeGateProps {
   name: string;
@@ -119,6 +121,7 @@ export function ProSourceWarmer({ name }: { name: string }) {
 
 function UnlockedSource({ name }: { name: string }) {
   const { getToken } = useProAccess();
+  const t = useT().docs.proGate;
   const [state, setState] = useState<SourceState>(() => {
     const cached = sourceCache.get(name);
     return cached ? { status: "ready", files: cached } : { status: "idle" };
@@ -137,11 +140,10 @@ function UnlockedSource({ name }: { name: string }) {
     } catch (error) {
       setState({
         status: "error",
-        message:
-          error instanceof Error ? error.message : "Couldn't load the source.",
+        message: error instanceof Error ? error.message : t.loadError,
       });
     }
-  }, [getToken, name]);
+  }, [getToken, name, t]);
 
   useEffect(() => {
     void load();
@@ -170,7 +172,7 @@ function UnlockedSource({ name }: { name: string }) {
           onClick={() => void load()}
           className="text-sm font-medium text-foreground underline underline-offset-4"
         >
-          Try again
+          {t.tryAgain}
         </button>
       </div>
     );
@@ -181,11 +183,15 @@ function UnlockedSource({ name }: { name: string }) {
 
 export function ProCodeGate({
   name,
-  title = "Unlock the full library",
-  description = "Get all pro blocks, components & illustrations, and production-ready Next.js + Tailwind templates.",
-  ctaLabel = "Get All Access",
+  title: titleProp,
+  description: descriptionProp,
+  ctaLabel: ctaLabelProp,
   ctaPrice,
 }: ProCodeGateProps) {
+  const t = useT().docs.proGate;
+  const title = titleProp ?? t.title;
+  const description = descriptionProp ?? t.description;
+  const ctaLabel = ctaLabelProp ?? t.cta;
   const { user, entitled, loading, signIn } = useProAccess();
   const [signingIn, setSigningIn] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -232,7 +238,7 @@ export function ProCodeGate({
             </h3>
             <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-balance text-muted-foreground">
               {signedInWithoutPlan
-                ? `${user?.email} doesn't have an active plan yet. Buy with this email and the code unlocks here instantly.`
+                ? format(t.noPlan, { email: user?.email ?? "" })
                 : description}
             </p>
 
@@ -262,7 +268,7 @@ export function ProCodeGate({
                       className="size-3.5 animate-spin"
                     />
                   )}
-                  Already purchased? Sign in
+                  {t.signIn}
                 </button>
               )}
             </div>

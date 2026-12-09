@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { itemHref } from "@/lib/links";
 import { getRelatedBlocks, getRelatedComponents } from "@/lib/related";
+import { getT } from "@/lib/i18n/server";
 
 /**
  * Server-rendered "related components" grid shown at the bottom of each
@@ -23,7 +24,7 @@ export function RelatedComponents({ slug }: { slug: string }) {
   return (
     <aside className="mt-16 mx-auto max-w-[120ch] w-full">
       <h2 className="mb-6 text-xl font-semibold text-foreground">
-        Related components
+        {getT().docs.related.components}
       </h2>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {related.map((item) => (
@@ -62,7 +63,7 @@ export function RelatedBlocks({ slug }: { slug: string }) {
   return (
     <aside className="mt-16 mx-auto max-w-[120ch] w-full">
       <h2 className="mb-6 text-xl font-semibold text-foreground">
-        Related blocks
+        {getT().docs.related.blocks}
       </h2>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {related.map((item) => (

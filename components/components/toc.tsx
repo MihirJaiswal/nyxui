@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export interface TocHeading {
   depth: number;
@@ -64,10 +65,11 @@ function issueUrl(title: string, body: string) {
 }
 
 export function TocLinks() {
+  const t = useT().docs.toc;
   return (
     <div className="mt-6 space-y-1.5">
       <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-        Feedback
+        {t.feedback}
       </p>
       <a
         href={issueUrl("[Bug] ", BUG_REPORT_TEMPLATE)}
@@ -75,7 +77,7 @@ export function TocLinks() {
         rel="noopener noreferrer"
         className="block text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
       >
-        Report an Issue
+        {t.reportIssue}
       </a>
       <a
         href={issueUrl("[Component Request] ", COMPONENT_REQUEST_TEMPLATE)}
@@ -83,7 +85,7 @@ export function TocLinks() {
         rel="noopener noreferrer"
         className="block text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
       >
-        Request a Component
+        {t.requestComponent}
       </a>
     </div>
   );
@@ -140,12 +142,13 @@ export function TocHighlighter() {
  * the tiny <TocHighlighter /> included at the bottom.
  */
 export function DocToc({ headings }: { headings: TocHeading[] }) {
+  const t = useT().docs.toc;
   if (headings.length === 0) return null;
   return (
     <>
       <nav>
         <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          On this page
+          {t.onThisPage}
         </p>
         <ul className="space-y-1.5">
           {headings.map((h) => (

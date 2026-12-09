@@ -27,6 +27,8 @@ import {
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 import { PropInput } from "./PropInput";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface PropertyEditorProps {
   component: ComponentDefinition;
@@ -53,6 +55,7 @@ const PropertyEditor = ({
   linkCopied = false,
   onSelectComponent,
 }: PropertyEditorProps) => {
+  const t = useT().docs.playground;
   const [searchQuery, setSearchQuery] = useState("");
   const [componentSearch, setComponentSearch] = useState("");
   const [isComponentDropdownOpen, setIsComponentDropdownOpen] = useState(false);
@@ -121,12 +124,12 @@ const PropertyEditor = ({
             <PopoverContent align="start" className="w-70 p-0">
               <Command shouldFilter={false}>
                 <CommandInput
-                  placeholder="Search components..."
+                  placeholder={t.searchComponents}
                   value={componentSearch}
                   onValueChange={setComponentSearch}
                 />
                 <CommandList className="max-h-64">
-                  <CommandEmpty>No components found</CommandEmpty>
+                  <CommandEmpty>{t.noComponents}</CommandEmpty>
                   <CommandGroup>
                     {filteredComponents.map(([key, comp]) => (
                       <CommandItem
@@ -161,8 +164,8 @@ const PropertyEditor = ({
                   ? "text-brand hover:text-brand"
                   : "text-muted-foreground hover:text-foreground",
               )}
-              title="Copy playground link"
-              aria-label="Copy playground link"
+              title={t.copyLink}
+              aria-label={t.copyLink}
             >
               {linkCopied ? (
                 <Check className="size-3.5" />
@@ -173,8 +176,8 @@ const PropertyEditor = ({
             <button
               onClick={onResetAll}
               className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              title="Reset all props"
-              aria-label="Reset all props"
+              title={t.resetAll}
+              aria-label={t.resetAll}
             >
               <RotateCcw className="size-3.5" />
             </button>
@@ -186,14 +189,14 @@ const PropertyEditor = ({
           <Input
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search props..."
+            placeholder={t.searchProps}
             className="h-8 border-border/60 bg-muted/50 pl-9 pr-8 text-sm focus-visible:bg-background"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Clear search"
+              aria-label={t.clearSearch}
             >
               <X className="size-3.5" />
             </button>
@@ -221,8 +224,8 @@ const PropertyEditor = ({
                     <button
                       onClick={() => onResetProperty(property)}
                       className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                      title={`Reset ${prop.label}`}
-                      aria-label={`Reset ${prop.label}`}
+                      title={format(t.resetProp, { label: prop.label })}
+                      aria-label={format(t.resetProp, { label: prop.label })}
                     >
                       <RotateCcw className="size-3" />
                     </button>
@@ -238,9 +241,7 @@ const PropertyEditor = ({
             );
           })}
 
-          {totalProps === 0 && (
-            <EmptyState message="No props match your search." />
-          )}
+          {totalProps === 0 && <EmptyState message={t.noPropsMatch} />}
         </div>
       </div>
     </div>

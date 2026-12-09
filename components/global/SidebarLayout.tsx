@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import { ComponentSidebar } from "@/components/components/sidebar/component-sidebar";
 import { useSidebarCollapse } from "@/hooks/use-sidebar-collapse";
 import { CONTAINER, hasTightSidebarGap } from "@/lib/layout";
@@ -17,7 +17,7 @@ export default function SidebarLayout({
   sidebarType,
 }: SidebarLayoutProps) {
   const [isCollapsed] = useSidebarCollapse();
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   const tightGap = hasTightSidebarGap(pathname ?? "");
 
   return (

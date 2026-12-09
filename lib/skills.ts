@@ -1,5 +1,8 @@
 import { allSkills, type Skill } from "content-collections";
 import { absoluteUrl } from "@/lib/utils";
+import { format, type Messages } from "@/lib/i18n/messages";
+import type { Locale } from "@/lib/i18n/config";
+import { localizeSkill } from "@/lib/i18n/skill-overlay";
 
 export type { Skill };
 
@@ -7,15 +10,22 @@ export type { Skill };
 export const SKILL_CATEGORIES = ["Motion", "Visual", "Product UI"] as const;
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
-/** Published skills, in display order. */
-export function getSkills(): Skill[] {
+/**
+ * Published skills, in display order. With a locale, title, summary and intro
+ * come from that language's overlay (order stays the English one).
+ */
+export function getSkills(locale: Locale = "en"): Skill[] {
   return allSkills
     .filter((skill) => skill.published)
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+    .map((skill) => localizeSkill(skill, locale));
 }
 
-export function getSkill(slug: string): Skill | undefined {
-  return getSkills().find((skill) => skill.slug === slug);
+export function getSkill(
+  slug: string,
+  locale: Locale = "en",
+): Skill | undefined {
+  return getSkills(locale).find((skill) => skill.slug === slug);
 }
 
 export function skillHref(slug: string): string {
@@ -47,37 +57,27 @@ function shortHost(): string {
 }
 
 /** One-line installs via the `/i/<slug>` script (project or user scope). */
-export function skillInstallOptions(slug: string): SkillInstallOption[] {
+export function skillInstallOptions(
+  slug: string,
+  t: Messages,
+): SkillInstallOption[] {
   const url = `${shortHost()}/i/${slug}`;
+  const copy = t.skills.install.scopes;
   const make = (
     id: SkillInstallOption["id"],
-    label: string,
-    hint: string,
     pipe: string,
     path: string,
   ): SkillInstallOption => ({
     id,
-    label,
-    hint,
+    label: copy[id].label,
+    hint: copy[id].hint,
     command: `curl -fsSL ${url} ${pipe}`,
     parts: { tool: "curl -fsSL", url, pipe },
     path,
   });
   return [
-    make(
-      "project",
-      "Project",
-      "Commit it and your whole team gets it.",
-      "| sh",
-      `.claude/skills/${slug}/SKILL.md`,
-    ),
-    make(
-      "personal",
-      "Personal",
-      "Available in every project on this machine.",
-      "| sh -s -- -g",
-      `~/.claude/skills/${slug}/SKILL.md`,
-    ),
+    make("project", "| sh", `.claude/skills/${slug}/SKILL.md`),
+    make("personal", "| sh -s -- -g", `~/.claude/skills/${slug}/SKILL.md`),
   ];
 }
 
@@ -111,11 +111,14 @@ export function getSkillHeadings(skill: Skill): SkillHeading[] {
 }
 
 /** Previous and next skills in display order. */
-export function getAdjacentSkills(slug: string): {
+export function getAdjacentSkills(
+  slug: string,
+  locale: Locale = "en",
+): {
   prev: Skill | undefined;
   next: Skill | undefined;
 } {
-  const skills = getSkills();
+  const skills = getSkills(locale);
   const index = skills.findIndex((skill) => skill.slug === slug);
   return { prev: skills[index - 1], next: skills[index + 1] };
 }
@@ -126,7 +129,9 @@ export function getAdjacentSkills(slug: string): {
 function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+  // CJK text has no spaces: cut at the limit instead of a word boundary.
+  const space = cut.lastIndexOf(" ");
+  return `${space > max * 0.6 ? cut.slice(0, space) : cut}…`;
 }
 
 /** The "Use whenever …" trigger sentence from a skill description. */
@@ -136,21 +141,21 @@ export function skillTriggers(skill: Skill): string | null {
 }
 
 /** Page title: the topic first, then where it runs. */
-export function skillSeoTitle(skill: Skill): string {
+export function skillSeoTitle(skill: Skill, t: Messages): string {
+  const copy = t.skills.seo;
   // "Glassmorphism UI Skill", but not "UI Review UI Skill".
-  const name = /\bUI\b/.test(skill.title)
-    ? `${skill.title} Skill`
-    : `${skill.title} UI Skill`;
-  return skill.free
-    ? `${name} for Claude Code (Free)`
-    : `${name} for Claude Code & AI Agents`;
+  const name = format(
+    /\bUI\b/.test(skill.title) ? copy.nameWithoutUi : copy.nameWithUi,
+    { title: skill.title },
+  );
+  return format(skill.free ? copy.titleFree : copy.titlePro, { name });
 }
 
 /** Meta description: summary, then what you get, within ~158 characters. */
-export function skillSeoDescription(skill: Skill): string {
+export function skillSeoDescription(skill: Skill, t: Messages): string {
   const tail = skill.free
-    ? "Free Claude Code skill with a live demo."
-    : "Claude Code skill with a live demo.";
+    ? t.skills.seo.descriptionTailFree
+    : t.skills.seo.descriptionTailPro;
   return clip(`${skill.summary} ${tail}`, 158);
 }
 
@@ -160,45 +165,51 @@ export interface SkillFaq {
 }
 
 /** Visible FAQ (and its FAQPage schema): the questions people search. */
-export function skillFaq(skill: Skill, total: number): SkillFaq[] {
+export function skillFaq(skill: Skill, total: number, t: Messages): SkillFaq[] {
+  const copy = t.skills.seo.faq;
   const command = `curl -fsSL ${shortHost()}/i/${skill.slug} | sh`;
+  const path = `.claude/skills/${skill.slug}/SKILL.md`;
+  const title = skill.title;
   const triggers = skillTriggers(skill);
   return [
     {
-      question: `What does the ${skill.title} skill do?`,
+      question: format(copy.whatQuestion, { title }),
       answer: clip(`${skill.summary} ${skill.intro}`, 420),
     },
     ...(triggers
       ? [
           {
-            question: `When does my agent use the ${skill.title} skill?`,
+            question: format(copy.whenQuestion, { title }),
             answer: clip(triggers, 420),
           },
         ]
       : []),
     {
-      question: `How do I install the ${skill.title} skill?`,
+      question: format(copy.installQuestion, { title }),
       answer: skill.free
-        ? `Run ${command} in your project. It saves the file to .claude/skills/${skill.slug}/SKILL.md, and Claude Code loads it automatically whenever a task matches. Add -s -- -g after sh to install it for every project.`
-        : `Sign in with your Nyx UI Pro email and copy the one-line install command from this page. It saves the file to .claude/skills/${skill.slug}/SKILL.md, and Claude Code loads it automatically whenever a task matches.`,
+        ? format(copy.installAnswerFree, { command, path })
+        : format(copy.installAnswerPro, { path }),
     },
     {
-      question: "Does it work with Grok Build, Codex and other coding agents?",
-      answer:
-        "Yes. A skill is a plain Markdown file. Claude Code reads it natively from .claude/skills; other agents can use the same file through their rules or AGENTS.md.",
+      question: copy.agentsQuestion,
+      answer: copy.agentsAnswer,
     },
     {
-      question: `Is the ${skill.title} skill free?`,
+      question: format(copy.freeQuestion, { title }),
       answer: skill.free
-        ? "Yes. It is free to read, copy and install, with no account needed."
-        : `It is part of Nyx UI Pro, which unlocks all ${total} agent skills plus the Pro components and blocks. A few skills are free to try.`,
+        ? copy.freeAnswerFree
+        : format(copy.freeAnswerPro, { total }),
     },
   ];
 }
 
 /** Up to `count` other skills, same category first, for internal links. */
-export function getRelatedSkills(skill: Skill, count = 3): Skill[] {
-  const others = getSkills().filter((s) => s.slug !== skill.slug);
+export function getRelatedSkills(
+  skill: Skill,
+  count = 3,
+  locale: Locale = "en",
+): Skill[] {
+  const others = getSkills(locale).filter((s) => s.slug !== skill.slug);
   const same = others.filter((s) => s.category === skill.category);
   const rest = others.filter((s) => s.category !== skill.category);
   return [...same, ...rest].slice(0, count);
@@ -208,6 +219,7 @@ export function getRelatedSkills(skill: Skill, count = 3): Skill[] {
 export function createSkillSchemas(
   skill: Skill,
   faq: SkillFaq[],
+  t: Messages,
 ): Record<string, unknown>[] {
   const url = absoluteUrl(skillHref(skill.slug));
   const publisher = {
@@ -219,9 +231,9 @@ export function createSkillSchemas(
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      headline: skillSeoTitle(skill),
-      name: `${skill.title} skill`,
-      description: skillSeoDescription(skill),
+      headline: skillSeoTitle(skill, t),
+      name: format(t.skills.seo.articleName, { title: skill.title }),
+      description: skillSeoDescription(skill, t),
       abstract: skill.intro,
       url,
       mainEntityOfPage: url,

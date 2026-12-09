@@ -9,17 +9,26 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Overrides the localized "View Code" label on the expand button. */
   expandButtonTitle?: string;
+  /** Uses the localized "Expand" label instead of "View Code". */
+  compactLabel?: boolean;
 }
 
 export function CodeBlockWrapper({
-  expandButtonTitle = "View Code",
+  expandButtonTitle,
+  compactLabel = false,
   className,
   children,
   ...props
 }: CodeBlockProps) {
+  const t = useT();
+  const expandLabel =
+    expandButtonTitle ??
+    (compactLabel ? t.docs.code.expand : t.docs.code.viewCode);
   const [isOpened, setIsOpened] = React.useState(false);
 
   return (
@@ -48,7 +57,7 @@ export function CodeBlockWrapper({
         >
           <CollapsibleTrigger asChild>
             <Button variant="secondary" className="mb-8 h-8 text-xs">
-              {isOpened ? "Collapse" : expandButtonTitle}
+              {isOpened ? t.docs.code.collapse : expandLabel}
             </Button>
           </CollapsibleTrigger>
         </div>

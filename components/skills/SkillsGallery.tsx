@@ -1,12 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ProBadge } from "@/components/components/gallery/ProBadge";
 import { Band } from "@/components/skills/Band";
 import { SkillExamplePreview } from "@/components/skills/SkillExample";
+import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
 export interface GallerySkill {
@@ -41,6 +42,8 @@ export function SkillsGallery({
   skills,
   categories,
 }: SkillsGalleryProps): React.ReactElement {
+  const t = useT();
+  const copy = t.skills.gallery;
   const [active, setActive] = useState<string>(ALL);
   const reduce = useReducedMotion();
   const pillId = useId();
@@ -52,9 +55,17 @@ export function SkillsGallery({
     count: skills.filter((s) => matches(s, name)).length,
   }));
   const visible = skills.filter((s) => matches(s, active));
+  // Filter values stay English (they match skill data); only labels change.
+  const labels: Record<string, string> = {
+    [ALL]: copy.filters.all,
+    [FREE]: copy.filters.free,
+    Motion: copy.filters.motion,
+    Visual: copy.filters.visual,
+    "Product UI": copy.filters.productUi,
+  };
 
   return (
-    <section aria-label="Skills">
+    <section aria-label={copy.ariaLabel}>
       <Band
         as="div"
         className="sticky top-13 z-20 bg-background/85 backdrop-blur-lg"
@@ -62,7 +73,7 @@ export function SkillsGallery({
       >
         <div
           role="tablist"
-          aria-label="Filter skills by category"
+          aria-label={copy.filterAriaLabel}
           className="flex gap-1 overflow-x-auto [scrollbar-width:none]"
         >
           {filters.map(({ name }) => {
@@ -92,7 +103,7 @@ export function SkillsGallery({
                     }
                   />
                 )}
-                <span className="relative">{name}</span>
+                <span className="relative">{labels[name] ?? name}</span>
               </button>
             );
           })}
@@ -120,11 +131,11 @@ export function SkillsGallery({
                   {/* Same marker as Pro blocks; sits above the card link. */}
                   {skill.free ? (
                     <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-                      Free
+                      {copy.freeBadge}
                     </span>
                   ) : (
                     <span className="relative z-30 flex shrink-0 items-center p-1">
-                      <ProBadge label="Pro skill" />
+                      <ProBadge label={copy.proBadge} />
                     </span>
                   )}
                 </div>

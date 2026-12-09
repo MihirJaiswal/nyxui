@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useMounted } from "@/hooks/use-mounted";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export const ModeToggle = React.forwardRef<
   HTMLButtonElement,
@@ -13,6 +14,7 @@ export const ModeToggle = React.forwardRef<
 >(({ className, ...props }, ref) => {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
+  const t = useT();
 
   if (!mounted) {
     return (
@@ -22,7 +24,7 @@ export const ModeToggle = React.forwardRef<
         type="button"
         size="icon"
         className={cn("px-2", className)}
-        aria-label="Toggle theme"
+        aria-label={t.global.navbar.toggleTheme}
         disabled
         {...props}
       >
@@ -42,7 +44,7 @@ export const ModeToggle = React.forwardRef<
         "px-2 transition-all duration-150 hover:scale-105",
         className,
       )}
-      aria-label="Toggle theme"
+      aria-label={t.global.navbar.toggleTheme}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       {...props}
     >

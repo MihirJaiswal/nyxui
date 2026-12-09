@@ -1,4 +1,6 @@
 import { allDocs, type Doc } from "content-collections";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { languageAlternates, ogLocale } from "@/lib/i18n/seo";
 import type { Metadata } from "next";
 
 export interface SlugPageProps {
@@ -98,6 +100,8 @@ interface CreateBaseMetadataOptions {
   type?: "website" | "article";
   /** Public URL of the raw-markdown version, exposed via `<link rel="alternate" type="text/markdown">`. */
   markdown?: string;
+  /** Page language: localizes the canonical and adds hreflang alternates. */
+  locale?: Locale;
 }
 
 /**
@@ -114,7 +118,10 @@ export function createBaseMetadata({
   twitterCreator = "@mihir_jaiswal_",
   type = "website",
   markdown,
+  locale = DEFAULT_LOCALE,
 }: CreateBaseMetadataOptions): Metadata {
+  const alternates = languageAlternates(canonical, locale);
+  const pageUrl = String(alternates.canonical ?? canonical);
   return {
     title,
     description,
@@ -123,8 +130,9 @@ export function createBaseMetadata({
       title,
       description,
       type,
-      url: canonical,
+      url: pageUrl,
       siteName: "Nyx UI",
+      ...ogLocale(locale),
       images: [
         {
           url: image,
@@ -145,7 +153,7 @@ export function createBaseMetadata({
       follow: true,
     },
     alternates: {
-      canonical,
+      ...alternates,
       ...(markdown
         ? {
             // Signals to LLM crawlers that a clean-markdown version of this

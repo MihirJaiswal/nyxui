@@ -4,6 +4,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import type { BundledLanguage } from "shiki";
 import { getNyxuiHighlighter } from "@/lib/highlighter";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 interface CodeEditorProps {
   value: string;
@@ -24,6 +25,7 @@ const CodeEditor = ({
   style,
   maxHeight = 300,
 }: CodeEditorProps) => {
+  const t = useT();
   const [highlightedCode, setHighlightedCode] = useState<string>("");
   const [isLoaded, setIsLoaded] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -131,7 +133,7 @@ const CodeEditor = ({
       {/* Textarea overlay */}
       <textarea
         ref={textareaRef}
-        aria-label={placeholder || "Code editor"}
+        aria-label={placeholder || t.docs.playground.codeEditor}
         value={value}
         onChange={handleTextareaChange}
         onScroll={handleScroll}

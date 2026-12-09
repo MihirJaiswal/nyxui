@@ -1,8 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Plus } from "lucide-react";
 import { externalLinks, siteLinks } from "@/lib/links";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 interface Sponsor {
   name: string;
@@ -39,6 +40,7 @@ export function PoweredByStrip({
   align?: "center" | "start";
 }) {
   const empties = Math.max(0, totalSlots - SPONSORS.length);
+  const t = getT();
 
   // Deliberately quiet: sponsors read as a credit line, and open slots are
   // light dotted outlines rather than filled pills.
@@ -51,7 +53,7 @@ export function PoweredByStrip({
       )}
     >
       <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground/70 uppercase">
-        Sponsored by
+        {t.landing.sponsor.sponsoredBy}
       </span>
 
       {SPONSORS.map((sponsor) => (
@@ -77,14 +79,14 @@ export function PoweredByStrip({
         <Link
           key={`empty-${i}`}
           href={siteLinks.sponsor}
-          aria-label="Become a sponsor"
+          aria-label={t.landing.sponsor.becomeSponsor}
           className="group inline-flex items-center gap-1.5 rounded-full border border-dotted border-border px-3 py-1 text-muted-foreground/70 transition-colors hover:border-foreground/40 hover:text-foreground"
         >
           <Plus
             aria-hidden="true"
             className="size-3 transition-transform group-hover:rotate-90"
           />
-          <span>Your logo</span>
+          <span>{t.landing.sponsor.yourLogo}</span>
         </Link>
       ))}
     </div>

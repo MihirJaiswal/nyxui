@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Box } from "lucide-react";
 import {
   motion,
@@ -13,6 +13,8 @@ import { memo, useState } from "react";
 import { COMPASS_GEOMETRY } from "../../../lib/compass-geometry";
 import type { LandingComponent } from "../../../types/landing";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 interface CompassComponentMarkerProps {
   angle: number;
@@ -44,6 +46,7 @@ export const CompassComponentMarker = memo(function CompassComponentMarker({
 }: CompassComponentMarkerProps): React.ReactElement {
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
+  const t = useT();
   const proximityScale = useTransform(rotation, (currentRotation) => {
     const distanceFromCenter = Math.abs(
       getShortestAngle(angle + currentRotation),
@@ -124,7 +127,9 @@ export const CompassComponentMarker = memo(function CompassComponentMarker({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={component.heroImage || component.image!}
-                      alt={`${component.name} preview`}
+                      alt={format(t.landing.compass.previewAlt, {
+                        name: component.name,
+                      })}
                       width={240}
                       height={146}
                       loading={index < 5 ? "eager" : "lazy"}

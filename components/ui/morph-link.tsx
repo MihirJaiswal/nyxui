@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { motion } from "motion/react";
 
 interface MorphLinkProps extends React.ComponentProps<typeof Link> {

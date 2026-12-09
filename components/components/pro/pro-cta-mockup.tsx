@@ -1,6 +1,9 @@
 "use client";
 
+import { useT } from "@/components/i18n/I18nProvider";
+
 export function ProCtaMockup() {
+  const t = useT();
   return (
     <div
       aria-hidden="true"
@@ -33,11 +36,11 @@ export function ProCtaMockup() {
                     hero-section-07
                   </p>
                   <p className="font-mono text-[9.5px] uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-                    Pro block
+                    {t.pro.ctaMockup.proBlock}
                   </p>
                 </div>
                 <span className="rounded-full bg-brand px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-brand-foreground uppercase">
-                  Unlocked
+                  {t.pro.ctaMockup.unlocked}
                 </span>
               </div>
 

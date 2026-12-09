@@ -4,15 +4,17 @@ import type React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { MorphLink } from "@/components/ui/morph-link";
+import { useT } from "@/components/i18n/I18nProvider";
 import { TiledImage } from "./TiledImage";
 
 export function FeaturesGrid(): React.ReactElement {
   const shouldReduceMotion = useReducedMotion();
   const reduceMotion = Boolean(shouldReduceMotion);
+  const t = useT();
 
   return (
     <section
-      aria-label="NyxUI features"
+      aria-label={t.landing.features.ariaLabel}
       className="relative left-1/2 w-screen -translate-x-1/2 border-b border-border/60"
     >
       <div className="mx-auto max-w-295 border-x border-border/60 pt-12">
@@ -30,26 +32,25 @@ export function FeaturesGrid(): React.ReactElement {
           >
             <div className="mb-5 flex items-center gap-2">
               <p className="font-mono text-[10px] uppercase tracking-widest text-brand">
-                Design engineering
+                {t.landing.features.eyebrow}
               </p>
             </div>
 
             <h2 className="max-w-md text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
-              Make it useful and beautiful.
+              {t.landing.features.title}
               <br />
               <span className="font-caveat text-brand text-5xl sm:text-6xl">
-                in the same pass.
+                {t.landing.features.titleAccent}
               </span>
             </h2>
 
             <p className="mt-6 max-w-md text-muted-foreground">
-              Every component is designed and engineered together, spacing,
-              motion, and states tuned by hand before it ships.
+              {t.landing.features.description}
             </p>
 
             <MorphLink href="/design-engineering" className="mt-8 w-fit">
               <div className="flex items-center gap-1">
-                <span>Read the full story</span>
+                <span>{t.landing.features.cta}</span>
                 <ArrowUpRight className="inline size-4" />
               </div>
             </MorphLink>

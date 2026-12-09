@@ -24,6 +24,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { componentsData, type Block, type Component } from "@/registry/Data";
 import { itemHref, siteLinks } from "@/lib/links";
+import { localizeHref } from "@/lib/i18n/config";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import type { Messages } from "@/lib/i18n/messages";
 import { useKeyboardShortcut } from "@/hooks/use-keyboard-shortcut";
 
 type CommandSection = "Pages" | "Components" | "Blocks" | "Templates";
@@ -38,71 +41,75 @@ interface CommandEntry {
   icon: ComponentType<{ className?: string }>;
 }
 
-const staticCommands: CommandEntry[] = [
-  {
-    id: "home",
-    section: "Pages",
-    title: "Home",
-    description: "Go to the landing page",
-    href: siteLinks.home,
-    keywords: "home landing index",
-    icon: Home,
-  },
-  {
-    id: "components",
-    section: "Pages",
-    title: "Components",
-    description: "Browse all components",
-    href: siteLinks.components,
-    keywords: "ui components library",
-    icon: Box,
-  },
-  {
-    id: "blocks",
-    section: "Pages",
-    title: "Blocks",
-    description: "Browse page sections and blocks",
-    href: siteLinks.blocks,
-    keywords: "blocks sections layout",
-    icon: Blocks,
-  },
-  {
-    id: "templates",
-    section: "Pages",
-    title: "Templates",
-    description: "Browse templates",
-    href: siteLinks.templates,
-    keywords: "templates starters pages",
-    icon: LayoutTemplate,
-  },
-  {
-    id: "skills",
-    section: "Pages",
-    title: "Skills",
-    description: "Agent skills for frontend UI",
-    href: siteLinks.skills,
-    keywords: "skills agent claude code cursor ai SKILL.md",
-    icon: Sparkles,
-  },
-  {
-    id: "playground",
-    section: "Pages",
-    title: "Playground",
-    description: "Customize components and copy code",
-    href: siteLinks.playground,
-    keywords: "playground editor preview code customize",
-    icon: Play,
-  },
-  {
-    id: "docs",
-    section: "Pages",
-    title: "Docs",
-    description: "Read the documentation",
-    href: siteLinks.docs,
-    keywords: "documentation guide install usage",
-    icon: FileText,
-  },
-];
+/** Fixed page shortcuts; titles read from the dictionary at render time. */
+function getStaticCommands(t: Messages): CommandEntry[] {
+  const pages = t.global.commandPalette.pages;
+  return [
+    {
+      id: "home",
+      section: "Pages",
+      title: pages.home.title,
+      description: pages.home.description,
+      href: siteLinks.home,
+      keywords: "home landing index",
+      icon: Home,
+    },
+    {
+      id: "components",
+      section: "Pages",
+      title: pages.components.title,
+      description: pages.components.description,
+      href: siteLinks.components,
+      keywords: "ui components library",
+      icon: Box,
+    },
+    {
+      id: "blocks",
+      section: "Pages",
+      title: pages.blocks.title,
+      description: pages.blocks.description,
+      href: siteLinks.blocks,
+      keywords: "blocks sections layout",
+      icon: Blocks,
+    },
+    {
+      id: "templates",
+      section: "Pages",
+      title: pages.templates.title,
+      description: pages.templates.description,
+      href: siteLinks.templates,
+      keywords: "templates starters pages",
+      icon: LayoutTemplate,
+    },
+    {
+      id: "skills",
+      section: "Pages",
+      title: pages.skills.title,
+      description: pages.skills.description,
+      href: siteLinks.skills,
+      keywords: "skills agent claude code cursor ai SKILL.md",
+      icon: Sparkles,
+    },
+    {
+      id: "playground",
+      section: "Pages",
+      title: pages.playground.title,
+      description: pages.playground.description,
+      href: siteLinks.playground,
+      keywords: "playground editor preview code customize",
+      icon: Play,
+    },
+    {
+      id: "docs",
+      section: "Pages",
+      title: pages.docs.title,
+      description: pages.docs.description,
+      href: siteLinks.docs,
+      keywords: "documentation guide install usage",
+      icon: FileText,
+    },
+  ];
+}
 
 function normalize(text: string): string {
   return text
@@ -128,6 +135,8 @@ export const CommandPalette = ({
 }) => {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const locale = useLocale();
+  const t = useT();
 
   // Cmd/Ctrl+K toggles the palette (works even while typing in inputs).
   useKeyboardShortcut("k", () => setOpen((currentOpen) => !currentOpen), {
@@ -186,17 +195,22 @@ export const CommandPalette = ({
       icon: LayoutTemplate,
     }));
 
+    const sections = t.global.commandPalette.sections;
     return [
-      { heading: "Pages", items: staticCommands },
-      { heading: "Components", items: componentCommands },
-      { heading: "Blocks", items: blockCommands },
-      { heading: "Templates", items: templateCommands },
+      { id: "pages", heading: sections.pages, items: getStaticCommands(t) },
+      {
+        id: "components",
+        heading: sections.components,
+        items: componentCommands,
+      },
+      { id: "blocks", heading: sections.blocks, items: blockCommands },
+      { id: "templates", heading: sections.templates, items: templateCommands },
     ];
-  }, []);
+  }, [t]);
 
   const runCommand = (href: string) => {
     setOpen(false);
-    router.push(href);
+    router.push(localizeHref(href, locale));
   };
 
   return (
@@ -213,22 +227,26 @@ export const CommandPalette = ({
         </Button>
       )}
 
-      <CommandDialog open={open} onOpenChange={setOpen} title="Search Nyx UI">
-        <CommandInput placeholder="Search pages, components, blocks..." />
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={t.global.commandPalette.dialogTitle}
+      >
+        <CommandInput placeholder={t.global.commandPalette.placeholder} />
         <CommandList className="scrollbar-no">
           <CommandEmpty>
             <div className="py-6 text-center">
               <p className="text-sm font-medium text-foreground">
-                No results found
+                {t.global.commandPalette.noResults}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Try a component name, tag, or page.
+                {t.global.commandPalette.noResultsHint}
               </p>
             </div>
           </CommandEmpty>
 
           {commandSections.map((section, sectionIndex) => (
-            <div key={section.heading}>
+            <div key={section.id}>
               {sectionIndex > 0 && <CommandSeparator />}
               <CommandGroup heading={section.heading}>
                 {section.items.map((item) => {

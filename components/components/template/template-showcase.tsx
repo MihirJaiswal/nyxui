@@ -1,5 +1,6 @@
 import { Maximize } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 interface TemplateShowcaseProps {
   videoSrc: string;
@@ -12,6 +13,7 @@ export default function TemplateShowcase({
   fullscreenHref,
   className,
 }: TemplateShowcaseProps) {
+  const t = getT().docs.preview;
   return (
     <div
       className={cn(
@@ -22,7 +24,7 @@ export default function TemplateShowcase({
       {/* Top bar */}
       <div className="flex h-10 items-center justify-between px-4">
         <span className="text-sm font-medium text-muted-foreground">
-          Preview
+          {t.preview}
         </span>
         {fullscreenHref && (
           <a
@@ -30,7 +32,7 @@ export default function TemplateShowcase({
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
-            aria-label="Open in full screen"
+            aria-label={t.openFullScreen}
           >
             <Maximize size={16} />
           </a>

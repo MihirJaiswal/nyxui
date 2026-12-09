@@ -25,6 +25,7 @@ import {
 } from "@/hooks/use-sidebar-panel-sizes";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/I18nProvider";
 
 export const PlaygroundContent = ({
   initialComponent,
@@ -45,6 +46,7 @@ export const PlaygroundContent = ({
     handleCopyCode,
     handleCopyLink,
   } = usePlaygroundState(initialComponent);
+  const t = useT().docs.playground;
 
   // Keyboard shortcuts
   useKeyboardShortcut("c", () => handleCopyCode(), {
@@ -214,10 +216,10 @@ export const PlaygroundContent = ({
                 <div className="sticky top-16 z-30 flex justify-start py-1">
                   <TabsList className="h-8 w-50">
                     <TabsTrigger value="preview" className="text-sm">
-                      Preview
+                      {t.preview}
                     </TabsTrigger>
                     <TabsTrigger value="props" className="text-sm">
-                      Props
+                      {t.props}
                     </TabsTrigger>
                   </TabsList>
                 </div>

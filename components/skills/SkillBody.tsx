@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { ArrowUpRight, Loader2, Lock, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProAccess } from "@/components/providers/pro-access-provider";
 import { PRO_URL } from "@/registry/Data";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 import { SkillDoc } from "./SkillDoc";
 import { useProSkill } from "./use-pro-skill";
 
@@ -47,6 +49,7 @@ export function SkillBody({
   /** Number of `##` sections, for the locked summary. */
   sections: number;
 }): React.ReactElement {
+  const copy = useT().skills.body;
   const { state, retry } = useProSkill(slug);
   const { user, signIn, loading } = useProAccess();
 
@@ -59,7 +62,7 @@ export function SkillBody({
           aria-hidden
           className="size-5 animate-spin text-muted-foreground"
         />
-        <span className="sr-only">Loading skill</span>
+        <span className="sr-only">{copy.loading}</span>
       </div>
     );
   }
@@ -70,13 +73,15 @@ export function SkillBody({
       return (
         <div className="flex min-h-60 flex-col items-center justify-center gap-3 text-center">
           <TriangleAlert aria-hidden className="size-5 text-destructive" />
-          <p className="text-sm text-muted-foreground">{state.message}</p>
+          <p className="text-sm text-muted-foreground">
+            {state.message || copy.loadError}
+          </p>
           <button
             type="button"
             onClick={retry}
             className="text-sm font-medium text-foreground underline underline-offset-4"
           >
-            Try again
+            {copy.tryAgain}
           </button>
         </div>
       );
@@ -93,17 +98,17 @@ export function SkillBody({
             <Lock aria-hidden className="size-4 text-brand" />
           </span>
           <h2 className="mt-4 text-base font-medium tracking-tight text-foreground">
-            The full skill is part of Pro
+            {copy.lockedTitle}
           </h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-balance text-muted-foreground">
             {user
-              ? `${user.email} doesn't have an active plan. Buy with this email and the skill unlocks here instantly.`
-              : `${sections} sections of rules, numbers and before/after examples, plus the one-line install for your agent.`}
+              ? format(copy.lockedNoPlan, { email: user.email ?? "" })
+              : format(copy.lockedSignedOut, { sections })}
           </p>
           <div className="mt-5 flex w-full flex-col gap-2">
             <Button asChild className="w-full">
               <Link href={PRO_URL} prefetch={false}>
-                Get Nyx UI Pro
+                {copy.getPro}
                 <ArrowUpRight aria-hidden className="size-4" />
               </Link>
             </Button>
@@ -114,7 +119,7 @@ export function SkillBody({
                 onClick={() => void signIn().catch(() => {})}
                 className="py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
               >
-                Already have Pro? Sign in
+                {copy.signIn}
               </button>
             )}
           </div>

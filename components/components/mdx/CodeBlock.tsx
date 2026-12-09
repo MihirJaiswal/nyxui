@@ -82,7 +82,6 @@ export const Pre = ({
             value={__rawString__}
             src={__src__ ?? "code-block"}
             event={__event__}
-            aria-label="Copy"
             data-slot="copy-button"
             data-variant="ghost"
             data-size="icon-xs"

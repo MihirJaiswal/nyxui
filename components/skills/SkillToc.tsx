@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { SkillHeading } from "@/lib/skills";
+import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
 /** "On this page" rail that highlights the section in view. */
@@ -10,6 +11,7 @@ export function SkillToc({
 }: {
   headings: SkillHeading[];
 }): React.ReactElement {
+  const t = useT();
   const [activeId, setActiveId] = useState(headings[0]?.id);
 
   useEffect(() => {
@@ -50,8 +52,10 @@ export function SkillToc({
   }, [headings]);
 
   return (
-    <nav aria-label="On this page">
-      <p className="mb-4 text-xs font-medium text-foreground">On this page</p>
+    <nav aria-label={t.skills.toc.heading}>
+      <p className="mb-4 text-xs font-medium text-foreground">
+        {t.skills.toc.heading}
+      </p>
       <ul className="flex flex-col border-l border-border/60">
         {headings.map((h) => {
           const active = h.id === activeId;

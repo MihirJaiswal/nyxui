@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useHoverTick } from "@/hooks/use-hover-tick";
@@ -19,6 +19,7 @@ import type {
   CategoryItem,
   ComponentSidebarClientProps,
 } from "@/types/sidebar";
+import { useT } from "@/components/i18n/I18nProvider";
 
 function groupItems(
   items: CategoryItem[],
@@ -43,23 +44,24 @@ export function ComponentSidebarClient({
   blockItems = [],
   type = "components",
 }: ComponentSidebarClientProps) {
-  const currentPath = usePathname();
+  const t = useT();
+  const currentPath = useSitePathname();
   const [isCollapsed, setIsCollapsed] = useSidebarCollapse();
   const activeItemRef = React.useRef<HTMLAnchorElement | null>(null);
   const hoverTick = useHoverTick();
   const hover = usePreviewHover(SIDEBAR_PREVIEW_OPEN_DELAY_MS);
 
   const groupedComponents = React.useMemo(
-    () => groupItems(componentItems, "Components"),
-    [componentItems],
+    () => groupItems(componentItems, t.docs.breadcrumbs.components),
+    [componentItems, t],
   );
   const groupedTemplates = React.useMemo(
-    () => groupItems(templateItems, "Templates"),
-    [templateItems],
+    () => groupItems(templateItems, t.docs.breadcrumbs.templates),
+    [templateItems, t],
   );
   const groupedBlocks = React.useMemo(
-    () => groupItems(blockItems, "Blocks"),
-    [blockItems],
+    () => groupItems(blockItems, t.docs.breadcrumbs.blocks),
+    [blockItems, t],
   );
 
   const lastVisibleHref = React.useMemo(() => {
@@ -124,7 +126,9 @@ export function ComponentSidebarClient({
         <button
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={
+            isCollapsed ? t.docs.sidebar.expand : t.docs.sidebar.collapse
+          }
           className="flex h-10 w-10 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-brand"
         >
           {isCollapsed ? (

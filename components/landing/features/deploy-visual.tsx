@@ -1,11 +1,12 @@
 import { Crosshair, MousePointer2 } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 
 export function DeployVisual(): React.ReactElement {
+  const t = getT();
   return (
     <div
       role="img"
-      aria-label="A 
-      canvas showing a component being precisely positioned with measurement guides."
+      aria-label={t.landing.features.deployVisualAriaLabel}
       className="relative mt-10 flex flex-col items-start"
     >
       {/* Canvas with measurement guides */}
