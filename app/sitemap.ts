@@ -11,6 +11,7 @@ import { absoluteUrl } from "@/lib/utils";
 import { categoryHref, itemHref, siteLinks } from "@/lib/links";
 import { componentsData } from "@/registry/Data";
 import { getSkills, skillHref } from "@/lib/skills";
+import { TOOL_SLUGS, toolHref } from "@/lib/tools";
 import { blockCategoryHref, getBlockCategory } from "@/lib/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -68,6 +69,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
           changeFrequency: "monthly",
           // Free skills carry the full text, so they're the stronger pages.
           priority: skill.free ? 0.8 : 0.7,
+        }) as MetadataRoute.Sitemap[number],
+    ),
+    {
+      url: absoluteUrl(siteLinks.tools),
+      lastModified: date,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...TOOL_SLUGS.map(
+      (slug) =>
+        ({
+          url: absoluteUrl(toolHref(slug)),
+          lastModified: date,
+          changeFrequency: "monthly",
+          priority: 0.7,
         }) as MetadataRoute.Sitemap[number],
     ),
     {

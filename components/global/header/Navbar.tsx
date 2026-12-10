@@ -33,6 +33,7 @@ export default function Navbar(): React.ReactElement {
     { href: siteLinks.blocks, label: t.global.nav.blocks },
     { href: siteLinks.templates, label: t.global.nav.templates },
     { href: siteLinks.skills, label: t.global.nav.skills },
+    { href: siteLinks.tools, label: t.global.nav.tools },
     { href: siteLinks.pro, label: t.global.nav.pricing },
   ];
 

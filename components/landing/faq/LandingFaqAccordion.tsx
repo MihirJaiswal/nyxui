@@ -19,9 +19,15 @@ import type { FaqItem } from "./LandingFaq";
 export function LandingFaqAccordion({
   items,
   className,
+  keepMounted = false,
 }: {
   items: ReadonlyArray<FaqItem>;
   className?: string;
+  /**
+   * Keep closed answers in the DOM (with `hidden`) so the text is in the
+   * server HTML for crawlers. Off by default.
+   */
+  keepMounted?: boolean;
 }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set());
   const reduce = useReducedMotion();
@@ -99,6 +105,11 @@ export function LandingFaqAccordion({
                 </motion.div>
               )}
             </AnimatePresence>
+            {keepMounted && !isOpen ? (
+              <div id={panelId} hidden>
+                <p>{a}</p>
+              </div>
+            ) : null}
           </div>
         );
       })}

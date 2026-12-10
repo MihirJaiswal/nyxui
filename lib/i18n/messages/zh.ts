@@ -4,6 +4,7 @@ import { global } from "./zh/global";
 import { landing } from "./zh/landing";
 import { pro } from "./zh/pro";
 import { skills } from "./zh/skills";
+import { tools } from "./zh/tools";
 
 export const zh: Messages = {
   common: {
@@ -15,6 +16,7 @@ export const zh: Messages = {
   global,
   landing,
   skills,
+  tools,
   pro,
   docs,
 };

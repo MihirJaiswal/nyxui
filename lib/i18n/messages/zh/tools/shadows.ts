@@ -1,0 +1,107 @@
+/** Simplified Chinese strings for the shadows tool. See ../../en/tools/shadows.ts. */
+import type { Messages } from "../../index";
+
+export const shadows: Messages["tools"]["shadows"] = {
+  meta: {
+    title: "阴影生成器",
+    h1: "CSS 阴影生成器",
+    summary: "叠加 box-shadow，分别调整浅色与深色，复制 CSS 或 Tailwind。",
+    seoTitle: "CSS 阴影生成器：box-shadow 多层阴影、Tailwind 阴影",
+    seoDescription:
+      "可视化制作柔和的多层 CSS box-shadow。叠加内阴影与外阴影，分别调整浅色和深色阴影，一键复制 CSS、Tailwind 类名或 CSS 变量。",
+  },
+  seo: {
+    howTo: [
+      "选择一个预设，或添加图层从零开始制作阴影。",
+      "调整每个图层的 X、Y 偏移、模糊、扩展、颜色和内阴影设置，并在图层列表中排序或隐藏图层。",
+      "将预览切换到深色，单独调整深色阴影，或先把浅色阴影复制过去作为起点。",
+      "将结果复制为 CSS、Tailwind 类名或 CSS 变量，并保存想要重复使用的阴影。",
+    ],
+    features: [
+      "多层 box-shadow：添加、复制、排序、隐藏和删除图层。",
+      "内阴影（inset）与外阴影可以合并在同一个 box-shadow 值中。",
+      "浅色和深色两套独立阴影，一键将浅色复制到深色。",
+      "多种预设可作为起点，包括柔和的多层阴影、彩色光晕和内阴影。",
+      "导出带 prefers-color-scheme 与 .dark 覆盖的 CSS、Tailwind 的 shadow-[…] 和 dark:shadow-[…] 类名，或 --shadow-custom CSS 变量。",
+      "保存的阴影和收藏存放在浏览器的 localStorage 中。",
+    ],
+    explainer: {
+      title: "多层 box-shadow 是如何工作的？",
+      body: [
+        "box-shadow 属性可以接受用逗号分隔的多个阴影。每个阴影由 X、Y 偏移、可选的模糊半径、可选的扩展半径和颜色组成；加上 inset 关键字后，阴影会绘制在元素内部而不是外部。列表中的第一个阴影绘制在最上层，并且每一层都会跟随元素的 border-radius。",
+        "只用一个大模糊值的阴影，往往显得扁平、发灰。真实物体会在边缘附近投下较深、较紧的阴影，在更远处投下更宽、更淡的阴影。叠加几层偏移和模糊逐渐增大、透明度都很低的阴影，就能模拟这种衰减，因此多层阴影看起来更柔和、更自然。",
+        "在深色背景上，阴影的对比度会降低，所以深色主题通常需要更高的不透明度，或者加一圈淡淡的亮色描边来勾勒边缘。为浅色和深色分别准备阴影，再通过 prefers-color-scheme 或 .dark 类切换，就能让每个主题都有合适的阴影。",
+      ],
+    },
+    faq: [
+      {
+        q: "如何用 CSS 制作柔和的阴影？",
+        a: "在同一个声明里叠加多层 box-shadow，每层的 Y 偏移和模糊略微增大，并保持较低的不透明度。叠加后的衰减比单个大模糊阴影更柔和，也可以直接从这里的预设开始。",
+      },
+      {
+        q: "如何在 Tailwind 中使用自定义 box-shadow？",
+        a: "使用任意值写法，例如 shadow-[0_1px_2px_rgba(0,0,0,0.1)]，用下划线代替空格。Tailwind 标签页会为整套图层生成这个类名；当深色阴影不同时，还会附上 dark:shadow-[…] 类名。",
+      },
+      {
+        q: "inset 内阴影和外阴影有什么区别？",
+        a: "外阴影绘制在元素边框之外，让元素看起来浮起。内阴影绘制在元素内部，让元素看起来像被按下或凹陷。两种阴影可以混合写在同一个 box-shadow 列表中。",
+      },
+      {
+        q: "深色模式下可以使用不同的 box-shadow 吗？",
+        a: "可以。在 prefers-color-scheme: dark 媒体查询中或 .dark 类下覆盖阴影即可。本生成器分别维护浅色和深色两套图层，并同时输出 CSS 规则，或可自动切换的 CSS 变量。",
+      },
+      {
+        q: "box-shadow 会影响布局吗？",
+        a: "不会。box-shadow 不占用空间，也不会改变元素的尺寸或位置，因此可能会覆盖到相邻内容。不过在大量元素上使用很大的模糊，或直接对 box-shadow 做动画，绘制开销会比较高。",
+      },
+      {
+        q: "这个阴影生成器免费吗？",
+        a: "免费。无需注册账号，完全在浏览器中运行。保存的阴影存放在浏览器的本地存储中。",
+      },
+    ],
+  },
+  editing: "正在编辑",
+  copyLightToDark: "将浅色复制到深色",
+  copiedLightToDark: "已将浅色阴影复制到深色",
+  layers: "图层",
+  layer: "图层 {n}",
+  selectLayer: "编辑图层 {n}",
+  addLayer: "添加图层",
+  duplicateLayer: "复制图层",
+  removeLayer: "删除图层",
+  moveUp: "上移图层",
+  moveDown: "下移图层",
+  showLayer: "显示图层",
+  hideLayer: "隐藏图层",
+  hidden: "已隐藏",
+  noLayers: "还没有图层。添加一个开始调整阴影。",
+  offsetX: "X 偏移",
+  offsetY: "Y 偏移",
+  blur: "模糊",
+  spread: "扩展",
+  inset: "内阴影",
+  insetHint: "在元素内部绘制阴影",
+  element: "元素",
+  width: "宽度",
+  height: "高度",
+  radius: "圆角",
+  fill: "填充",
+  presetHint: "应用预设：{name}",
+  presetApplied: "已应用 {name}",
+  savedTitle: "已保存的阴影",
+  savePlaceholder: "为这个阴影命名",
+  saveName: "阴影名称",
+  savedToast: "已保存 {name}",
+  applySaved: "应用 {name}",
+  favorite: "将 {name} 加入收藏",
+  unfavorite: "将 {name} 移出收藏",
+  deleteSaved: "删除 {name}",
+  deletedToast: "已删除 {name}",
+  emptyHint: "保存当前的浅色和深色阴影，方便以后再用。",
+  resetToast: "阴影已重置",
+  tabs: {
+    css: "CSS",
+    tailwind: "Tailwind",
+    variables: "CSS 变量",
+  },
+};

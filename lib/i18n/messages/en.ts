@@ -8,6 +8,7 @@ import { global } from "./en/global";
 import { landing } from "./en/landing";
 import { pro } from "./en/pro";
 import { skills } from "./en/skills";
+import { tools } from "./en/tools";
 
 export const en = {
   common: {
@@ -19,6 +20,7 @@ export const en = {
   global,
   landing,
   skills,
+  tools,
   pro,
   docs,
 } as const;

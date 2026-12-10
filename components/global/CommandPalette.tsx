@@ -11,6 +11,7 @@ import {
   LayoutTemplate,
   Play,
   Sparkles,
+  Wrench,
 } from "lucide-react";
 import {
   CommandDialog,
@@ -89,6 +90,16 @@ function getStaticCommands(t: Messages): CommandEntry[] {
       href: siteLinks.skills,
       keywords: "skills agent claude code cursor ai SKILL.md",
       icon: Sparkles,
+    },
+    {
+      id: "tools",
+      section: "Pages",
+      title: pages.tools.title,
+      description: pages.tools.description,
+      href: siteLinks.tools,
+      keywords:
+        "tools generator box shadow mesh gradient background pattern clip path svg line draw color contrast palette",
+      icon: Wrench,
     },
     {
       id: "playground",

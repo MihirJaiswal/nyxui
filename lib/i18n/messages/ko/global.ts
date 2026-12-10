@@ -7,6 +7,7 @@ export const global: Messages["global"] = {
     blocks: "블록",
     templates: "템플릿",
     skills: "스킬",
+    tools: "도구",
     pricing: "가격",
   },
   navbar: {
@@ -57,6 +58,10 @@ export const global: Messages["global"] = {
         description: "페이지 섹션과 블록 둘러보기",
       },
       templates: { title: "템플릿", description: "템플릿 둘러보기" },
+      tools: {
+        title: "도구",
+        description: "그림자, 그라디언트, 패턴, 색상 도구",
+      },
       skills: { title: "스킬", description: "프런트엔드 UI용 에이전트 스킬" },
       playground: {
         title: "플레이그라운드",
@@ -100,6 +105,7 @@ export const global: Messages["global"] = {
       templates: "템플릿",
       playground: "플레이그라운드",
       skills: "에이전트 스킬",
+      tools: "디자인 도구",
       categories: "카테고리",
       docs: "문서",
       pro: "Pro",

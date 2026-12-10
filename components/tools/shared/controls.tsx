@@ -1,0 +1,260 @@
+"use client";
+
+import { useId } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
+
+interface ControlSliderProps {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  /** Appended to the shown value, e.g. "px", "%", "°". */
+  unit?: string;
+  /** Overrides how the value is shown. */
+  format?: (value: number) => string;
+  disabled?: boolean;
+  className?: string;
+}
+
+/** Labelled slider with the current value on the right. */
+export function ControlSlider({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "",
+  format,
+  disabled,
+  className,
+}: ControlSliderProps): React.ReactElement {
+  const id = useId();
+  const shown = format
+    ? format(value)
+    : `${Number.isInteger(step) ? Math.round(value) : value.toFixed(2)}${unit}`;
+  return (
+    <div className={cn("flex flex-col gap-2", className)}>
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <label id={id} className="text-muted-foreground">
+          {label}
+        </label>
+        <span className="font-mono tabular-nums text-foreground">{shown}</span>
+      </div>
+      <Slider
+        thumbProps={{ "aria-labelledby": id, "aria-valuetext": shown }}
+        value={[value]}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        onValueChange={(v) => onChange(v[0] ?? value)}
+      />
+    </div>
+  );
+}
+
+interface ControlSwitchProps {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  description?: string;
+  disabled?: boolean;
+}
+
+/** A switch with its label on the left. */
+export function ControlSwitch({
+  label,
+  checked,
+  onChange,
+  description,
+  disabled,
+}: ControlSwitchProps): React.ReactElement {
+  const id = useId();
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <label htmlFor={id} className="flex flex-col gap-0.5 text-xs">
+        <span className="text-foreground">{label}</span>
+        {description ? (
+          <span className="text-muted-foreground">{description}</span>
+        ) : null}
+      </label>
+      <Switch
+        id={id}
+        checked={checked}
+        onCheckedChange={onChange}
+        disabled={disabled}
+      />
+    </div>
+  );
+}
+
+export interface SegmentedOption<T extends string> {
+  value: T;
+  label: string;
+  /** Optional icon shown before (or instead of, with `iconOnly`) the label. */
+  icon?: React.ReactNode;
+}
+
+interface SegmentedProps<T extends string> {
+  /** Accessible name for the group. */
+  label: string;
+  options: readonly SegmentedOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  iconOnly?: boolean;
+  /** Size pills to their labels instead of sharing the width equally. */
+  fit?: boolean;
+  className?: string;
+}
+
+/**
+ * Single-choice pill group (a radiogroup). The active pill slides between
+ * options with a shared layout animation.
+ */
+export function Segmented<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  iconOnly,
+  fit,
+  className,
+}: SegmentedProps<T>): React.ReactElement {
+  const layoutId = useId();
+  const reduce = useReducedMotion();
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>): void => {
+    const i = options.findIndex((o) => o.value === value);
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      select(e.currentTarget, (i + 1) % options.length);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault();
+      select(e.currentTarget, (i - 1 + options.length) % options.length);
+    }
+  };
+
+  /** Selects option `next` and moves focus to it (roving radiogroup). */
+  const select = (group: HTMLDivElement, next: number): void => {
+    onChange(options[next].value);
+    group.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+  };
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      className={cn(
+        "flex rounded-lg bg-muted p-0.5 dark:bg-neutral-800/70",
+        fit ? "w-auto" : "w-full",
+        className,
+      )}
+    >
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            aria-label={iconOnly ? o.label : undefined}
+            title={iconOnly ? o.label : undefined}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              fit ? "flex-none" : "flex-1",
+              "relative flex h-7 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand [&_svg]:size-3.5",
+              active
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {active ? (
+              <motion.span
+                layoutId={layoutId}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { type: "spring", bounce: 0.15, duration: 0.35 }
+                }
+                className="absolute inset-0 rounded-md bg-background smooth-shadow-ring-xs dark:bg-neutral-700"
+              />
+            ) : null}
+            <span className="relative flex min-w-0 items-center gap-1.5">
+              {o.icon}
+              {iconOnly ? null : <span className="truncate">{o.label}</span>}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+interface FieldProps {
+  label: string;
+  children: React.ReactNode;
+  /** Render label and control side by side instead of stacked. */
+  inline?: boolean;
+  className?: string;
+}
+
+/** Generic label + control wrapper. */
+export function Field({
+  label,
+  children,
+  inline,
+  className,
+}: FieldProps): React.ReactElement {
+  return (
+    <div
+      className={cn(
+        inline
+          ? "flex items-center justify-between gap-3"
+          : "flex flex-col gap-2",
+        className,
+      )}
+    >
+      <span className="text-xs text-muted-foreground">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+interface TextFieldProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
+  value: string;
+  onChange: (value: string) => void;
+  mono?: boolean;
+}
+
+/** Compact text input matching the panel controls. */
+export function TextField({
+  value,
+  onChange,
+  mono,
+  className,
+  ...props
+}: TextFieldProps): React.ReactElement {
+  return (
+    <input
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      spellCheck={false}
+      className={cn(
+        "h-8 w-full min-w-0 rounded-lg bg-muted px-2.5 text-xs text-foreground outline-none ring-brand placeholder:text-muted-foreground/70 focus-visible:ring-2 dark:bg-neutral-800/70",
+        mono && "font-mono",
+        className,
+      )}
+      {...props}
+    />
+  );
+}

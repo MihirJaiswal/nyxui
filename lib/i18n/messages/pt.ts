@@ -8,6 +8,7 @@ import { global } from "./pt/global";
 import { landing } from "./pt/landing";
 import { pro } from "./pt/pro";
 import { skills } from "./pt/skills";
+import { tools } from "./pt/tools";
 
 export const pt: Messages = {
   common: {
@@ -19,6 +20,7 @@ export const pt: Messages = {
   global,
   landing,
   skills,
+  tools,
   pro,
   docs,
 };

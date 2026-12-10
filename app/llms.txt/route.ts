@@ -1,6 +1,8 @@
 import { allDocs } from "content-collections";
 import { externalLinks } from "@/lib/links";
+import { getMessages } from "@/lib/i18n/messages";
 import { getSkills, skillHref, skillRawUrl } from "@/lib/skills";
+import { TOOL_COPY_KEY, TOOL_SLUGS, toolHref } from "@/lib/tools";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -44,6 +46,7 @@ export function GET() {
     `- [Blocks](${externalLinks.site}/blocks): Larger page sections.`,
     `- [Templates](${externalLinks.site}/templates): Full-page starters.`,
     `- [Playground](${externalLinks.site}/playground): Interactive component explorer.`,
+    `- [Design Tools](${externalLinks.site}/tools): Free in-browser CSS generators (box-shadow, mesh gradient, background pattern, clip-path, SVG line drawing, color converter).`,
     `- [Agent Skills](${externalLinks.site}/skills): SKILL.md files that teach coding agents frontend UI craft; a few are free, the rest are Nyx UI Pro.`,
     `- [Pricing](${externalLinks.site}/pro): Nyx UI Pro plans.`,
     "",
@@ -67,6 +70,16 @@ export function GET() {
   section("Components", components);
   section("Blocks", blocks);
   section("Templates", templates);
+
+  lines.push("## Tools");
+  const tools = getMessages("en").tools;
+  for (const slug of TOOL_SLUGS) {
+    const meta = tools[TOOL_COPY_KEY[slug]].meta;
+    lines.push(
+      `- [${meta.h1}](${absoluteUrl(toolHref(slug))}): ${meta.seoDescription}`,
+    );
+  }
+  lines.push("");
 
   lines.push("## Skills");
   for (const skill of getSkills()) {

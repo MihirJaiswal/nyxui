@@ -8,6 +8,7 @@ export const global: Messages["global"] = {
     blocks: "ブロック",
     templates: "テンプレート",
     skills: "スキル",
+    tools: "ツール",
     pricing: "料金",
   },
   navbar: {
@@ -58,6 +59,10 @@ export const global: Messages["global"] = {
         description: "ページセクションとブロックを見る",
       },
       templates: { title: "テンプレート", description: "テンプレートを見る" },
+      tools: {
+        title: "ツール",
+        description: "シャドウ・グラデーション・パターン・カラーのツール",
+      },
       skills: {
         title: "スキル",
         description: "フロントエンド UI 向けエージェントスキル",
@@ -104,6 +109,7 @@ export const global: Messages["global"] = {
       templates: "テンプレート",
       playground: "プレイグラウンド",
       skills: "エージェントスキル",
+      tools: "デザインツール",
       categories: "カテゴリ",
       docs: "ドキュメント",
       pro: "Pro",

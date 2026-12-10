@@ -5,6 +5,7 @@ import { global } from "./ja/global";
 import { landing } from "./ja/landing";
 import { pro } from "./ja/pro";
 import { skills } from "./ja/skills";
+import { tools } from "./ja/tools";
 
 export const ja: Messages = {
   common: {
@@ -16,6 +17,7 @@ export const ja: Messages = {
   global,
   landing,
   skills,
+  tools,
   pro,
   docs,
 };

@@ -4,6 +4,7 @@ import { global } from "./ko/global";
 import { landing } from "./ko/landing";
 import { pro } from "./ko/pro";
 import { skills } from "./ko/skills";
+import { tools } from "./ko/tools";
 
 export const ko: Messages = {
   common: {
@@ -15,6 +16,7 @@ export const ko: Messages = {
   global,
   landing,
   skills,
+  tools,
   pro,
   docs,
 };

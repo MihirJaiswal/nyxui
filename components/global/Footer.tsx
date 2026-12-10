@@ -91,6 +91,7 @@ function getLinkGroups(
         { label: f.library.templates, href: siteLinks.templates },
         { label: f.library.playground, href: siteLinks.playground },
         { label: f.library.skills, href: siteLinks.skills },
+        { label: f.library.tools, href: siteLinks.tools },
         { label: f.library.categories, href: siteLinks.category },
         { label: f.library.docs, href: siteLinks.docs },
         { label: f.library.pro, href: "/pro" },

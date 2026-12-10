@@ -7,6 +7,7 @@ export const global = {
     blocks: "Blocks",
     templates: "Templates",
     skills: "Skills",
+    tools: "Tools",
     // Links to the Pro pricing page.
     pricing: "Pricing",
   },
@@ -64,6 +65,10 @@ export const global = {
         description: "Browse page sections and blocks",
       },
       templates: { title: "Templates", description: "Browse templates" },
+      tools: {
+        title: "Tools",
+        description: "Shadow, gradient, pattern and color tools",
+      },
       skills: { title: "Skills", description: "Agent skills for frontend UI" },
       playground: {
         title: "Playground",
@@ -111,6 +116,7 @@ export const global = {
       templates: "Templates",
       playground: "Playground",
       skills: "Agent Skills",
+      tools: "Design Tools",
       categories: "Categories",
       docs: "Documentation",
       pro: "Pro",

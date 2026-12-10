@@ -7,6 +7,7 @@ export const global: Messages["global"] = {
     blocks: "区块",
     templates: "模板",
     skills: "技能",
+    tools: "工具",
     pricing: "定价",
   },
   navbar: {
@@ -57,6 +58,7 @@ export const global: Messages["global"] = {
         description: "浏览页面区块",
       },
       templates: { title: "模板", description: "浏览模板" },
+      tools: { title: "工具", description: "阴影、渐变、图案和颜色工具" },
       skills: { title: "技能", description: "面向前端 UI 的 Agent 技能" },
       playground: {
         title: "演练场",
@@ -99,6 +101,7 @@ export const global: Messages["global"] = {
       templates: "模板",
       playground: "演练场",
       skills: "Agent 技能",
+      tools: "设计工具",
       categories: "分类",
       docs: "文档",
       pro: "Pro",

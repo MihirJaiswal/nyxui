@@ -7,6 +7,7 @@ export const global: Messages["global"] = {
     blocks: "Bloques",
     templates: "Plantillas",
     skills: "Skills",
+    tools: "Herramientas",
     pricing: "Precios",
   },
   navbar: {
@@ -59,6 +60,10 @@ export const global: Messages["global"] = {
         description: "Explora secciones y bloques de página",
       },
       templates: { title: "Plantillas", description: "Explora las plantillas" },
+      tools: {
+        title: "Herramientas",
+        description: "Herramientas de sombras, degradados, patrones y color",
+      },
       skills: {
         title: "Skills",
         description: "Skills de agente para UI frontend",
@@ -106,6 +111,7 @@ export const global: Messages["global"] = {
       templates: "Plantillas",
       playground: "Playground",
       skills: "Skills de agente",
+      tools: "Herramientas de diseño",
       categories: "Categorías",
       docs: "Documentación",
       pro: "Pro",
