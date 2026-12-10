@@ -61,23 +61,22 @@ function build(): Example[] {
       strokes: [
         curve(
           "signature-1",
-          sample(260, (t) => {
-            const theta = t * TAU * 5.25 - Math.PI / 2;
-            const swell = 0.55 + 0.45 * Math.sin(Math.PI * t);
+          sample(280, (t) => {
+            // Four tall cursive loops rising from a baseline, with a lead-in
+            // from the left and a lead-out to the right.
+            const theta = Math.PI / 2 + t * TAU * 4;
+            const height = 95 + 45 * Math.sin(Math.PI * t);
             return {
-              x: 130 + 520 * t - 42 * swell * Math.sin(theta),
-              y:
-                250 -
-                18 * t +
-                70 * swell * Math.cos(theta) * (t < 0.2 ? 1.3 : 1),
+              x: 150 + 480 * t - 34 * Math.cos(theta),
+              y: 300 - height * (1 - Math.sin(theta)) * 0.5 - 20 * t,
             };
           }),
         ),
         curve(
           "signature-2",
           sample(60, (t) => ({
-            x: 160 + 520 * t,
-            y: 370 - 40 * Math.sin(Math.PI * t * 0.9) + 30 * t * t,
+            x: 130 + 560 * t,
+            y: 350 + 18 * Math.sin(Math.PI * t) - 34 * t * t,
           })),
         ),
       ],
@@ -133,6 +132,8 @@ function build(): Example[] {
             x: 70 + 660 * t,
             y: 250 + 110 * Math.sin(t * TAU * 2.5) * (1 - 0.55 * t),
           })),
+          false,
+          0.6,
         ),
       ],
     },
@@ -159,16 +160,26 @@ function build(): Example[] {
     {
       id: "arrow",
       name: "Arrow",
-      strokes: [
-        curve(
-          "arrow-1",
-          sample(80, (t) => ({
-            x: 120 + 540 * t,
-            y: 360 - 230 * Math.sin(t * Math.PI * 0.62) + 40 * t,
-          })),
-        ),
-        poly("arrow-2", pts(570, 170, 660, 223, 600, 310)),
-      ],
+      strokes: (() => {
+        const shaft = (t: number): Point => ({
+          x: 130 + 520 * t,
+          y: 380 - 220 * Math.sin((Math.PI / 2) * t),
+        });
+        const tip = shaft(1);
+        const prev = shaft(0.97);
+        const len = Math.hypot(tip.x - prev.x, tip.y - prev.y);
+        const dx = (tip.x - prev.x) / len;
+        const dy = (tip.y - prev.y) / len;
+        const arm = (angle: number): Point => ({
+          x: tip.x + 64 * (dx * Math.cos(angle) - dy * Math.sin(angle)),
+          y: tip.y + 64 * (dx * Math.sin(angle) + dy * Math.cos(angle)),
+        });
+        const spread = (5 * Math.PI) / 6;
+        return [
+          curve("arrow-1", sample(80, shaft)),
+          poly("arrow-2", [arm(-spread), tip, arm(spread)]),
+        ];
+      })(),
     },
     {
       id: "swoosh",
@@ -176,24 +187,7 @@ function build(): Example[] {
       strokes: [
         curve(
           "swoosh-1",
-          pts(
-            90,
-            300,
-            220,
-            336,
-            380,
-            340,
-            540,
-            318,
-            680,
-            268,
-            720,
-            240,
-            690,
-            250,
-            600,
-            292,
-          ),
+          pts(90, 320, 240, 348, 410, 346, 570, 318, 690, 268, 730, 236),
           false,
           0,
         ),
@@ -271,18 +265,18 @@ function build(): Example[] {
         poly(
           "lightning-1",
           pts(
-            450,
+            440,
             40,
-            280,
+            250,
             280,
             390,
             280,
-            330,
+            350,
             460,
-            530,
-            200,
-            415,
-            200,
+            550,
+            210,
+            410,
+            210,
             480,
             40,
           ),
@@ -304,11 +298,13 @@ function build(): Example[] {
       strokes: [
         curve(
           "loops-1",
-          sample(240, (t) => {
-            const theta = t * TAU * 4 + Math.PI;
+          sample(260, (t) => {
+            // A coil hanging below the line. It starts and ends on the top
+            // of a curve, so every loop closes instead of trailing off.
+            const theta = -Math.PI / 2 + t * TAU * 4;
             return {
-              x: 120 + 560 * t + 55 * Math.cos(theta),
-              y: 260 + 80 * Math.sin(theta),
+              x: 150 + 500 * t + 52 * Math.cos(theta),
+              y: 240 + 90 * Math.sin(theta),
             };
           }),
         ),
