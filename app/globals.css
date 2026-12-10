@@ -976,6 +976,17 @@ html::-webkit-scrollbar {
 }
 
 /* Code highlighting */
+/* Token colour pairs, set as classes by lib/rehype-shiki-classes.ts instead
+   of an inline style on every token. Keep in sync with SHIKI_TOKEN_CLASSES. */
+.sk-1 { --shiki-dark: #ff4f11; --shiki-light: #cf222e; }
+.sk-2 { --shiki-dark: #79c0ff; --shiki-light: #0550ae; }
+.sk-3 { --shiki-dark: #a5d6ff; --shiki-light: #0a3069; }
+.sk-4 { --shiki-dark: #7ee787; --shiki-light: #116329; }
+.sk-5 { --shiki-dark: #d2a8ff; --shiki-light: #8250df; }
+.sk-6 { --shiki-dark: #ffa657; --shiki-light: #953800; }
+.sk-7 { --shiki-dark: #8b949e; --shiki-light: #6e7781; }
+.sk-8 { --shiki-dark: #e6edf3; --shiki-light: #1f2328; }
+
 [data-rehype-pretty-code-figure] code,
 [data-rehype-pretty-code-figure] code span {
   color: var(--shiki-light);

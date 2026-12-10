@@ -9,6 +9,7 @@ import { createHighlighter } from "shiki";
 import { visit } from "unist-util-visit";
 import { rehypeComponent } from "./lib/rehype-component";
 import { rehypeNpmCommand } from "./lib/rehype-npm-command";
+import { rehypeShikiClasses } from "./lib/rehype-shiki-classes";
 import { getNyxuiTheme } from "./lib/shiki-themes";
 
 const prettyCodeOptions: Options = {
@@ -103,6 +104,7 @@ const docRehypePlugins: RehypePlugins = [
       }
     });
   },
+  rehypeShikiClasses,
   rehypeNpmCommand,
   [
     rehypeAutolinkHeadings,

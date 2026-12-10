@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
-import type { BundledLanguage } from "shiki";
-import { getNyxuiHighlighter } from "@/lib/highlighter";
+import { getNyxuiHighlighter, isSupportedLanguage } from "@/lib/highlighter";
 import { cn } from "@/lib/utils";
 import { useT } from "@/components/i18n/I18nProvider";
 
@@ -52,7 +51,7 @@ const CodeEditor = ({
 
         const codeToHighlight = value || "";
         const highlighted = highlighter.codeToHtml(codeToHighlight, {
-          lang: language as BundledLanguage,
+          lang: isSupportedLanguage(language) ? language : "text",
           themes: { dark: "nyxui-dark", light: "nyxui-light" },
         });
 
