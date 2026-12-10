@@ -121,8 +121,14 @@ function ExampleTile({
       aria-label={format(t.examples.load, { name: example.name })}
       className="group flex flex-col gap-2 rounded-xl bg-muted/60 p-2 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/50 dark:hover:bg-neutral-800"
     >
-      <span className="flex aspect-8/5 items-center justify-center rounded-lg bg-background/60 p-3 text-foreground/80 group-hover:text-brand dark:bg-neutral-950/60">
-        <Thumb strokes={example.strokes} playKey={playKey} />
+      {/* The SVG is absolutely positioned so a tall shape (heart, lightning)
+          scales down inside the 8:5 frame instead of stretching the tile. */}
+      <span className="relative aspect-8/5 rounded-lg bg-background/60 text-foreground/80 group-hover:text-brand dark:bg-neutral-950/60">
+        <Thumb
+          strokes={example.strokes}
+          playKey={playKey}
+          className="absolute inset-0 p-3"
+        />
       </span>
       <span className="truncate px-1 text-xs text-muted-foreground group-hover:text-foreground">
         {example.name}

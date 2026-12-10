@@ -14,9 +14,10 @@ export interface ComponentDefinition {
   component: string;
   importPath?: string;
   importType?: "named" | "default";
+  /** Export to load when it differs from `component` (see playground/loaders). */
+  exportName?: string;
   dependencies?: string[];
   registryDependencies?: string[];
-  loadComponent?: () => Promise<{ default: PlaygroundComponent }>;
   props: Record<string, ComponentProp>;
 }
 

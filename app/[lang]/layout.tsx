@@ -1,13 +1,30 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Caveat } from "next/font/google";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 
+// Only Satoshi, the main UI face, is preloaded. Every preloaded font is
+// fetched at top priority on every page, competing with the stylesheet that
+// blocks first paint. Geist Sans is a fallback behind Satoshi, Geist Mono is
+// for code and Caveat is a decorative accent: they load when first used.
 const CaveatFont = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat-next",
   display: "swap",
+  preload: false,
+});
+
+const GeistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+  preload: false,
+});
+
+const GeistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
 });
 
 const Satoshi = localFont({

@@ -16,6 +16,10 @@ import type {
   ComponentPropValue,
 } from "@/types/playground";
 import { getNyxuiHighlighter } from "@/lib/highlighter";
+import {
+  hasPlaygroundLoader,
+  loadPlaygroundComponent,
+} from "@/components/playground/loaders";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -119,11 +123,11 @@ const LivePreview = ({
   const [codeVariant, setCodeVariant] = useState<CodeVariant>("jsx");
 
   const LazyComponent = useMemo(() => {
-    if (!component.loadComponent) {
+    if (!hasPlaygroundLoader(component.slug)) {
       return null;
     }
 
-    return lazy(component.loadComponent);
+    return lazy(() => loadPlaygroundComponent(component));
   }, [component]);
 
   const code = useMemo(

@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
+import { useInView } from "motion/react";
 import { useIsMobile } from "@/hooks/use-media-query";
 import { useT } from "@/components/i18n/I18nProvider";
 
@@ -42,7 +44,24 @@ interface BentoComponentPreviewProps {
   name: BentoComponentName;
 }
 
+/**
+ * Mounts a preview only once its cell is about to scroll into view. The bento
+ * grid sits below the fold, and mounting at hydration made every visitor
+ * download three.js (the ripple), the keyboard and the terminal straight
+ * away, competing with the hero.
+ */
 export function BentoComponentPreview({
+  name,
+}: BentoComponentPreviewProps): React.ReactElement {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { once: true, margin: "300px 0px" });
+  if (!near) {
+    return <div ref={ref} aria-hidden="true" className="absolute inset-4" />;
+  }
+  return <BentoPreviewContent name={name} />;
+}
+
+function BentoPreviewContent({
   name,
 }: BentoComponentPreviewProps): React.ReactElement {
   const isMobile = useIsMobile();

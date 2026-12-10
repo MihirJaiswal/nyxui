@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { componentsData } from "@/registry/Data";
-import { Index } from "@/__registry__";
+import RegistryJson from "@/registry.json";
 import { ComponentPreview } from "@/components/components/preview/component-preview";
 import { ProCodeGate } from "@/components/components/code-block/pro-code-gate";
 import { absoluteUrl } from "@/lib/utils";
@@ -15,6 +15,20 @@ import { createBreadcrumbSchema } from "@/lib/docs-schema";
 import { JsonLd } from "@/components/global/JsonLd";
 import { getT, setRequestLocale } from "@/lib/i18n/server";
 import { format } from "@/lib/i18n/messages";
+
+/*
+ * Read item metadata from registry.json, not `@/__registry__`. That index
+ * lazily imports every component, and Next.js ships each client component
+ * reachable from a server page, so importing it here put every registry
+ * component (three.js included) into this page's JavaScript.
+ */
+const registryItems = new Map(
+  (
+    RegistryJson as unknown as {
+      items: { name: string; meta?: { pro?: boolean } | null }[];
+    }
+  ).items.map((item) => [item.name, item]),
+);
 
 interface BlockCategoryPageProps {
   params: Promise<{
@@ -90,8 +104,8 @@ export default async function BlockCategoryPage({
           // the raw component with no props would crash. Prefer the demo
           // when it exists, mirroring what the individual MDX does.
           const demoSlug = `${slug}-demo`;
-          const previewSlug = Index[demoSlug] ? demoSlug : slug;
-          const entry = Index[slug];
+          const previewSlug = registryItems.has(demoSlug) ? demoSlug : slug;
+          const entry = registryItems.get(slug);
           const isPro = entry?.meta?.pro === true;
 
           return (
