@@ -128,7 +128,7 @@ export default async function ToolsPage({
 
       <ToolsGallery slugs={TOOL_SLUGS} />
 
-      <Section innerClassName="px-6 py-12 sm:px-10 md:px-12">
+      <Section innerClassName="px-6 pt-12 sm:px-10 md:px-12">
         <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground">
           {copy.faqHeading}
         </h2>
