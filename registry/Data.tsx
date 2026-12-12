@@ -426,13 +426,6 @@ export const componentsData: ComponentsData = {
     },
   },
   templates: {
-    "singlepage-portfolio": {
-      title: "Single Page Portfolio",
-      tags: ["Portfolio", "Template", "Minimalist", "Single Page"],
-      description: "A simple, elegant single page portfolio template.",
-      image: "/assets/images/showcase/templates/single-page-portfolio.avif",
-      imageClassName: "object-cover",
-    },
     "minimalist-portfolio": {
       title: "Minimalist Portfolio",
       isNew: true,

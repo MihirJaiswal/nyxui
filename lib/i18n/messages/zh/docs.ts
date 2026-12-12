@@ -98,6 +98,16 @@ export const docs: Messages["docs"] = {
   templatePage: {
     liveDemo: "在线演示",
     sourceCode: "源代码",
+    freeTag: "免费",
+    download: "免费下载",
+    preview: "在线预览",
+    pagesHeading: "页面",
+    featuresHeading: "包含内容",
+    setupHeading: "使用步骤",
+    stackHeading: "技术栈",
+    ctaText:
+      "用 Nyx UI 组件打造你的专属版本：带动画、可直接复制粘贴，而且免费。",
+    ctaButton: "浏览组件",
   },
 
   category: {

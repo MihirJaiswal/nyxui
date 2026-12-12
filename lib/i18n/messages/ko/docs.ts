@@ -106,6 +106,16 @@ export const docs: Messages["docs"] = {
   templatePage: {
     liveDemo: "라이브 데모",
     sourceCode: "소스 코드",
+    freeTag: "무료",
+    download: "무료 다운로드",
+    preview: "라이브 미리보기",
+    pagesHeading: "페이지",
+    featuresHeading: "포함된 기능",
+    setupHeading: "설정",
+    stackHeading: "사용 기술",
+    ctaText:
+      "Nyx UI 컴포넌트로 나만의 사이트로 만드세요. 애니메이션이 있고, 복사해 붙여넣을 수 있으며, 무료입니다.",
+    ctaButton: "컴포넌트 보기",
   },
 
   category: {

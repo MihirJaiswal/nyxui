@@ -1,6 +1,8 @@
 import { Mdx } from "@/components/components/mdx/mdx-components";
-import { DocPageHeader } from "@/components/components/doc-page-header";
-import { absoluteUrl } from "@/lib/utils";
+import { TemplateDetailView } from "@/components/components/template/TemplateDetailView";
+import { CONTAINER } from "@/lib/layout";
+import { TEMPLATE_DETAILS } from "@/lib/templates";
+import { absoluteUrl, cn } from "@/lib/utils";
 import {
   createBaseMetadata,
   generateDocKeywords,
@@ -51,7 +53,9 @@ export async function generateMetadata({
       "nextjs template library",
     ],
   });
-  const enhancedTitle = format(m.title, { title: template.title });
+  // Titles may already end in "Template"; the format string adds its own.
+  const name = template.title.replace(/\s+template$/i, "");
+  const enhancedTitle = format(m.title, { title: name });
   const enhancedDescription = `${template.description || format(m.fallbackDescription, { title: template.title })} ${m.descriptionSuffix}`;
   const canonical = absoluteUrl(itemHref("templates", templateName));
 
@@ -73,7 +77,7 @@ export async function generateMetadata({
     publisher: "Nyx UI",
     openGraph: {
       ...base.openGraph,
-      title: format(m.ogTitle, { title: template.title }),
+      title: format(m.ogTitle, { title: name }),
       siteName: m.ogSiteName,
     },
     category: "Web Development",
@@ -102,6 +106,7 @@ export default async function TemplatePage({ params }: SlugPageProps) {
   }
 
   const t = getT();
+  const detail = templateName ? TEMPLATE_DETAILS[templateName] : undefined;
   const schemaData = createTemplateSchema(template, templateName);
   const breadcrumbData = createBreadcrumbSchema([
     { name: "Nyx UI", url: absoluteUrl("/") },
@@ -127,27 +132,22 @@ export default async function TemplatePage({ params }: SlugPageProps) {
       <meta name="styling" content="Tailwind CSS" />
       <meta name="template-type" content="Website Template" />
 
-      <div className="w-full">
-        <DocPageHeader
+      {detail ? (
+        <TemplateDetailView
           title={template.title}
           description={template.description}
-          tags={template.tags}
-          links={template.links}
-          author={template.author}
-          date={template.date}
-          linkLabels={{
-            doc: t.docs.templatePage.liveDemo,
-            api: t.docs.templatePage.sourceCode,
-          }}
-          primaryDocLink
+          detail={detail}
         />
-
-        <div className="pt-6">
-          <div className="mdx-content">
+      ) : (
+        <div className={cn(CONTAINER.narrow, "py-12")}>
+          <h1 className="text-4xl font-medium tracking-tight">
+            {template.title}
+          </h1>
+          <div className="mdx-content pt-6">
             <Mdx code={template.body.code} />
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

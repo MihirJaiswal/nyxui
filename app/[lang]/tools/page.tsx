@@ -139,7 +139,11 @@ export default async function ToolsPage({
         />
       </Section>
 
-      <Section innerClassName="flex flex-col items-center justify-between gap-4 px-6 py-10 sm:px-10 md:flex-row md:px-12">
+      {/* Last band: the footer draws the closing rule. */}
+      <Section
+        ruled={false}
+        innerClassName="flex flex-col items-center justify-between gap-4 px-6 py-10 sm:px-10 md:flex-row md:px-12"
+      >
         <p className="max-w-md text-sm text-muted-foreground">
           {copy.cta.text}
         </p>

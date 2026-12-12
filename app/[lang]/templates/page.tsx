@@ -1,3 +1,4 @@
+import SidebarLayout from "@/components/global/SidebarLayout";
 import ComponentGrid from "@/components/components/gallery/ComponentGrid";
 import { setRequestLocale } from "@/lib/i18n/server";
 import type { Metadata } from "next";
@@ -9,7 +10,11 @@ export default async function TemplatesPage({
   params: Promise<{ lang: string }>;
 }) {
   setRequestLocale(((await params) as { lang?: string }).lang ?? "en");
-  return <ComponentGrid type="templates" />;
+  return (
+    <SidebarLayout>
+      <ComponentGrid type="templates" />
+    </SidebarLayout>
+  );
 }
 
 export async function generateMetadata({

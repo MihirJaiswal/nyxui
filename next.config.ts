@@ -25,6 +25,17 @@ const nextConfig: NextConfig = withBundlerAnalyzer({
         permanent: true,
       },
       {
+        // Retired template; its closest replacement.
+        source: "/templates/singlepage-portfolio",
+        destination: "/templates/minimalist-portfolio",
+        permanent: true,
+      },
+      {
+        source: "/:lang(es|pt|ja|zh|ko)/templates/singlepage-portfolio",
+        destination: "/:lang/templates/minimalist-portfolio",
+        permanent: true,
+      },
+      {
         source: "/blocks/analogclock",
         destination: "/blocks/analog-clock",
         permanent: true,

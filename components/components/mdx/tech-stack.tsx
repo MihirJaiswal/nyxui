@@ -17,11 +17,18 @@ type TechComponentType = {
   icon: JSX.Element;
 };
 
-type TechComponents = Record<string, TechComponentType>;
+/** Technologies with a logo; template pages list theirs by these keys. */
+export type TechKey =
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "tailwindcss"
+  | "motion"
+  | "shadcn";
 
-const techComponents: TechComponents = {
+export const techComponents: Record<TechKey, TechComponentType> = {
   nextjs: {
-    name: "Next.js 14",
+    name: "Next.js",
     icon: <NextjsIcon className="size-8 bg-white rounded p-1" />,
   },
   react: {
@@ -29,7 +36,7 @@ const techComponents: TechComponents = {
     icon: <ReactIcon className="size-8" />,
   },
   typescript: {
-    name: "Typescript ",
+    name: "TypeScript",
     icon: <TypescriptIcon className="size-8" />,
   },
   tailwindcss: {
@@ -50,7 +57,7 @@ export default function TechStack({
   technologies,
   className,
 }: {
-  technologies: string[];
+  technologies: TechKey[];
   className?: string;
 }) {
   return (

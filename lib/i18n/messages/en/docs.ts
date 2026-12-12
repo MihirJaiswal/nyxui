@@ -112,6 +112,16 @@ export const docs = {
   templatePage: {
     liveDemo: "Live Demo",
     sourceCode: "Source Code",
+    freeTag: "Free",
+    download: "Download free",
+    preview: "Live preview",
+    pagesHeading: "Pages",
+    featuresHeading: "What's inside",
+    setupHeading: "Setup",
+    stackHeading: "Built with",
+    ctaText:
+      "Make it yours with Nyx UI components: animated, copy-paste and free.",
+    ctaButton: "Browse components",
   },
 
   category: {

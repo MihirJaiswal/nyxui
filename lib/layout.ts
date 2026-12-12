@@ -41,9 +41,15 @@ const NARROW_ROUTES = new Set<string>([
 /** Route prefixes that are narrow along with everything under them. */
 const NARROW_PREFIXES: readonly string[] = ["/skills"];
 
+/** Prefixes whose child pages are narrow while the index itself is wide. */
+const NARROW_CHILD_PREFIXES: readonly string[] = ["/templates/"];
+
 export function containerVariantFor(pathname: string): ContainerVariant {
   return NARROW_ROUTES.has(pathname) ||
-    NARROW_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+    NARROW_PREFIXES.some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`),
+    ) ||
+    NARROW_CHILD_PREFIXES.some((p) => pathname.startsWith(p))
     ? "narrow"
     : "wide";
 }

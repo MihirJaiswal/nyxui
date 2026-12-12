@@ -106,6 +106,16 @@ export const docs: Messages["docs"] = {
   templatePage: {
     liveDemo: "Demo en vivo",
     sourceCode: "Código fuente",
+    freeTag: "Gratis",
+    download: "Descargar gratis",
+    preview: "Vista previa",
+    pagesHeading: "Páginas",
+    featuresHeading: "Qué incluye",
+    setupHeading: "Instalación",
+    stackHeading: "Hecho con",
+    ctaText:
+      "Hazla tuya con componentes de Nyx UI: animados, para copiar y pegar, y gratis.",
+    ctaButton: "Ver componentes",
   },
 
   category: {

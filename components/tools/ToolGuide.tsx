@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import type { Messages } from "@/lib/i18n/messages";
-import { SURFACE } from "@/components/global/surface";
+import { StepCards } from "@/components/global/StepCards";
 import { cn } from "@/lib/utils";
 
 type ToolSeo = Messages["tools"]["shadows"]["seo"];
@@ -46,24 +46,7 @@ export function ToolGuide({
     <>
       <section className="border-t border-border/60 px-4 py-12 sm:px-6">
         <h2 className={H2}>{headings.howToHeading}</h2>
-        <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {seo.howTo.map((step, i) => (
-            <li
-              key={step}
-              className={cn(SURFACE.card, "relative flex flex-col gap-4 p-5")}
-            >
-              <span
-                aria-hidden
-                className="flex size-7 shrink-0 self-start items-center justify-center rounded-lg bg-brand/10 font-mono text-xs font-medium text-brand"
-              >
-                {i + 1}
-              </span>
-              <p className="text-sm leading-6 text-pretty text-foreground/90">
-                {step}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <StepCards steps={seo.howTo} />
       </section>
 
       <section className="overflow-x-clip border-t border-border/60 px-4 py-12 sm:px-6">

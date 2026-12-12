@@ -295,8 +295,10 @@ export default async function SkillPage({
       )}
 
       {/* Prev / next */}
+      {/* Last band: the footer draws the closing rule. */}
       <Section
         as="nav"
+        ruled={false}
         aria-label={copy.moreSkillsAriaLabel}
         innerClassName="grid grid-cols-2"
       >
