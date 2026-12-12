@@ -49,7 +49,7 @@ export function ToolGuide({
         <StepCards steps={seo.howTo} />
       </section>
 
-      <section className="overflow-x-clip border-t border-border/60 px-4 py-12 sm:px-6">
+      <section className="overflow-x-clip border-t border-border/60 px-4 pt-12 sm:px-6">
         <h2 className={cn(H2, "mb-2")}>{headings.faqHeading}</h2>
         <LandingFaqAccordion
           keepMounted
