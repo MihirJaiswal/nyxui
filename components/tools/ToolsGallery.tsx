@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
+import { Section } from "@/components/global/Section";
 import { useT } from "@/components/i18n/I18nProvider";
 import {
   TOOL_COPY_KEY,
@@ -22,15 +23,15 @@ interface ToolsGalleryProps {
 /** Grid of tool cards, each with a small live illustration of the tool. */
 export function ToolsGallery({ slugs }: ToolsGalleryProps): React.ReactElement {
   return (
-    <div className="border-t border-border/60 px-4 py-8 sm:px-6">
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <Section innerClassName="px-6 py-10 sm:px-10 md:px-12">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {slugs.map((slug, i) => (
           <li key={slug}>
             <ToolTile slug={slug} index={i} />
           </li>
         ))}
       </ul>
-    </div>
+    </Section>
   );
 }
 

@@ -34,6 +34,8 @@ const NARROW_ROUTES = new Set<string>([
   "/design-engineering",
   "/pro",
   "/sponsor",
+  // The tools index; each tool page is wide (a full-width workspace).
+  "/tools",
 ]);
 
 /** Route prefixes that are narrow along with everything under them. */
