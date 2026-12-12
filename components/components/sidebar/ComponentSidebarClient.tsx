@@ -5,7 +5,10 @@ import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useHoverTick } from "@/hooks/use-hover-tick";
-import { useSidebarCollapse } from "@/hooks/use-sidebar-collapse";
+import {
+  useDismissOverlay,
+  useSidebarCollapse,
+} from "@/hooks/use-sidebar-collapse";
 import {
   PreviewHoverCard,
   SIDEBAR_PREVIEW_OPEN_DELAY_MS,
@@ -48,7 +51,10 @@ export function ComponentSidebarClient({
 }: ComponentSidebarClientProps) {
   const t = useT();
   const currentPath = useSitePathname();
-  const [isCollapsed, setIsCollapsed] = useSidebarCollapse();
+  const [isCollapsed, setIsCollapsed, settled, overlay] = useSidebarCollapse();
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const close = React.useCallback(() => setIsCollapsed(true), [setIsCollapsed]);
+  useDismissOverlay(panelRef, overlay && !isCollapsed, close, currentPath);
   const activeItemRef = React.useRef<HTMLAnchorElement | null>(null);
   const hoverTick = useHoverTick();
   const hover = usePreviewHover(SIDEBAR_PREVIEW_OPEN_DELAY_MS);
@@ -110,21 +116,22 @@ export function ComponentSidebarClient({
 
   return (
     <motion.div
+      ref={panelRef}
       {...hover.listProps}
       initial={false}
       animate={{
         height: isCollapsed ? 40 : "var(--content-h)",
         width: isCollapsed ? 40 : "var(--sidebar-expanded-w, 250px)",
       }}
-      transition={{
-        type: "spring",
-        stiffness: 380,
-        damping: 30,
-        mass: 0.8,
-      }}
+      transition={
+        settled
+          ? { type: "spring", stiffness: 380, damping: 30, mass: 0.8 }
+          : { duration: 0 }
+      }
       className={cn(
         "overflow-hidden xl:[--sidebar-expanded-w:288px]",
         SURFACE.card,
+        overlay && "absolute top-0 left-0",
       )}
     >
       <div className="flex h-full flex-col">

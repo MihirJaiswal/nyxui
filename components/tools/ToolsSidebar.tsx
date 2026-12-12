@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { ArrowUpRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "@/components/i18n/link";
 import { useT } from "@/components/i18n/I18nProvider";
 import { SURFACE } from "@/components/global/surface";
 import { siteLinks } from "@/lib/links";
-import { useSidebarCollapse } from "@/hooks/use-sidebar-collapse";
+import {
+  useDismissOverlay,
+  useSidebarCollapse,
+} from "@/hooks/use-sidebar-collapse";
+import { useSitePathname } from "@/components/i18n/use-site-pathname";
 import {
   TOOL_COPY_KEY,
   TOOL_SLUGS,
@@ -33,9 +37,11 @@ export function ToolsSidebar({
   const all = useT();
   const t = all.tools;
   const activeRef = useRef<HTMLAnchorElement>(null);
-  // Shared with the components sidebar, so the choice carries across.
-  const [isCollapsed, setIsCollapsed] = useSidebarCollapse();
+  const [isCollapsed, setIsCollapsed, settled, overlay] = useSidebarCollapse();
   const reduce = useReducedMotion();
+  const navRef = useRef<HTMLElement>(null);
+  const close = useCallback(() => setIsCollapsed(true), [setIsCollapsed]);
+  useDismissOverlay(navRef, overlay && !isCollapsed, close, useSitePathname());
 
   // Bring the current tool into view when the page opens deep in the list.
   useEffect(() => {
@@ -44,8 +50,11 @@ export function ToolsSidebar({
 
   return (
     <aside className="hidden shrink-0 lg:block">
-      <div className="sticky top-16 py-4">
+      {/* On narrow screens only the 40px toggle takes up room; the open
+          panel floats over the tool instead of squeezing it. */}
+      <div className={cn("sticky top-16 py-4", overlay && "z-30 w-10")}>
         <motion.nav
+          ref={navRef}
           aria-label={t.detail.breadcrumb}
           initial={false}
           animate={{
@@ -53,13 +62,14 @@ export function ToolsSidebar({
             width: isCollapsed ? 40 : "var(--tools-sidebar-w, 320px)",
           }}
           transition={
-            reduce
+            reduce || !settled
               ? { duration: 0 }
               : { type: "spring", stiffness: 380, damping: 30, mass: 0.8 }
           }
           className={cn(
             SURFACE.card,
             "flex flex-col overflow-hidden xl:[--tools-sidebar-w:368px]",
+            overlay && "absolute top-4 left-0",
           )}
         >
           <div

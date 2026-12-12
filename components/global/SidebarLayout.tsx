@@ -16,7 +16,7 @@ export default function SidebarLayout({
   children,
   sidebarType,
 }: SidebarLayoutProps) {
-  const [isCollapsed] = useSidebarCollapse();
+  const [isCollapsed, , , overlay] = useSidebarCollapse();
   const pathname = useSitePathname();
   const tightGap = hasTightSidebarGap(pathname ?? "");
 
@@ -26,11 +26,24 @@ export default function SidebarLayout({
         className={cn(
           CONTAINER.wide,
           "flex flex-1 flex-col lg:flex-row lg:gap-8 xl:mx-auto",
-          tightGap ? "xl:gap-0" : isCollapsed ? "xl:gap-12" : "xl:gap-24",
+          tightGap
+            ? "xl:gap-0"
+            : isCollapsed || overlay
+              ? "xl:gap-12"
+              : "xl:gap-24",
         )}
       >
         <aside className="hidden w-full shrink-0 lg:block lg:w-auto">
-          <div className="sticky top-16 mt-3 h-[calc(100vh-4rem)] overflow-x-hidden overflow-y-auto hide-scrollbar">
+          {/* On narrow screens only the 40px toggle takes up room; the open
+              panel floats over the page instead of squeezing it. */}
+          <div
+            className={cn(
+              "sticky top-16 mt-3 h-[calc(100vh-4rem)]",
+              overlay
+                ? "z-30 w-10"
+                : "overflow-x-hidden overflow-y-auto hide-scrollbar",
+            )}
+          >
             <ComponentSidebar type={sidebarType} />
           </div>
         </aside>
