@@ -9,7 +9,7 @@ export function ProDummyCode() {
   return (
     <pre
       aria-hidden="true"
-      className="m-0 max-h-none! overflow-visible! w-max min-w-max p-4 font-mono text-[13px] leading-6 whitespace-pre"
+      className="m-0 max-h-none! overflow-visible! w-max min-w-max p-4 font-mono text-13 leading-6 whitespace-pre"
     >
       <code className="language-tsx">
         <span className="block">

@@ -9,8 +9,11 @@ import type {
   ComponentPropValue,
   ComponentRegistry,
 } from "@/types/playground";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import {
+  ControlSection,
+  IconButton,
+  TextField,
+} from "@/components/tools/shared";
 import {
   Popover,
   PopoverContent,
@@ -95,154 +98,165 @@ const PropertyEditor = ({
     });
   }, [component.props, config, searchQuery]);
 
-  const totalProps = filteredProps.length;
+  // Group by the registry's category, keeping first-seen order; props
+  // without one go under a generic "Props" section.
+  const groups = useMemo(() => {
+    const map = new Map<string, [string, ComponentProp][]>();
+    for (const entry of filteredProps) {
+      const key = entry[1].category ?? t.props;
+      const list = map.get(key);
+      if (list) list.push(entry);
+      else map.set(key, [entry]);
+    }
+    return [...map.entries()];
+  }, [filteredProps, t.props]);
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-border/60 px-1.5 pb-4">
-        <div className="flex items-center justify-between gap-3">
-          <Popover
-            open={isComponentDropdownOpen}
-            onOpenChange={(open) => {
-              setIsComponentDropdownOpen(open);
-              if (!open) setComponentSearch("");
-            }}
+      <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4">
+        <Popover
+          open={isComponentDropdownOpen}
+          onOpenChange={(open) => {
+            setIsComponentDropdownOpen(open);
+            if (!open) setComponentSearch("");
+          }}
+        >
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              className="-ml-1.5 flex min-w-0 items-center gap-1.5 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <h2 className="min-w-0 truncate text-xs font-medium text-foreground">
+                {component.name}
+              </h2>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 shrink-0 text-muted-foreground transition-transform",
+                  isComponentDropdownOpen && "rotate-180",
+                )}
+              />
+            </button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-70 p-0">
+            <Command shouldFilter={false}>
+              <CommandInput
+                placeholder={t.searchComponents}
+                value={componentSearch}
+                onValueChange={setComponentSearch}
+              />
+              <CommandList className="max-h-64">
+                <CommandEmpty>{t.noComponents}</CommandEmpty>
+                <CommandGroup>
+                  {filteredComponents.map(([key, comp]) => (
+                    <CommandItem
+                      key={key}
+                      value={key}
+                      onSelect={() => {
+                        onSelectComponent(key);
+                        requestAnimationFrame(() =>
+                          setIsComponentDropdownOpen(false),
+                        );
+                      }}
+                      className={cn(
+                        key === selectedComponent &&
+                          "bg-primary/5 font-medium text-foreground",
+                      )}
+                    >
+                      {comp.name}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
+
+        <div className="-mr-1.5 flex shrink-0 items-center gap-0.5">
+          <IconButton
+            label={t.copyLink}
+            onClick={onCopyLink}
+            className={cn(linkCopied && "text-brand hover:text-brand")}
           >
-            <PopoverTrigger asChild>
-              <button className="flex min-w-0 flex-1 items-center gap-1.5 text-left">
-                <h3 className="min-w-0 truncate text-sm font-medium">
-                  {component.name}
-                </h3>
-                <ChevronDown
-                  className={cn(
-                    "size-3.5 shrink-0 text-muted-foreground transition-transform",
-                    isComponentDropdownOpen && "rotate-180",
-                  )}
-                />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="start" className="w-70 p-0">
-              <Command shouldFilter={false}>
-                <CommandInput
-                  placeholder={t.searchComponents}
-                  value={componentSearch}
-                  onValueChange={setComponentSearch}
-                />
-                <CommandList className="max-h-64">
-                  <CommandEmpty>{t.noComponents}</CommandEmpty>
-                  <CommandGroup>
-                    {filteredComponents.map(([key, comp]) => (
-                      <CommandItem
-                        key={key}
-                        value={key}
-                        onSelect={() => {
-                          onSelectComponent(key);
-                          requestAnimationFrame(() =>
-                            setIsComponentDropdownOpen(false),
-                          );
-                        }}
-                        className={cn(
-                          key === selectedComponent &&
-                            "bg-primary/5 font-medium text-foreground",
-                        )}
-                      >
-                        {comp.name}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                </CommandList>
-              </Command>
-            </PopoverContent>
-          </Popover>
-
-          <div className="flex shrink-0 items-center gap-1">
-            <button
-              onClick={onCopyLink}
-              className={cn(
-                "rounded-md p-1.5 transition-colors hover:bg-muted",
-                linkCopied
-                  ? "text-brand hover:text-brand"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-              title={t.copyLink}
-              aria-label={t.copyLink}
-            >
-              {linkCopied ? (
-                <Check className="size-3.5" />
-              ) : (
-                <Link2 className="size-3.5" />
-              )}
-            </button>
-            <button
-              onClick={onResetAll}
-              className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              title={t.resetAll}
-              aria-label={t.resetAll}
-            >
-              <RotateCcw className="size-3.5" />
-            </button>
-          </div>
+            {linkCopied ? <Check /> : <Link2 />}
+          </IconButton>
+          <IconButton label={t.resetAll} onClick={onResetAll}>
+            <RotateCcw />
+          </IconButton>
         </div>
+      </div>
 
-        <div className="relative mt-3">
-          <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
+      <div className="border-b border-border/60 p-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <TextField
+            type="search"
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
+            onChange={setSearchQuery}
             placeholder={t.searchProps}
-            className="h-8 border-border/60 bg-muted/50 pl-9 pr-8 text-sm focus-visible:bg-background"
+            aria-label={t.searchProps}
+            className="pl-8 pr-8 [&::-webkit-search-cancel-button]:hidden"
           />
-          {searchQuery && (
+          {searchQuery ? (
             <button
+              type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               aria-label={t.clearSearch}
             >
               <X className="size-3.5" />
             </button>
-          )}
+          ) : null}
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto pt-4 scrollbar-no">
-        <div className="space-y-6">
-          {filteredProps.map(([property, prop], index) => {
-            const changed = !isDefaultValue(property, prop);
-
-            return (
-              <div key={`${property}-${index}`} className="space-y-2 px-1.5">
-                <div className="flex items-center justify-between gap-3">
-                  <Label
-                    className={cn(
-                      "block truncate text-sm font-medium",
-                      changed ? "text-brand" : "text-foreground",
-                    )}
-                  >
-                    {prop.label}
-                  </Label>
-                  {changed && (
-                    <button
+      <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60 overflow-y-auto scrollbar-no">
+        {groups.map(([category, entries]) => (
+          <ControlSection
+            key={category}
+            title={category}
+            meta={
+              <span className="font-mono text-11 text-muted-foreground">
+                {entries.length}
+              </span>
+            }
+          >
+            {entries.map(([property, prop]) => {
+              const changed = !isDefaultValue(property, prop);
+              const resetLabel = format(t.resetProp, { label: prop.label });
+              return (
+                <div
+                  key={property}
+                  className="flex items-start gap-1"
+                  title={prop.description}
+                >
+                  <div className="min-w-0 flex-1">
+                    <PropInput
+                      property={property}
+                      prop={prop}
+                      value={config[property] ?? prop.default}
+                      onChange={onChange}
+                    />
+                  </div>
+                  {changed ? (
+                    <IconButton
+                      label={resetLabel}
                       onClick={() => onResetProperty(property)}
-                      className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                      title={format(t.resetProp, { label: prop.label })}
-                      aria-label={format(t.resetProp, { label: prop.label })}
+                      className="mt-0.5 -mr-1 text-brand hover:text-brand"
                     >
-                      <RotateCcw className="size-3" />
-                    </button>
-                  )}
+                      <RotateCcw />
+                    </IconButton>
+                  ) : null}
                 </div>
-                <PropInput
-                  property={property}
-                  prop={prop}
-                  value={config[property] ?? prop.default}
-                  onChange={onChange}
-                />
-              </div>
-            );
-          })}
+              );
+            })}
+          </ControlSection>
+        ))}
 
-          {totalProps === 0 && <EmptyState message={t.noPropsMatch} />}
-        </div>
+        {filteredProps.length === 0 ? (
+          <div className="p-4">
+            <EmptyState message={t.noPropsMatch} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

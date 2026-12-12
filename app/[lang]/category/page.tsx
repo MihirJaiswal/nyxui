@@ -5,6 +5,8 @@ import { getT, setRequestLocale } from "@/lib/i18n/server";
 import { format } from "@/lib/i18n/messages";
 import type { Metadata } from "next";
 import { withLanguages } from "@/lib/i18n/seo";
+import { SURFACE } from "@/components/global/surface";
+import { cn } from "@/lib/utils";
 
 export default async function CategoriesPage({
   params,
@@ -34,7 +36,7 @@ export default async function CategoriesPage({
           <Link
             key={tag}
             href={categoryHref(tag)}
-            className="bg-card border-card dark:bg-border/20 hover:bg-accent group relative flex cursor-pointer flex-col overflow-hidden rounded-[20px] border p-3 h-70"
+            className={cn(SURFACE.cardLink, "h-70")}
           >
             <div className="flex items-center justify-between gap-2 px-2 pb-2">
               <p className="font-medium text-foreground line-clamp-1">{tag}</p>
@@ -50,7 +52,12 @@ export default async function CategoriesPage({
               </div>
             </div>
 
-            <div className="inset-ring-shadow relative w-full flex-1 overflow-hidden border border-border rounded-2xl flex items-center justify-center">
+            <div
+              className={cn(
+                SURFACE.frame,
+                "flex w-full flex-1 items-center justify-center",
+              )}
+            >
               <div className="w-14 h-14 rounded-full shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

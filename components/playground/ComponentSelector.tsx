@@ -208,10 +208,10 @@ const ComponentSelector = ({
             wrapperClassName="border rounded-lg"
           />
           <div className="pointer-events-none absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
-            <kbd className="flex h-4 min-w-4 items-center justify-center rounded border border-border/60 bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground group-focus-within:hidden">
+            <kbd className="flex h-4 min-w-4 items-center justify-center rounded border border-border/60 bg-muted px-1 font-mono text-10 font-medium text-muted-foreground group-focus-within:hidden">
               F
             </kbd>
-            <kbd className="hidden h-4 min-w-4 items-center justify-center rounded border border-border/60 bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground group-focus-within:flex">
+            <kbd className="hidden h-4 min-w-4 items-center justify-center rounded border border-border/60 bg-muted px-1 font-mono text-10 font-medium text-muted-foreground group-focus-within:flex">
               Esc
             </kbd>
           </div>

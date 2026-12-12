@@ -55,7 +55,7 @@ export function Caption({
   return (
     <h3
       className={cn(
-        "font-mono text-[11px] uppercase tracking-widest text-muted-foreground",
+        "font-mono text-11 uppercase tracking-widest text-muted-foreground",
         className,
       )}
     >

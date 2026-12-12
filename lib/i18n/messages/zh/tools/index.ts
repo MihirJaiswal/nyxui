@@ -55,6 +55,7 @@ export const tools: Messages["tools"] = {
   detail: {
     breadcrumb: "工具",
     moreTools: "更多工具",
+    allTools: "全部工具",
     notFoundTitle: "未找到工具",
     howToHeading: "使用方法",
     featuresHeading: "功能与输出",

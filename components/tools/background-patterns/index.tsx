@@ -166,7 +166,7 @@ export default function BackgroundPatternsTool(): React.ReactElement {
           active={showSample}
           aria-pressed={showSample}
           onClick={() => setShowSample((v) => !v)}
-          className="bg-background/80 backdrop-blur dark:bg-neutral-900/80"
+          className="bg-overlay backdrop-blur"
         >
           <Type />
         </IconButton>

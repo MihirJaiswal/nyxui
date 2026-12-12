@@ -47,7 +47,7 @@ function ShapeThumb({
           "absolute inset-0 transition-colors",
           active
             ? "bg-brand"
-            : "bg-neutral-400 group-hover:bg-neutral-500 dark:bg-neutral-600 dark:group-hover:bg-neutral-400",
+            : "bg-muted-foreground/50 group-hover:bg-muted-foreground",
         )}
         style={{
           clipPath:
@@ -83,9 +83,7 @@ function Tile({
         aria-label={format(t.use, { name })}
         className={cn(
           "group flex w-full flex-col items-center gap-2 rounded-xl p-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
-          active
-            ? "bg-muted dark:bg-neutral-800"
-            : "hover:bg-muted/60 dark:hover:bg-neutral-800/60",
+          active ? "bg-control-strong" : "hover:bg-control",
         )}
       >
         <span className="block w-full px-1">
@@ -104,7 +102,7 @@ function Tile({
         <IconButton
           label={format(t.deleteSaved, { name })}
           onClick={onDelete}
-          className="absolute right-1 top-1 bg-background/80 backdrop-blur dark:bg-neutral-900/80"
+          className="absolute right-1 top-1 bg-overlay backdrop-blur"
         >
           <Trash2 />
         </IconButton>

@@ -39,7 +39,7 @@ export function LanguageSwitcher({
       <DropdownMenuTrigger
         aria-label={t.common.language}
         className={cn(
-          "inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors outline-none hover:bg-neutral-100 hover:text-neutral-950 focus-visible:ring-2 focus-visible:ring-brand dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white",
+          "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-control hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand",
           className,
         )}
       >

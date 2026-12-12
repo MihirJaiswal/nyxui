@@ -175,7 +175,7 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
       aria-label={format(t.global.footer.groupLinks, { title })}
       variants={itemVariants}
     >
-      <h2 className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted-foreground">
+      <h2 className="text-11 font-medium tracking-[0.14em] uppercase text-muted-foreground">
         {title}
       </h2>
       <div className="flex flex-col items-start gap-2.5">

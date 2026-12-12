@@ -2,6 +2,7 @@ import Link from "@/components/i18n/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { getT } from "@/lib/i18n/server";
+import { SURFACE } from "@/components/global/surface";
 
 export const stepOverrides = {
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
@@ -32,13 +33,7 @@ export const tabsOverrides = {
     className,
     ...props
   }: React.ComponentProps<typeof TabsList>) => (
-    <TabsList
-      className={cn(
-        "relative z-0 flex h-8 w-fit items-center justify-center rounded-lg bg-card p-0.5 text-muted-foreground shadow-none inset-ring-1 inset-ring-border/64",
-        className,
-      )}
-      {...props}
-    />
+    <TabsList className={cn("relative z-0", className)} {...props} />
   ),
   TabsTrigger: ({
     className,
@@ -46,10 +41,7 @@ export const tabsOverrides = {
     ...props
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
-      className={cn(
-        "relative z-10 flex h-7 flex-1 shrink-0 items-center justify-center gap-2 rounded-md border-0 bg-transparent px-4 py-1 font-sans text-sm font-medium whitespace-nowrap text-muted-foreground shadow-none outline-none transition-[color,background-color] hover:text-foreground focus-visible:inset-ring-1 focus-visible:inset-ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:inset-ring-1 data-[state=active]:inset-ring-foreground/10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn("z-10 shrink-0 px-3 font-sans", className)}
       {...props}
     >
       {children === "CLI" ? getT().docs.code.command : children}
@@ -75,7 +67,8 @@ export const LinkedCard = ({
 }: React.ComponentProps<typeof Link>) => (
   <Link
     className={cn(
-      "flex w-full flex-col items-center rounded-xl border bg-card p-6 text-card-foreground transition-colors hover:bg-muted/50 sm:p-10",
+      "flex w-full flex-col items-center p-6 transition-colors hover:bg-well sm:p-10",
+      SURFACE.block,
       className,
     )}
     {...props}

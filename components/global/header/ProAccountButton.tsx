@@ -69,9 +69,8 @@ export function ProAccountButton() {
           }
         }}
         className={cn(
-          "ml-1 inline-flex h-9 items-center rounded-lg px-2.5 text-[13px] font-medium",
-          "text-neutral-500 transition-colors hover:text-neutral-950",
-          "dark:text-neutral-400 dark:hover:text-white",
+          "ml-1 inline-flex h-9 items-center rounded-lg px-2.5 text-13 font-medium",
+          "text-muted-foreground transition-colors hover:text-foreground",
           "disabled:cursor-not-allowed disabled:opacity-60",
         )}
       >
@@ -118,7 +117,7 @@ export function ProAccountButton() {
             )}
           </span>
           {entitled && (
-            <span className="hidden font-mono text-[10px] font-semibold tracking-wider text-brand uppercase lg:inline">
+            <span className="hidden font-mono text-10 font-semibold tracking-wider text-brand uppercase lg:inline">
               {t.global.account.proBadge}
             </span>
           )}
@@ -148,7 +147,7 @@ export function ProAccountButton() {
           </div>
 
           <div className="mt-3 rounded-md bg-muted/60 px-2.5 py-1.5">
-            <span className="font-mono text-[10px] font-semibold tracking-wider uppercase">
+            <span className="font-mono text-10 font-semibold tracking-wider uppercase">
               {entitled ? (
                 <span className="text-brand">
                   {plan === "lifetime"

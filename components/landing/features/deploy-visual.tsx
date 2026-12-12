@@ -41,7 +41,7 @@ export function DeployVisual(): React.ReactElement {
           {/* measurement label at the intersection */}
           <div
             aria-hidden="true"
-            className="absolute bottom-10 left-[12%] flex -translate-x-1/2 translate-y-0 items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-brand"
+            className="absolute bottom-10 left-[12%] flex -translate-x-1/2 translate-y-0 items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 font-mono text-10 font-medium text-brand"
           >
             <MousePointer2 className="size-2.5" />
             24

@@ -50,7 +50,7 @@ export function LanguageSuggestion(): React.ReactElement | null {
       role="region"
       aria-label={t.common.language}
       lang={LOCALE_META[target].hreflang}
-      className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white py-1 pr-1 pl-1 text-sm smooth-shadow-ring-lg dark:bg-neutral-900"
+      className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-popover py-1 pr-1 pl-1 text-sm text-popover-foreground smooth-shadow-ring-lg"
     >
       <NextLink
         href={localizeHref(stripLocale(pathname).path, target)}

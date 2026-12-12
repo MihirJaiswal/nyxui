@@ -16,6 +16,7 @@ import {
 import { getT, setRequestLocale } from "@/lib/i18n/server";
 import { format } from "@/lib/i18n/messages";
 import { Gap } from "@/components/i18n/Gap";
+import { Eyebrow } from "@/components/global/Section";
 
 const CONTACT_EMAIL = "jaiswalmihir.business@gmail.com";
 const MAILTO = `mailto:${CONTACT_EMAIL}?subject=Sponsoring%20Nyx%20UI`;
@@ -306,13 +307,13 @@ function SponsorSlotPreview({ className }: { className?: string }) {
       <div className="relative rounded-3xl bg-neutral-100 p-2 smooth-shadow-ring-xl dark:bg-[#0f0f0f]">
         <div className="overflow-hidden rounded-2xl bg-background ring-1 ring-border/50">
           {/* Chrome */}
-          <div className="flex items-center gap-3 border-b border-border/50 px-4 py-3">
+          <div className="flex items-center gap-3 border-b border-border/60 px-4 py-3">
             <span className="flex gap-1.5">
               <span className="size-2.5 rounded-full bg-foreground/10" />
               <span className="size-2.5 rounded-full bg-foreground/10" />
               <span className="size-2.5 rounded-full bg-foreground/10" />
             </span>
-            <span className="flex-1 truncate rounded-full bg-foreground/[0.04] px-3 py-1 text-center font-mono text-[10px] text-muted-foreground">
+            <span className="flex-1 truncate rounded-full bg-foreground/[0.04] px-3 py-1 text-center font-mono text-10 text-muted-foreground">
               nyxui.com/components/card-stack
             </span>
           </div>
@@ -334,12 +335,12 @@ function SponsorSlotPreview({ className }: { className?: string }) {
 
             {/* The sponsor row, where the slot actually lives */}
             <div className="flex flex-col gap-2.5 border-t border-dashed border-border/60 pt-4">
-              <span className="font-mono text-[9px] tracking-[0.25em] text-muted-foreground uppercase">
+              <span className="font-mono text-10 tracking-[0.25em] text-muted-foreground uppercase">
                 {t.poweredBy}
               </span>
               <div className="flex flex-wrap items-center gap-2">
                 {studio && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-[11px] font-medium text-foreground smooth-shadow-ring-xs">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-11 font-medium text-foreground smooth-shadow-ring-xs">
                     <Image
                       src={studio.logo}
                       alt=""
@@ -350,14 +351,14 @@ function SponsorSlotPreview({ className }: { className?: string }) {
                     {studio.name}
                   </span>
                 )}
-                <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-medium text-brand ring-1 ring-brand/60">
+                <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-11 font-medium text-brand ring-1 ring-brand/60">
                   <span className="relative flex size-2">
                     <span className="absolute inset-0 animate-ping rounded-full bg-brand/50 motion-reduce:animate-none" />
                     <span className="relative size-2 rounded-full bg-brand" />
                   </span>
                   {t.yourBrand}
                 </span>
-                <span className="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] text-muted-foreground/70 ring-1 ring-border/60 ring-inset">
+                <span className="inline-flex items-center rounded-full px-2.5 py-1 text-11 text-muted-foreground/70 ring-1 ring-border/60 ring-inset">
                   {t.openSlot}
                 </span>
               </div>
@@ -369,10 +370,10 @@ function SponsorSlotPreview({ className }: { className?: string }) {
       {/* Floating annotation pointing at the slot */}
       <div className="absolute -right-4 -bottom-5 inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 smooth-shadow-ring-md">
         <span className="size-1.5 rounded-full bg-brand" />
-        <span className="font-mono text-[10px] tracking-widest text-foreground uppercase">
+        <span className="font-mono text-10 tracking-widest text-foreground uppercase">
           {t.everyPageLoad}
         </span>
-        <span className="font-mono text-[10px] text-muted-foreground">
+        <span className="font-mono text-10 text-muted-foreground">
           · {format(t.slots, { total: TOTAL_SPONSOR_SLOTS })}
         </span>
       </div>
@@ -443,19 +444,17 @@ export default async function SponsorPage({
         {/* HERO */}
         <header className="relative w-full border-b border-border/60">
           <div className="relative overflow-x-clip">
-            <div className="relative mx-auto max-w-295 border-border/60 bg-background lg:border-x">
+            <div className="relative mx-auto max-w-295 border-border/60 bg-background border-x">
               <LandingBackdrop />
               <div className="relative px-6 py-16 md:py-20 lg:px-12">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] tracking-widest text-brand uppercase">
-                    {copy.hero.eyebrow}
-                  </p>
+                  <Eyebrow>{copy.hero.eyebrow}</Eyebrow>
                   <div className="flex items-center gap-2">
                     <span className="relative flex size-2">
                       <span className="absolute inset-0 animate-ping rounded-full bg-brand/60" />
                       <span className="relative size-2 rounded-full bg-brand" />
                     </span>
-                    <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                    <p className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
                       {format(copy.hero.slotsOpen, {
                         open: openSlots,
                         total: TOTAL_SPONSOR_SLOTS,
@@ -493,11 +492,11 @@ export default async function SponsorPage({
           aria-labelledby="current-sponsors"
           className="w-full border-b border-border/60"
         >
-          <div className="mx-auto max-w-295 border-border/60 lg:border-x">
-            <div className="flex flex-col gap-5 px-6 py-10 md:py-12 lg:px-12">
+          <div className="mx-auto max-w-295 border-border/60 border-x">
+            <div className="flex flex-col gap-5 px-6 py-10 sm:px-10 md:px-12 md:py-12">
               <h2
                 id="current-sponsors"
-                className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase"
+                className="font-mono text-10 tracking-widest text-muted-foreground uppercase"
               >
                 {copy.currentSponsors}
               </h2>
@@ -511,7 +510,7 @@ export default async function SponsorPage({
           aria-labelledby="kpis"
           className="w-full border-b border-border/60"
         >
-          <div className="mx-auto max-w-295 border-border/60 px-6 py-14 md:py-16 lg:border-x lg:px-12">
+          <div className="mx-auto max-w-295 border-border/60 border-x px-6 py-14 sm:px-10 md:px-12 md:py-16">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <h2
@@ -534,13 +533,13 @@ export default async function SponsorPage({
               {KPIS.map((kpi) => (
                 <div
                   key={kpi.key}
-                  className="relative flex flex-col gap-3 overflow-hidden rounded-3xl border border-border/70 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-5"
+                  className="relative flex flex-col gap-3 overflow-hidden rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-5"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                    <dt className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
                       {copy.kpis[kpi.key]}
                     </dt>
-                    <span className="rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand">
+                    <span className="rounded-full bg-brand/10 px-1.5 py-0.5 text-10 font-semibold text-brand">
                       {kpi.delta}
                     </span>
                   </div>
@@ -553,12 +552,12 @@ export default async function SponsorPage({
             </dl>
 
             <div className="mt-3 grid gap-3 lg:grid-cols-[1.6fr_1fr]">
-              <div className="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
+              <div className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-base font-medium text-foreground">
                     {copy.trend.title}
                   </h3>
-                  <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                  <span className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
                     {copy.trend.period}
                   </span>
                 </div>
@@ -570,7 +569,7 @@ export default async function SponsorPage({
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
+              <div className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
                 <h3 className="text-base font-medium text-foreground">
                   {copy.devices.title}
                 </h3>
@@ -611,7 +610,7 @@ export default async function SponsorPage({
           aria-labelledby="placements"
           className="w-full border-b border-border/60"
         >
-          <div className="mx-auto max-w-295 border-border/60 px-6 py-14 md:py-16 lg:border-x lg:px-12">
+          <div className="mx-auto max-w-295 border-border/60 border-x px-6 py-14 sm:px-10 md:px-12 md:py-16">
             <div className="flex flex-col gap-3">
               <h2
                 id="placements"
@@ -637,9 +636,9 @@ export default async function SponsorPage({
               ].map((p) => (
                 <li
                   key={p.where}
-                  className="flex flex-col gap-5 rounded-3xl border border-border/70 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-3 pb-6"
+                  className="flex flex-col gap-5 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-3 pb-6"
                 >
-                  <div className="flex min-h-36 items-center justify-center rounded-2xl border border-dashed border-border/50 bg-background/60 p-5">
+                  <div className="flex min-h-36 items-center justify-center rounded-2xl border border-dashed border-border/60 bg-background/60 p-5">
                     <PoweredByStrip />
                   </div>
                   <div className="px-3">
@@ -665,7 +664,7 @@ export default async function SponsorPage({
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/20 px-4 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                  className="flex items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card/20 px-4 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
                   <span
                     aria-hidden="true"
@@ -683,7 +682,7 @@ export default async function SponsorPage({
           aria-labelledby="faq"
           className="w-full border-b border-border/60"
         >
-          <div className="mx-auto max-w-295 border-border/60 pt-16 sm:pt-24 lg:border-x">
+          <div className="mx-auto max-w-295 border-border/60 pt-16 sm:pt-24 border-x">
             <h2
               id="faq"
               className="max-w-xl px-6 text-4xl leading-tight font-medium tracking-tight text-foreground sm:px-10 sm:text-5xl md:px-12"
@@ -704,7 +703,7 @@ export default async function SponsorPage({
 
         {/* FINAL CTA */}
         <section aria-labelledby="sponsor-cta" className="relative w-full">
-          <div className="relative mx-auto grid max-w-295 border-border/60 pt-12 lg:min-h-80 lg:grid-cols-[minmax(0,1fr)_26rem] lg:border-x">
+          <div className="relative mx-auto grid max-w-295 border-border/60 pt-12 lg:min-h-80 lg:grid-cols-[minmax(0,1fr)_26rem] border-x">
             <div className="flex flex-col justify-between px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 lg:gap-8">
               <h2
                 id="sponsor-cta"

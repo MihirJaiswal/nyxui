@@ -247,8 +247,8 @@ export default function MeshGradientTool(): React.ReactElement {
                   className={cn(
                     "flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                     active
-                      ? "bg-muted text-foreground dark:bg-neutral-800"
-                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground dark:hover:bg-neutral-800/60",
+                      ? "bg-control-strong text-foreground"
+                      : "text-muted-foreground hover:bg-control hover:text-foreground",
                   )}
                 >
                   <span

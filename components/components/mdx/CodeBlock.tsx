@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Event } from "@/lib/event";
 import { CodeBlockCommand } from "@/components/components/code-block/code-block-command";
 import { CopyButton } from "@/components/components/code-block/copy-button";
+import { SURFACE } from "@/components/global/surface";
 
 type CodeElementProps = React.HTMLAttributes<HTMLElement> & {
   "data-slot"?: string;
@@ -61,10 +62,10 @@ export const Pre = ({
   }
 
   return (
-    <div className="group/pre relative overflow-hidden rounded-xl border border-border/70 bg-card">
+    <div className={cn("group/pre relative overflow-hidden", SURFACE.block)}>
       <pre
         className={cn(
-          "m-0 max-h-162.5 w-full max-w-full overflow-x-auto bg-transparent p-4 pr-24 text-[13px] leading-6 [--code-padding-right:6rem] [&_code]:min-w-full [&_code]:bg-transparent [&_code]:p-0 [&_code]:leading-6 [&_code]:whitespace-pre **:data-line:min-h-6 **:data-line:pr-(--code-padding-right) **:data-line:leading-6 scrollbar-no",
+          "m-0 max-h-162.5 w-full max-w-full overflow-x-auto bg-transparent p-4 pr-24 text-13 leading-6 [--code-padding-right:6rem] [&_code]:min-w-full [&_code]:bg-transparent [&_code]:p-0 [&_code]:leading-6 [&_code]:whitespace-pre **:data-line:min-h-6 **:data-line:pr-(--code-padding-right) **:data-line:leading-6 scrollbar-no",
           className,
         )}
         style={{
@@ -86,7 +87,7 @@ export const Pre = ({
             data-variant="ghost"
             data-size="icon-xs"
             className={cn(
-              "group/button absolute right-2 bottom-2 z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border/70 bg-muted/50 text-sm font-medium whitespace-nowrap text-muted-foreground opacity-0 outline-none transition-all select-none hover:bg-muted/80 dark:hover:bg-muted/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-50 group-hover/pre:opacity-100 [&_svg]:pointer-events-none [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0",
+              "group/button absolute right-2 bottom-2 z-10 inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-control text-sm font-medium whitespace-nowrap text-muted-foreground opacity-0 outline-none transition-all select-none hover:bg-control-strong hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-50 group-hover/pre:opacity-100 [&_svg]:pointer-events-none [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0",
             )}
           />
           <div

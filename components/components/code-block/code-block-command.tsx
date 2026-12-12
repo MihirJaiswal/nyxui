@@ -9,6 +9,8 @@ import { NpmCommands } from "@/types/unist";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as React from "react";
 import { useT } from "@/components/i18n/I18nProvider";
+import { SURFACE } from "@/components/global/surface";
+import { cn } from "@/lib/utils";
 
 const packageManagers = ["npm", "pnpm", "yarn", "bun"] as const;
 
@@ -67,13 +69,9 @@ export function CodeBlockCommand({
           });
         }}
       >
-        <TabsList className="mb-4 flex h-auto w-fit items-center gap-1 rounded-xl border border-border/70 bg-card p-1">
+        <TabsList className="mb-4">
           {packageManagers.map((manager) => (
-            <TabsTrigger
-              key={manager}
-              value={manager}
-              className="relative h-auto rounded-lg border-0 bg-transparent px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-none transition-colors duration-200 hover:text-foreground data-[state=active]:bg-brand data-[state=active]:text-brand-foreground data-[state=active]:shadow-none"
-            >
+            <TabsTrigger key={manager} value={manager}>
               <span className="relative z-10">{manager}</span>
             </TabsTrigger>
           ))}
@@ -87,9 +85,14 @@ export function CodeBlockCommand({
               value={manager}
               className="relative mt-0 group"
             >
-              <pre className="overflow-x-auto whitespace-nowrap rounded-xl border border-border/70 bg-card p-4 pr-14 font-mono text-[13px] text-muted-foreground scrollbar-no">
+              <pre
+                className={cn(
+                  "overflow-x-auto whitespace-nowrap p-4 pr-14 font-mono text-13 text-muted-foreground scrollbar-no",
+                  SURFACE.block,
+                )}
+              >
                 <code
-                  className="relative font-mono text-[13px] leading-relaxed text-muted-foreground"
+                  className="relative font-mono text-13 leading-relaxed text-muted-foreground"
                   data-language="bash"
                 >
                   {value?.split(" ").map((part, index) =>
@@ -115,7 +118,7 @@ export function CodeBlockCommand({
       <Button
         size="icon"
         variant="ghost"
-        className="absolute right-2 bottom-2 z-10 h-7 w-7 rounded-md border border-border/70 bg-muted/50 text-muted-foreground opacity-0 transition-all hover:bg-muted/80 dark:hover:bg-muted/80 hover:text-foreground active:scale-95 group-hover:opacity-100 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        className="absolute right-2 bottom-2 z-10 size-7 rounded-md bg-control text-muted-foreground opacity-0 transition-all hover:bg-control-strong hover:text-foreground active:scale-95 group-hover:opacity-100 [&_svg]:h-3.5 [&_svg]:w-3.5"
         onClick={copyCommand}
       >
         <span className="sr-only">

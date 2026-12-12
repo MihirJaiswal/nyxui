@@ -27,6 +27,7 @@ import * as React from "react";
 import { ReplayButton } from "./replay-button";
 import { ProSourceWarmer } from "@/components/components/code-block/pro-code-gate";
 import { useT } from "@/components/i18n/I18nProvider";
+import { SURFACE } from "@/components/global/surface";
 
 /**
  * Mobile-only 3-dot menu. Replaces the crowded Preview/Code tabs +
@@ -49,7 +50,7 @@ function MobileMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground dark:hover:bg-muted/50"
+        className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground data-[state=open]:bg-control-strong data-[state=open]:text-foreground"
         aria-label={t.moreOptions}
       >
         <MoreVertical size={16} />
@@ -145,7 +146,8 @@ export function ComponentPreview({
     return (
       <div
         className={cn(
-          "not-prose inset-ring-shadow relative mx-2 mb-2 flex h-full flex-1 flex-col overflow-hidden rounded-[20px] border border-muted bg-card dark:bg-border/10 text-foreground hover:shadow-glass-lg transition-shadow duration-200",
+          "not-prose relative mx-2 mb-2 flex h-full flex-1 flex-col overflow-hidden text-foreground",
+          SURFACE.card,
           className,
         )}
         {...props}
@@ -163,17 +165,11 @@ export function ComponentPreview({
               </h3>
             </div>
             <div className="flex items-center gap-1 pt-2">
-              <TabsList className="relative z-0 hidden h-8 w-fit items-center justify-center rounded-lg border border-muted bg-muted/50 p-0.5 text-muted-foreground sm:flex">
-                <TabsTrigger
-                  value="preview"
-                  className="h-6 rounded-md border-0 bg-transparent px-2.5 py-0 text-xs font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
-                >
+              <TabsList className="relative z-0 hidden sm:flex">
+                <TabsTrigger value="preview">
                   <span>{t.preview}</span>
                 </TabsTrigger>
-                <TabsTrigger
-                  value="code"
-                  className="h-6 rounded-md border-0 bg-transparent px-2.5 py-0 text-xs font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
-                >
+                <TabsTrigger value="code">
                   <span className="inline-flex items-center gap-1.5">
                     {isPro && <Lock aria-label={t.pro} className="size-3" />}
                     {t.code}
@@ -186,7 +182,7 @@ export function ComponentPreview({
                   href={previewHref(name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
+                  className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
                   aria-label={t.openFullScreen}
                 >
                   <Maximize size={16} />
@@ -228,7 +224,8 @@ export function ComponentPreview({
   return (
     <div
       className={cn(
-        "not-prose inset-ring-shadow relative my-5 overflow-hidden rounded-[20px] border border-muted bg-card dark:bg-border/10 text-foreground hover:shadow-glass-lg transition-shadow duration-200",
+        "not-prose relative my-5 overflow-hidden text-foreground",
+        SURFACE.card,
         className,
       )}
       {...props}
@@ -240,17 +237,14 @@ export function ComponentPreview({
       >
         {!preview && (
           <div className="z-10 flex items-center justify-between px-4">
-            <TabsList className="relative z-0 hidden h-10 w-fit items-center justify-center rounded-none border-0 bg-transparent p-0 text-muted-foreground sm:flex">
-              <TabsTrigger
-                value="preview"
-                className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
-              >
+            <TabsList
+              variant="underline"
+              className="relative z-0 hidden sm:flex"
+            >
+              <TabsTrigger value="preview">
                 <span>{t.preview}</span>
               </TabsTrigger>
-              <TabsTrigger
-                value="code"
-                className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
-              >
+              <TabsTrigger value="code">
                 <span className="inline-flex items-center gap-1.5">
                   {isPro && <Lock aria-label={t.pro} className="size-3.5" />}
                   {t.code}
@@ -261,7 +255,7 @@ export function ComponentPreview({
               href={previewHref(name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex dark:hover:bg-muted/50"
+              className="hidden size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground sm:inline-flex"
               aria-label={t.openFullScreen}
             >
               <Maximize size={16} />

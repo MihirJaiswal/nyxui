@@ -8,7 +8,7 @@ import { useT } from "@/components/i18n/I18nProvider";
 export function Grid() {
   const t = useT();
   return (
-    <div className="relative flex h-[35vh] lg:h-(--content-h) w-full flex-col items-center justify-center overflow-hidden rounded-[20px] rounded-b-none border-0 border-b border-border/60 bg-muted mb-2 lg:rounded-[20px] lg:border lg:mb-0">
+    <div className="relative flex h-[35vh] lg:h-(--content-h) w-full flex-col items-center justify-center overflow-hidden rounded-card rounded-b-none border-0 border-b border-border/60 bg-muted mb-2 lg:rounded-card lg:border lg:mb-0">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

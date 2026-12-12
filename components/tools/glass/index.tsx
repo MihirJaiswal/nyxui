@@ -266,11 +266,11 @@ export default function GlassTool(): React.ReactElement {
       backdrop="plain"
       toolbar={
         <>
-          <span className="flex h-8 items-center gap-1.5 rounded-lg bg-background/80 px-2.5 text-[11px] text-muted-foreground backdrop-blur dark:bg-neutral-900/80">
+          <span className="flex h-8 items-center gap-1.5 rounded-lg bg-overlay px-2.5 text-11 text-muted-foreground backdrop-blur">
             <Hand aria-hidden className="size-3" />
             {g.dragHint}
           </span>
-          <div className="flex h-8 items-center gap-1 rounded-lg bg-background/80 px-1.5 backdrop-blur dark:bg-neutral-900/80">
+          <div className="flex h-8 items-center gap-1 rounded-lg bg-overlay px-1.5 backdrop-blur">
             <div
               role="radiogroup"
               aria-label={g.backdrop}
@@ -363,7 +363,7 @@ export default function GlassTool(): React.ReactElement {
         </div>
       </div>
       {liquid && supported === false ? (
-        <p className="absolute inset-x-4 bottom-4 rounded-lg bg-background/85 px-3 py-2 text-xs text-muted-foreground backdrop-blur dark:bg-neutral-900/85">
+        <p className="absolute inset-x-4 bottom-4 rounded-lg bg-overlay px-3 py-2 text-xs text-muted-foreground backdrop-blur">
           {g.fallbackNotice}
         </p>
       ) : null}
@@ -399,17 +399,17 @@ export default function GlassTool(): React.ReactElement {
                 className={cn(
                   "flex flex-col gap-1.5 rounded-xl p-1 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                   activeLook === id
-                    ? "bg-muted ring-1 ring-brand/60 dark:bg-neutral-800"
-                    : "hover:bg-muted dark:hover:bg-neutral-800/70",
+                    ? "bg-control-strong ring-1 ring-brand/60"
+                    : "hover:bg-control",
                 )}
               >
-                <span className="relative flex h-16 items-center justify-center overflow-hidden rounded-lg">
+                <span className="relative flex h-24 items-center justify-center overflow-hidden rounded-lg">
                   <SceneSwatch
                     scene={look.scene}
                     className="absolute inset-0"
                   />
                   <span
-                    className="relative block h-9 w-10 rounded-xl"
+                    className="relative block h-12 w-14 rounded-xl"
                     style={{
                       background: look.tint,
                       boxShadow: boxShadow({
@@ -428,7 +428,7 @@ export default function GlassTool(): React.ReactElement {
             );
           })}
         </div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
+        <p className="text-11 leading-relaxed text-muted-foreground">
           {activeLook ? g.lookHints[activeLook] : g.customLook}
         </p>
       </ControlSection>

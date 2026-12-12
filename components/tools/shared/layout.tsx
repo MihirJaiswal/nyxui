@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
+import { SURFACE } from "@/components/global/surface";
 
 interface ToolWorkspaceProps {
   /** The big stage, top-left. */
@@ -63,13 +64,7 @@ export function ToolCard({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>): React.ReactElement {
   return (
-    <div
-      className={cn(
-        "rounded-2xl bg-card text-card-foreground smooth-shadow-ring-sm dark:bg-neutral-900/60",
-        className,
-      )}
-      {...props}
-    >
+    <div className={cn(SURFACE.card, className)} {...props}>
       {children}
     </div>
   );
@@ -98,7 +93,7 @@ export function ControlPanel({
       className={cn("flex flex-col overflow-hidden lg:h-full", className)}
     >
       <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4">
-        <h2 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        <h2 className="font-mono text-11 uppercase tracking-widest text-muted-foreground">
           {title}
         </h2>
         {actions ? (
@@ -196,13 +191,13 @@ function SectionHeader({
             "truncate",
             variant === "panel"
               ? "text-xs font-medium text-foreground"
-              : "font-mono text-[11px] uppercase tracking-widest text-muted-foreground group-hover:text-foreground",
+              : "font-mono text-11 uppercase tracking-widest text-muted-foreground group-hover:text-foreground",
           )}
         >
           {title}
         </span>
         {meta ? (
-          <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+          <span className="shrink-0 font-mono text-10 tabular-nums text-muted-foreground">
             {meta}
           </span>
         ) : null}
@@ -326,8 +321,8 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5",
-        active && "bg-muted text-foreground",
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5",
+        active && "bg-control-strong text-foreground",
         className,
       )}
       {...props}
@@ -355,11 +350,11 @@ export function ToolButton({
       className={cn(
         "inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5",
         variant === "default" &&
-          "bg-muted text-foreground hover:bg-muted/70 dark:bg-neutral-800 dark:hover:bg-neutral-700",
+          "bg-control-strong text-foreground hover:bg-control-thumb",
         variant === "primary" &&
           "bg-foreground text-background hover:bg-foreground/90",
         variant === "ghost" &&
-          "text-muted-foreground hover:bg-muted hover:text-foreground",
+          "text-muted-foreground hover:bg-control hover:text-foreground",
         className,
       )}
       {...props}

@@ -21,15 +21,8 @@ import {
   loadPlaygroundComponent,
 } from "@/components/playground/loaders";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
-import { cn } from "@/lib/utils";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { IconButton, Segmented, ToolCard } from "@/components/tools/shared";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n/messages";
 
@@ -192,7 +185,7 @@ const LivePreview = ({
   const renderComponent = () => {
     if (!LazyComponent) {
       return (
-        <div className="flex min-h-64 flex-col items-center justify-center rounded-[20px] border border-border/60 bg-card p-8 text-center">
+        <div className="flex min-h-64 flex-col items-center justify-center rounded-xl bg-well p-8 text-center">
           <h3 className="text-lg font-semibold text-foreground">
             {t.importMissingTitle}
           </h3>
@@ -229,151 +222,87 @@ const LivePreview = ({
     );
   };
 
+  const view = showCode ? "code" : "preview";
+  const copied = copiedVariant === codeVariant;
+
   return (
-    <Tabs
-      value={showCode ? "code" : "preview"}
-      onValueChange={(value) => {
-        const next = value === "code";
-        if (next !== showCode) {
-          onToggleCode();
-        }
-      }}
-      className="w-full"
-    >
-      <div className="flex flex-col overflow-hidden rounded-[20px] border border-border/60 bg-card lg:h-(--content-h)">
-        <div className="flex items-center justify-between px-4 pt-3">
-          <TabsList className="relative z-0 flex h-10 w-fit items-center justify-center rounded-none border-0 bg-transparent p-0 text-muted-foreground">
-            <TabsTrigger
-              value="preview"
-              className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
-            >
-              <span>{t.preview}</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="code"
-              className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
-            >
-              <span>{t.code}</span>
-            </TabsTrigger>
-          </TabsList>
+    <Tabs value={view} className="w-full">
+      <ToolCard className="flex flex-col overflow-hidden lg:h-(--content-h)">
+        <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-2">
+          <Segmented
+            label={t.preview}
+            value={view}
+            fit
+            onChange={(next) => {
+              if ((next === "code") !== showCode) onToggleCode();
+            }}
+            options={[
+              { value: "preview", label: t.preview },
+              { value: "code", label: t.code },
+            ]}
+          />
 
-          <div className="flex items-center justify-center">
-            {!showCode && (
-              <button
-                onClick={() => setRefreshKey(`${componentKey}-${Date.now()}`)}
-                className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                title={t.refresh}
-              >
-                <RefreshCw className="size-4" />
-              </button>
-            )}
-
-            {showCode && (
+          <div className="flex items-center gap-1">
+            {showCode ? (
               <>
-                {/* Desktop — tabs */}
-                <Tabs
+                <Segmented
+                  label={t.codeVariant}
                   value={codeVariant}
-                  onValueChange={(value) =>
-                    setCodeVariant(value as CodeVariant)
-                  }
-                  className="hidden lg:block"
+                  fit
+                  onChange={setCodeVariant}
+                  options={codeTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    return {
+                      value: tab.value,
+                      label: tab.label,
+                      icon: <Icon className="size-3.5" />,
+                    };
+                  })}
+                />
+                <IconButton
+                  label={copied ? t.copied : t.copyCode}
+                  active={copied}
+                  onClick={() => handleCopyCode(codeVariant)}
                 >
-                  <TabsList className="relative z-0 flex h-10 w-fit items-center justify-center rounded-none border-0 bg-transparent p-0 text-muted-foreground">
-                    {codeTabs.map((tab) => {
-                      const Icon = tab.icon;
-                      return (
-                        <TabsTrigger
-                          key={tab.value}
-                          value={tab.value}
-                          className="relative h-7 rounded-lg border-0 bg-transparent px-2 py-0 text-sm font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-transparent data-[state=active]:after:bg-foreground"
-                        >
-                          <Icon className="size-3.5" />
-                          <span>{tab.label}</span>
-                        </TabsTrigger>
-                      );
-                    })}
-                  </TabsList>
-                </Tabs>
-
-                {/* Mobile — dropdown */}
-                <Select
-                  value={codeVariant}
-                  onValueChange={(value) =>
-                    setCodeVariant(value as CodeVariant)
-                  }
-                >
-                  <SelectTrigger
-                    size="sm"
-                    className="lg:hidden h-7 w-fit gap-1 px-2 text-xs -mt-3"
-                    aria-label={t.codeVariant}
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {codeTabs.map((tab) => {
-                      const Icon = tab.icon;
-                      return (
-                        <SelectItem key={tab.value} value={tab.value}>
-                          <Icon className="size-3.5" />
-                          <span>{tab.label}</span>
-                        </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                  {copied ? <Check className="text-brand" /> : <Copy />}
+                </IconButton>
               </>
-            )}
-
-            {showCode && (
-              <button
-                onClick={() => handleCopyCode(codeVariant)}
-                className={cn(
-                  "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground -mt-3 lg:mt-0",
-                  copiedVariant === codeVariant && "bg-muted text-foreground",
-                )}
-                title={copiedVariant === codeVariant ? t.copied : t.copyCode}
+            ) : (
+              <IconButton
+                label={t.refresh}
+                onClick={() => setRefreshKey(`${componentKey}-${Date.now()}`)}
               >
-                {copiedVariant === codeVariant ? (
-                  <Check className="size-4 text-brand" />
-                ) : (
-                  <Copy className="size-4" />
-                )}
-              </button>
+                <RefreshCw />
+              </IconButton>
             )}
           </div>
         </div>
 
-        <TabsContent value="preview" className="m-0 flex-1 min-h-0">
-          <div className="relative overflow-auto px-2 pb-2 h-full">
-            <div className="rounded-2xl border bg-background p-2 h-full">
-              <div className="flex min-h-[60vh] lg:min-h-0 lg:h-full w-full items-center justify-center overflow-hidden p-4 rounded-2xl">
-                <div className="mx-auto flex w-full max-w-full items-center justify-center">
-                  <div
-                    className="component-preview-wrapper relative flex w-full items-center justify-center"
-                    style={{
-                      minHeight:
-                        componentKey === "matrix-code-rain" ? "400px" : "auto",
-                    }}
-                  >
-                    {renderComponent()}
-                  </div>
-                </div>
+        <TabsContent value="preview" className="m-0 min-h-0 flex-1">
+          <div className="relative h-full overflow-auto p-2">
+            <div className="flex h-full min-h-[60vh] w-full items-center justify-center overflow-hidden rounded-xl bg-background p-6 lg:min-h-0">
+              <div
+                className="component-preview-wrapper relative mx-auto flex w-full max-w-full items-center justify-center"
+                style={{
+                  minHeight:
+                    componentKey === "matrix-code-rain" ? "400px" : "auto",
+                }}
+              >
+                {renderComponent()}
               </div>
             </div>
           </div>
         </TabsContent>
 
-        <TabsContent value="code" className="m-0 flex-1 min-h-0">
-          <div className="relative overflow-auto px-2 pb-2 h-full">
-            <div className="rounded-2xl border border-border/60 bg-background p-2 h-full">
-              <div
-                className="min-h-[60vh] lg:min-h-0 lg:h-full overflow-auto rounded-2xl bg-background [&_pre]:m-0! [&_pre]:min-h-[inherit] [&_pre]:bg-transparent! [&_pre]:py-3! [&_pre]:text-[13px] [&_pre]:leading-6 scrollbar-no"
-                dangerouslySetInnerHTML={{ __html: highlightedCode }}
-              />
-            </div>
+        <TabsContent value="code" className="m-0 min-h-0 flex-1">
+          <div className="relative h-full overflow-auto p-2">
+            <div
+              className="h-full min-h-[60vh] overflow-auto rounded-xl bg-background px-2 lg:min-h-0 [&_pre]:m-0! [&_pre]:min-h-[inherit] [&_pre]:bg-transparent! [&_pre]:py-3! [&_pre]:text-13 [&_pre]:leading-6 scrollbar-no"
+              dangerouslySetInnerHTML={{ __html: highlightedCode }}
+            />
           </div>
         </TabsContent>
-      </div>
+      </ToolCard>
     </Tabs>
   );
 };

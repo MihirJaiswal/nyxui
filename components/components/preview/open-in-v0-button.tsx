@@ -9,7 +9,7 @@ export function OpenInV0Button({ url }: { url: string }) {
   return (
     <Button
       aria-label={t.docs.preview.openInV0}
-      className="relative z-30 size-7 rounded-[5px] border-none bg-transparent p-0 text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
+      className="relative z-30 size-7 rounded-md border-none bg-transparent p-0 text-muted-foreground hover:bg-control hover:text-foreground"
       asChild
       size="icon"
       variant="ghost"

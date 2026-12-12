@@ -55,6 +55,7 @@ export const tools: Messages["tools"] = {
   detail: {
     breadcrumb: "도구",
     moreTools: "다른 도구",
+    allTools: "모든 도구",
     notFoundTitle: "도구를 찾을 수 없습니다",
     howToHeading: "사용 방법",
     featuresHeading: "제공 기능",

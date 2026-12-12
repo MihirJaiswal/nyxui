@@ -47,12 +47,12 @@ export function PoweredByStrip({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]",
+        "flex flex-wrap items-center gap-x-5 gap-y-2 text-13",
         align === "center" ? "justify-center" : "justify-start",
         className,
       )}
     >
-      <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground/70 uppercase">
+      <span className="font-mono text-10 tracking-[0.25em] text-muted-foreground/70 uppercase">
         {t.landing.sponsor.sponsoredBy}
       </span>
 

@@ -71,7 +71,7 @@ export function CopyButton({
       aria-label={name}
       title={name}
       className={cn(
-        "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+        "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-control hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
         !showLabel && "w-7 px-0",
         className,
       )}
@@ -137,7 +137,7 @@ export function CodePanel({
     <ToolCard className={cn("flex flex-col overflow-hidden", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-2 py-1.5">
         <div className="flex min-w-0 items-center gap-2 pl-2">
-          <h2 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <h2 className="font-mono text-11 uppercase tracking-widest text-muted-foreground">
             {t.code}
           </h2>
           {tabs.length > 1 ? (
@@ -151,7 +151,7 @@ export function CodePanel({
           ) : null}
         </div>
         <div className="flex items-center gap-1">
-          <span className="hidden px-1 font-mono text-[10px] tabular-nums text-muted-foreground sm:inline">
+          <span className="hidden px-1 font-mono text-10 tabular-nums text-muted-foreground sm:inline">
             {format(t.lines, { count: lineCount })}
           </span>
           {actions}
@@ -183,7 +183,7 @@ export function CodePanel({
               type="button"
               onClick={() => setExpanded((e) => !e)}
               aria-expanded={expanded}
-              className="inline-flex h-7 items-center gap-1 rounded-full bg-muted px-3 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800"
+              className="inline-flex h-7 items-center gap-1 rounded-full bg-control-strong px-3 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <ChevronDown
                 aria-hidden

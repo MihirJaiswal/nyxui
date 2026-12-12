@@ -5,11 +5,11 @@ import img from "@/public/assets/images/docs/docs-cover.png";
 
 export default function IntroductionPage() {
   return (
-    <article className="container mx-auto max-w-6xl py-6">
+    <article className="py-6">
       <div className="mx-auto max-w-3xl text-pretty">
         {/* Hero */}
         <section id="introduction" className="scroll-mt-24">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
             What is Nyx?
           </h1>
           <p className="mt-3 leading-7 text-muted-foreground">
@@ -63,9 +63,9 @@ export default function IntroductionPage() {
         {/* What's inside */}
         <section
           id="whats-inside"
-          className="mt-12 scroll-mt-24 border-t border-border pt-10"
+          className="mt-12 scroll-mt-24 border-t border-border/60 pt-10"
         >
-          <h2 className="text-xl font-semibold tracking-tight">
+          <h2 className="text-xl font-medium tracking-tight">
             What&apos;s inside
           </h2>
           <p className="mt-3 leading-7 text-muted-foreground">
@@ -94,9 +94,9 @@ export default function IntroductionPage() {
         {/* Philosophy */}
         <section
           id="philosophy"
-          className="mt-12 scroll-mt-24 border-t border-border pt-10"
+          className="mt-12 scroll-mt-24 border-t border-border/60 pt-10"
         >
-          <h2 className="text-xl font-semibold tracking-tight">Philosophy</h2>
+          <h2 className="text-xl font-medium tracking-tight">Philosophy</h2>
           <p className="mt-3 leading-7 text-muted-foreground">
             Nyx is opinionated on purpose. Motion is treated as a first-class
             part of the design, not a sprinkle on top. The restraint everywhere
@@ -140,9 +140,9 @@ export default function IntroductionPage() {
         {/* FAQ */}
         <section
           id="faq"
-          className="mt-12 scroll-mt-24 border-t border-border pt-10"
+          className="mt-12 scroll-mt-24 border-t border-border/60 pt-10"
         >
-          <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
+          <h2 className="text-xl font-medium tracking-tight">FAQ</h2>
           <div className="mt-6 space-y-8">
             <FaqItem
               question="What do I get with Nyx Pro?"

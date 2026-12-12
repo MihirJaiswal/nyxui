@@ -51,7 +51,7 @@ export function PreviewStage({
       <div
         data-tone={tone}
         className={cn(
-          "relative min-h-80 overflow-hidden rounded-xl transition-colors duration-300 sm:min-h-112 lg:min-h-128",
+          "relative min-h-80 overflow-hidden rounded-xl transition-colors duration-300 sm:min-h-112 lg:min-h-(--tool-stage-h)",
           tone === "dark"
             ? "bg-neutral-950 text-neutral-100 [--stage-dot:rgba(255,255,255,0.07)]"
             : "bg-neutral-100 text-neutral-900 [--stage-dot:rgba(0,0,0,0.08)]",
@@ -74,7 +74,7 @@ export function PreviewStage({
               onChange={onToneChange}
               iconOnly
               fit
-              className="pointer-events-auto bg-background/80 backdrop-blur dark:bg-neutral-900/80"
+              className="pointer-events-auto bg-overlay backdrop-blur"
               options={[
                 {
                   value: "light",

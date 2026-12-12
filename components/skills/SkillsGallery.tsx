@@ -5,10 +5,11 @@ import Link from "@/components/i18n/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ProBadge } from "@/components/components/gallery/ProBadge";
-import { Band } from "@/components/skills/Band";
+import { Section } from "@/components/global/Section";
 import { SkillExamplePreview } from "@/components/skills/SkillExample";
 import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
+import { SURFACE } from "@/components/global/surface";
 
 export interface GallerySkill {
   slug: string;
@@ -29,13 +30,8 @@ interface SkillsGalleryProps {
 const ALL = "All";
 const FREE = "Free";
 
-/**
- * Card surface, identical to ComponentCard on the components gallery.
- * --glass-shadow carries no hairline, so the muted border is the only edge.
- */
-const CARD =
-  // eslint-disable-next-line no-restricted-syntax -- deliberate parity with ComponentCard
-  "group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-muted bg-card p-3 shadow-glass transition-colors duration-200 hover:bg-card/80 hover:shadow-glass-lg has-focus-visible:ring-2 has-focus-visible:ring-brand dark:bg-border/30";
+/** Same card as every other gallery on the site. */
+const CARD = SURFACE.cardLink;
 
 /** Filterable grid of skill cards with live "with skill" previews. */
 export function SkillsGallery({
@@ -66,7 +62,7 @@ export function SkillsGallery({
 
   return (
     <section aria-label={copy.ariaLabel}>
-      <Band
+      <Section
         as="div"
         className="sticky top-13 z-20 bg-background/85 backdrop-blur-lg"
         innerClassName="px-6 py-3 sm:px-10 md:px-12"
@@ -95,11 +91,11 @@ export function SkillsGallery({
                 {selected && (
                   <motion.span
                     layoutId={pillId}
-                    className="absolute inset-0 rounded-full bg-foreground/[0.07]"
+                    className="absolute inset-0 rounded-full bg-control"
                     transition={
                       reduce
                         ? { duration: 0 }
-                        : { type: "spring", stiffness: 500, damping: 36 }
+                        : { type: "spring", bounce: 0.15, duration: 0.35 }
                     }
                   />
                 )}
@@ -108,9 +104,9 @@ export function SkillsGallery({
             );
           })}
         </div>
-      </Band>
+      </Section>
 
-      <Band as="div" innerClassName="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <Section as="div" innerClassName="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {/* Same card language as the components gallery (ComponentCard):
             a glass panel with a lifted shadow, the preview in an inset well. */}
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
@@ -123,14 +119,14 @@ export function SkillsGallery({
                   <h2 className="font-medium text-card-foreground">
                     <Link
                       href={skill.href}
-                      className="outline-none after:absolute after:inset-0 after:z-20 after:rounded-[20px]"
+                      className="outline-none after:absolute after:inset-0 after:z-20 after:rounded-card"
                     >
                       {skill.title}
                     </Link>
                   </h2>
                   {/* Same marker as Pro blocks; sits above the card link. */}
                   {skill.free ? (
-                    <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                    <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-10 font-semibold text-emerald-700 dark:text-emerald-400">
                       {copy.freeBadge}
                     </span>
                   ) : (
@@ -140,7 +136,7 @@ export function SkillsGallery({
                   )}
                 </div>
 
-                <div className="inset-ring-shadow relative overflow-hidden rounded-2xl border border-background bg-background after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-2xl after:shadow-[inset_0_0_0.1px_var(--preview-inset),inset_0_1px_1px_var(--preview-inset)]">
+                <div className={SURFACE.frame}>
                   <SkillExamplePreview slug={skill.slug} scale={0.6} />
                 </div>
 
@@ -154,7 +150,7 @@ export function SkillsGallery({
             </li>
           ))}
         </ul>
-      </Band>
+      </Section>
     </section>
   );
 }

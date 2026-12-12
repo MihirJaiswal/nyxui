@@ -122,7 +122,7 @@ export const CompassComponentMarker = memo(function CompassComponentMarker({
               )}
             >
               <div className="h-full w-full overflow-hidden rounded-[13px] bg-background p-1">
-                <div className="h-full w-full overflow-hidden rounded-lg bg-zinc-950">
+                <div className="h-full w-full overflow-hidden rounded-lg bg-neutral-950">
                   {component.heroImage || component.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

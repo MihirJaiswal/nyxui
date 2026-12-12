@@ -10,14 +10,14 @@ const CursorLoader = () => (
   <div className="relative flex h-full w-full items-end justify-center rounded-none! animate-pulse">
     <div className="relative h-full w-full overflow-hidden mt-14">
       <div className="relative flex h-full w-full justify-end pt-4">
-        <div className="relative z-1 h-full w-[80%] rounded-tl-xl 2xl:mt-14 bg-gray-200 dark:bg-neutral-300 px-6 pt-6 shadow-xl">
+        <div className="relative z-1 h-full w-[80%] rounded-tl-xl 2xl:mt-14 bg-neutral-200 dark:bg-neutral-300 px-6 pt-6 shadow-xl">
           <div className="flex w-full items-center justify-start gap-4">
-            <div className="w-8 h-8 bg-gray-300 rounded"></div>
-            <div className="w-8 h-8 bg-gray-300 rounded"></div>
-            <div className="w-8 h-8 bg-gray-300 rounded"></div>
+            <div className="w-8 h-8 bg-neutral-300 rounded"></div>
+            <div className="w-8 h-8 bg-neutral-300 rounded"></div>
+            <div className="w-8 h-8 bg-neutral-300 rounded"></div>
           </div>
           <div className="mt-6 sm:mt-10">
-            <div className="relative max-w-sm h-20 bg-gray-300 rounded"></div>
+            <div className="relative max-w-sm h-20 bg-neutral-300 rounded"></div>
           </div>
         </div>
       </div>

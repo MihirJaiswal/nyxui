@@ -100,7 +100,7 @@ const CodeEditor = ({
     <div
       ref={containerRef}
       className={cn(
-        "relative overflow-hidden rounded-xl border border-border/70 bg-background dark:bg-background/30",
+        "relative overflow-hidden rounded-lg bg-control focus-within:ring-2 focus-within:ring-brand",
         className,
       )}
       style={style}

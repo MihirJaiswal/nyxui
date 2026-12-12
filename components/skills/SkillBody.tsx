@@ -93,14 +93,14 @@ export function SkillBody({
       <Ghost />
       <div className="absolute inset-0 bg-linear-to-b from-transparent via-background/70 to-background" />
       <div className="absolute inset-x-0 top-24 flex justify-center px-4">
-        <div className="flex w-full max-w-sm flex-col items-center rounded-2xl bg-white px-6 py-7 text-center smooth-shadow-ring-lg dark:bg-neutral-900">
+        <div className="flex w-full max-w-sm flex-col items-center rounded-card bg-popover px-6 py-7 text-center text-popover-foreground smooth-shadow-ring-lg">
           <span className="flex size-10 items-center justify-center rounded-full bg-brand/10">
             <Lock aria-hidden className="size-4 text-brand" />
           </span>
           <h2 className="mt-4 text-base font-medium tracking-tight text-foreground">
             {copy.lockedTitle}
           </h2>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-balance text-muted-foreground">
+          <p className="mt-1.5 text-13 leading-relaxed text-balance text-muted-foreground">
             {user
               ? format(copy.lockedNoPlan, { email: user.email ?? "" })
               : format(copy.lockedSignedOut, { sections })}

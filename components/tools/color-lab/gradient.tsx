@@ -294,7 +294,7 @@ export function GradientSection({
             key={s.id}
             className={cn(
               "flex items-center gap-2 rounded-lg p-1.5 pr-2",
-              selected === s.id ? "bg-muted dark:bg-neutral-800/60" : "",
+              selected === s.id ? "bg-control" : "",
             )}
           >
             <ColorField

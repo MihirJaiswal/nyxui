@@ -279,7 +279,7 @@ export function ColorPicker({
           onChange={(e) => onText(e.target.value)}
           onBlur={() => setText(normalizeColor(emitted.current))}
           spellCheck={false}
-          className="h-8 w-full min-w-0 rounded-lg bg-muted px-2.5 font-mono text-xs text-foreground outline-none ring-brand focus-visible:ring-2 dark:bg-neutral-800/70"
+          className="h-8 w-full min-w-0 rounded-lg bg-control px-2.5 font-mono text-xs text-foreground outline-none ring-brand focus-visible:ring-2"
         />
         {eyeDropper ? (
           <button
@@ -287,7 +287,7 @@ export function ColorPicker({
             onClick={pick}
             aria-label={t.eyedropper}
             title={t.eyedropper}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/70"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-control text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <Pipette className="size-3.5" />
           </button>
@@ -390,7 +390,7 @@ export function ColorField({
             aria-label={`${label}: ${value}`}
             title={label}
             className={cn(
-              "inline-flex size-8 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/70",
+              "inline-flex size-8 items-center justify-center rounded-lg bg-control transition-colors hover:bg-control-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
               className,
             )}
           >
@@ -401,7 +401,7 @@ export function ColorField({
             type="button"
             aria-label={`${label}: ${value}`}
             className={cn(
-              "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg bg-muted pl-1.5 pr-2.5 text-left text-xs transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/70",
+              "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg bg-control pl-1.5 pr-2.5 text-left text-xs transition-colors hover:bg-control-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
               className,
             )}
           >

@@ -68,14 +68,12 @@ export function PaletteSection({
                 )}
                 style={{ backgroundColor: s.hex, color: ink }}
               >
-                <span className="font-mono text-[11px] font-medium">
-                  {s.step}
-                </span>
-                <span className="truncate font-mono text-[10px] opacity-80">
+                <span className="font-mono text-11 font-medium">{s.step}</span>
+                <span className="truncate font-mono text-10 opacity-80">
                   {s.hex.slice(1)}
                 </span>
                 {s.isBase ? (
-                  <span className="absolute right-1.5 top-1.5 text-[10px] font-medium">
+                  <span className="absolute right-1.5 top-1.5 text-10 font-medium">
                     {t.base}
                   </span>
                 ) : null}

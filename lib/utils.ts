@@ -1,7 +1,18 @@
 import clsx, { ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 
-export function cn(...inputs: ClassValue[]) {
+/**
+ * tailwind-merge only knows Tailwind's default type scale. Without this it
+ * reads our `--text-*` sizes (app/globals.css) as text colours and drops
+ * `text-10` when `text-brand` follows it.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: { text: ["10", "11", "13", "15"] },
+  },
+});
+
+export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 

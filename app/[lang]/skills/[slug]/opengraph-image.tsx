@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { getSkill, getSkills } from "@/lib/skills";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { BRAND_TILE_GRADIENT } from "@/lib/brand";
 
 /**
  * Per-skill social card: the topic big, what it is underneath, and whether
@@ -63,7 +64,7 @@ export default async function Image({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "linear-gradient(135deg, #e86f32 0%, #c73e1d 100%)",
+                background: BRAND_TILE_GRADIENT,
                 fontSize: 28,
                 fontWeight: 800,
               }}

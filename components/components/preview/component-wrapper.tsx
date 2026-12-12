@@ -29,7 +29,7 @@ export const ComponentWrapper = ({
   return (
     <div
       className={cn(
-        "relative rounded-[9px] border bg-background overflow-x-hidden",
+        "relative rounded-lg border border-border/60 bg-background overflow-x-hidden",
         className,
       )}
       key={key}
@@ -40,7 +40,7 @@ export const ComponentWrapper = ({
           <OpenInV0Button url={registryItemUrl(name)} />
           <Button
             onClick={() => setKey((prev) => prev + 1)}
-            className="relative z-30 size-7 rounded-[5px] border-none bg-transparent p-0 text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
+            className="relative z-30 size-7 rounded-md border-none bg-transparent p-0 text-muted-foreground hover:bg-control hover:text-foreground"
             variant="ghost"
             size="icon"
             aria-label={t.docs.preview.replay}

@@ -44,7 +44,7 @@ export default function Navbar(): React.ReactElement {
   };
 
   return (
-    <header className="sticky top-0 z-100 w-full border-b bg-background/80 border-border backdrop-blur-lg">
+    <header className="sticky top-0 z-100 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg">
       <div
         className={cn(
           INNER[containerVariantFor(activeLink)],
@@ -73,8 +73,8 @@ export default function Navbar(): React.ReactElement {
                 className={cn(
                   "text-sm transition-colors",
                   activeLink === link.href
-                    ? "font-medium text-neutral-950 dark:text-white"
-                    : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white",
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -91,7 +91,7 @@ export default function Navbar(): React.ReactElement {
             type="button"
             aria-label={t.global.navbar.search}
             onClick={openSearch}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
           >
             <Search className="size-4" />
             <span className="sr-only">{t.global.navbar.search}</span>
@@ -106,7 +106,7 @@ export default function Navbar(): React.ReactElement {
             href={externalLinks.githubRepo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
           >
             <GitHubLogoIcon className="h-4 w-4" />
             <span className="sr-only">GitHub</span>
@@ -118,7 +118,7 @@ export default function Navbar(): React.ReactElement {
             <Button
               asChild
               size="sm"
-              className="ml-1 h-8 gap-1.5 rounded-lg px-3 text-[13px]"
+              className="ml-1 h-8 gap-1.5 rounded-lg px-3 text-13"
             >
               <Link href="/pro">
                 <span>{t.global.navbar.getPro}</span>
@@ -158,7 +158,7 @@ function ThemeToggle() {
       type="button"
       aria-label={t.global.navbar.toggleTheme}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="inline-flex size-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
+      className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
     >
       <svg
         stroke="currentColor"

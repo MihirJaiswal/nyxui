@@ -52,7 +52,7 @@ export function ColorInput({
       <p
         id="color-lab-input-hint"
         className={cn(
-          "text-[11px]",
+          "text-11",
           invalid ? "text-red-600 dark:text-red-400" : "text-muted-foreground",
         )}
         aria-live="polite"
@@ -84,7 +84,7 @@ export function SwatchList({
 }: SwatchListProps): React.ReactElement {
   const t = useT().tools.colorLab.image;
   if (colors.length === 0) {
-    return <p className="text-[11px] text-muted-foreground">{empty}</p>;
+    return <p className="text-11 text-muted-foreground">{empty}</p>;
   }
   return (
     <ul className="flex flex-wrap gap-1.5">

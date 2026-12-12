@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactElement } from "react";
 import { ChevronDown, Plus, Trash2 } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { TextField } from "@/components/tools/shared";
 import { Switch } from "@/components/ui/switch";
 import {
   Collapsible,
@@ -133,7 +133,7 @@ function JsonArray({
       <button
         type="button"
         onClick={() => onChange([...value, createEmptyItem(value)])}
-        className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border/70 text-xs text-muted-foreground transition-colors hover:border-brand/60 hover:text-brand"
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-border/60 text-xs text-muted-foreground transition-colors hover:border-brand/60 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <Plus className="size-3" />
         {t.addItem}
@@ -152,10 +152,7 @@ function JsonValueField({
   const t = useT().docs.playground;
   if (isJsonContainer(value)) {
     return (
-      <Collapsible
-        defaultOpen={depth === 0}
-        className="rounded-lg border border-border/60 bg-background/40"
-      >
+      <Collapsible defaultOpen={depth === 0} className="rounded-lg bg-well">
         <div className="flex items-center gap-1 pr-1.5">
           <CollapsibleTrigger asChild>
             <button
@@ -166,7 +163,7 @@ function JsonValueField({
               <span className="min-w-0 flex-1 truncate font-medium">
                 {formatFieldLabel(label)}
               </span>
-              <span className="shrink-0 text-[11px] text-muted-foreground">
+              <span className="shrink-0 text-11 text-muted-foreground">
                 {valueSummary(value, t)}
               </span>
             </button>
@@ -174,7 +171,7 @@ function JsonValueField({
           {onRemove && <RemoveButton onClick={onRemove} label={label} />}
         </div>
         <CollapsibleContent>
-          <div className="border-t border-border/60 p-2.5">
+          <div className="border-t border-border/60 p-2">
             {Array.isArray(value) ? (
               <JsonArray value={value} onChange={onChange} depth={depth + 1} />
             ) : (
@@ -195,31 +192,35 @@ function JsonValueField({
         {onRemove && <RemoveButton onClick={onRemove} label={label} />}
       </div>
       {typeof value === "boolean" ? (
-        <div className="flex h-9 items-center justify-between rounded-md border border-border/60 bg-background px-2.5">
+        <div className="flex h-8 items-center justify-between rounded-lg bg-control px-2.5">
           <span className="text-xs text-muted-foreground">
             {value ? t.enabled : t.disabled}
           </span>
-          <Switch checked={value} onCheckedChange={onChange} />
+          <Switch
+            checked={value}
+            onCheckedChange={onChange}
+            aria-label={formatFieldLabel(label)}
+          />
         </div>
       ) : value === null ? (
-        <div className="flex h-9 items-center rounded-md border border-border/60 bg-muted/30 px-2.5 font-mono text-xs text-muted-foreground">
+        <div className="flex h-8 items-center rounded-lg bg-well px-2.5 font-mono text-xs text-muted-foreground">
           {t.nullHint}
         </div>
       ) : (
-        <Input
+        <TextField
           type={typeof value === "number" ? "number" : "text"}
           value={String(value)}
+          mono={typeof value === "number"}
           aria-label={formatFieldLabel(label)}
-          onChange={(event) => {
+          onChange={(next) => {
             if (typeof value !== "number") {
-              onChange(event.target.value);
+              onChange(next);
               return;
             }
 
-            const nextValue = Number(event.target.value);
+            const nextValue = Number(next);
             if (Number.isFinite(nextValue)) onChange(nextValue);
           }}
-          className="h-9 border-border/60 bg-background text-sm"
         />
       )}
     </div>
@@ -239,7 +240,7 @@ function RemoveButton({
     <button
       type="button"
       onClick={onClick}
-      className="rounded p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+      className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       aria-label={text}
       title={text}
     >
@@ -268,7 +269,7 @@ export function JsonObjectEditor({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
+      <div className="rounded-lg bg-well p-2">
         {Array.isArray(containerValue) ? (
           <JsonArray value={containerValue} onChange={onChange} depth={0} />
         ) : (
@@ -276,7 +277,7 @@ export function JsonObjectEditor({
         )}
       </div>
 
-      <Collapsible className="rounded-lg border border-border/60">
+      <Collapsible className="rounded-lg bg-well">
         <CollapsibleTrigger asChild>
           <button
             type="button"
@@ -290,7 +291,7 @@ export function JsonObjectEditor({
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <div className="border-t border-border/60 p-2.5">
+          <div className="border-t border-border/60 p-2">
             <CodeEditor
               value={draft}
               onChange={(nextDraft) => {
@@ -315,9 +316,7 @@ export function JsonObjectEditor({
               className="w-full"
               maxHeight={250}
             />
-            {error && (
-              <p className="mt-1 text-[11px] text-destructive">{error}</p>
-            )}
+            {error && <p className="mt-1 text-11 text-destructive">{error}</p>}
           </div>
         </CollapsibleContent>
       </Collapsible>

@@ -1,16 +1,15 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  ColorField,
+  ControlSelect,
+  ControlSlider,
+  ControlSwitch,
+  Field,
+  Segmented,
+  TextArea,
+  TextField,
+} from "@/components/tools/shared";
 import type { ComponentProp, ComponentPropValue } from "@/types/playground";
 import CodeEditor from "./CodeEditor";
 import { ColorValueControl } from "./ColorValueControl";
@@ -29,210 +28,207 @@ interface PropInputProps {
   onChange: (property: string, value: ComponentPropValue) => void;
 }
 
-export function PropInput({ property, prop, value, onChange }: PropInputProps) {
+/** Up to this many short options render as a segmented control. */
+const SEGMENTED_MAX = 3;
+const SEGMENTED_LABEL_MAX = 9;
+
+/**
+ * One playground prop, drawn with the same control kit as /tools so both
+ * share a look: one-row sliders, borderless h-8 fields, colour popovers.
+ */
+export function PropInput({
+  property,
+  prop,
+  value,
+  onChange,
+}: PropInputProps): React.ReactElement {
   const t = useT().docs.playground;
+  const set = (next: ComponentPropValue): void => onChange(property, next);
   const enterPlaceholder = (): string =>
     prop.placeholder ||
     format(t.enterValue, { label: prop.label.toLowerCase() });
+
   switch (prop.type) {
-    case "string": {
-      return (
-        <Input
-          type="text"
-          value={String(value || "")}
-          onChange={(e) => onChange(property, e.target.value)}
-          placeholder={prop.placeholder || prop.label}
-          className="h-9 border-border/60 bg-background text-sm"
-        />
-      );
-    }
-
-    case "classnames": {
-      return (
-        <Input
-          type="text"
-          value={String(value || "")}
-          onChange={(e) => onChange(property, e.target.value)}
-          placeholder={prop.placeholder || t.classNamesPlaceholder}
-          className="h-9 border-border/60 bg-background text-sm"
-        />
-      );
-    }
-
-    case "textarea": {
-      const isCodeField = property === "children" || property === "code";
-      if (isCodeField) {
+    case "number": {
+      const num = Number(value) || 0;
+      if (prop.min !== undefined && prop.max !== undefined) {
         return (
-          <CodeEditor
-            value={String(value || "")}
-            onChange={(newValue) => onChange(property, newValue)}
-            language="tsx"
-            placeholder={enterPlaceholder()}
-            className="w-full"
-            maxHeight={300}
+          <ControlSlider
+            label={prop.label}
+            value={num}
+            min={prop.min}
+            max={prop.max}
+            step={prop.step || 1}
+            onChange={set}
           />
         );
       }
       return (
-        <Textarea
-          value={String(value || "")}
-          onChange={(e) => onChange(property, e.target.value)}
-          placeholder={enterPlaceholder()}
-          className="min-h-24 resize-none border-border/60 bg-background text-sm"
-          rows={4}
+        <Field label={prop.label} inline>
+          <TextField
+            type="number"
+            mono
+            value={String(num)}
+            step={prop.step || 1}
+            aria-label={prop.label}
+            onChange={(v) => {
+              const next = Number(v);
+              if (Number.isFinite(next)) set(next);
+            }}
+            className="w-24 text-right"
+          />
+        </Field>
+      );
+    }
+
+    case "boolean":
+      return (
+        <ControlSwitch
+          label={prop.label}
+          checked={Boolean(value)}
+          onChange={set}
         />
       );
-    }
-
-    case "number": {
-      const numValue = Number(value) || 0;
-      return (
-        <div className="space-y-2">
-          <Input
-            type="number"
-            value={numValue.toString()}
-            min={prop.min}
-            max={prop.max}
-            step={prop.step || 1}
-            onChange={(e) => {
-              const newValue =
-                e.target.value === "" ? 0 : Number(e.target.value);
-              onChange(property, newValue);
-            }}
-            className="h-9 border-border/60 bg-background text-sm"
-          />
-          {prop.min !== undefined && prop.max !== undefined && (
-            <div className="space-y-2">
-              <Slider
-                value={[numValue]}
-                onValueChange={(values) => onChange(property, values[0])}
-                min={prop.min}
-                max={prop.max}
-                step={prop.step || 1}
-                className="w-full pt-1"
-              />
-              <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                <span className="font-mono">{prop.min}</span>
-                <span className="rounded border border-border/60 bg-background px-2 py-0.5 font-mono text-foreground">
-                  {numValue}
-                </span>
-                <span className="font-mono">{prop.max}</span>
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    case "boolean": {
-      const boolValue = Boolean(value);
-      return (
-        <div className="flex h-9 items-center justify-between">
-          <span className="text-sm text-muted-foreground">
-            {boolValue ? t.enabled : t.disabled}
-          </span>
-          <Switch
-            checked={boolValue}
-            onCheckedChange={(checked) => onChange(property, checked)}
-          />
-        </div>
-      );
-    }
 
     case "select": {
-      const selectValue = value ? String(value) : "";
+      const options = (prop.options ?? []).map((o) => ({
+        value: String(o),
+        label: String(o),
+      }));
+      const pick = (v: string): void => {
+        const hit = prop.options?.find((o) => String(o) === v);
+        if (hit !== undefined) set(hit);
+      };
+      const current =
+        value === undefined || value === null ? "" : String(value);
+      const segmented =
+        options.length > 1 &&
+        options.length <= SEGMENTED_MAX &&
+        options.every((o) => o.label.length <= SEGMENTED_LABEL_MAX);
       return (
-        <Select
-          value={selectValue}
-          onValueChange={(newValue) => onChange(property, newValue)}
-        >
-          <SelectTrigger className="h-9 border-border/60 bg-background text-sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {prop.options?.map((option) => (
-              <SelectItem key={String(option)} value={String(option)}>
-                {String(option)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Field label={prop.label}>
+          {segmented ? (
+            <Segmented
+              label={prop.label}
+              options={options}
+              value={current}
+              onChange={pick}
+            />
+          ) : (
+            <ControlSelect
+              label={prop.label}
+              options={options}
+              value={current}
+              onChange={pick}
+            />
+          )}
+        </Field>
       );
     }
 
-    case "color": {
-      const colorValue = String(value || "#000000");
+    case "color":
       return (
         <ColorValueControl
-          label=""
-          value={colorValue}
-          onValueChange={(nextValue) => onChange(property, nextValue)}
+          label={prop.label}
+          value={String(value || "#000000")}
+          onValueChange={set}
           colorFormat={prop.colorFormat}
         />
+      );
+
+    case "textarea": {
+      const text = String(value || "");
+      if (property === "children" || property === "code") {
+        return (
+          <Field label={prop.label}>
+            <CodeEditor
+              value={text}
+              onChange={set}
+              language="tsx"
+              placeholder={enterPlaceholder()}
+              className="w-full"
+              maxHeight={300}
+            />
+          </Field>
+        );
+      }
+      return (
+        <Field label={prop.label}>
+          <TextArea
+            value={text}
+            onChange={set}
+            rows={4}
+            aria-label={prop.label}
+            placeholder={enterPlaceholder()}
+          />
+        </Field>
       );
     }
 
     case "object": {
       const objectValue = value && typeof value === "object" ? value : {};
-
       if (isColorArrayValue(objectValue)) {
         return (
-          <div className="space-y-2">
+          <Field label={prop.label}>
             {objectValue.map((colorValue, index) => (
-              <div key={index}>
-                <ColorValueControl
-                  label={format(t.colorN, { n: index + 1 })}
-                  value={colorValue}
-                  onValueChange={(nextValue) => {
-                    const nextColors = [...objectValue];
-                    nextColors[index] = nextValue;
-                    onChange(property, nextColors);
-                  }}
-                />
-              </div>
+              <ColorField
+                key={index}
+                label={format(t.colorN, { n: index + 1 })}
+                value={colorValue}
+                alpha
+                onChange={(next) => {
+                  const nextColors = [...objectValue];
+                  nextColors[index] = next;
+                  set(nextColors);
+                }}
+              />
             ))}
-          </div>
+          </Field>
         );
       }
-
       if (isColorMapValue(objectValue)) {
         return (
-          <div className="space-y-2">
+          <Field label={prop.label}>
             {Object.entries(objectValue).map(([key, colorValue]) => (
-              <div key={key}>
-                <ColorValueControl
-                  label={key}
-                  value={colorValue}
-                  onValueChange={(nextValue) =>
-                    onChange(property, {
-                      ...objectValue,
-                      [key]: nextValue,
-                    })
-                  }
-                />
-              </div>
+              <ColorField
+                key={key}
+                label={key}
+                value={colorValue}
+                alpha
+                onChange={(next) => set({ ...objectValue, [key]: next })}
+              />
             ))}
-          </div>
+          </Field>
         );
       }
-
       return (
-        <JsonObjectEditor
-          value={objectValue as ComponentPropValue}
-          onChange={(parsed) => onChange(property, parsed)}
-        />
+        <Field label={prop.label}>
+          <JsonObjectEditor
+            value={objectValue as ComponentPropValue}
+            onChange={set}
+          />
+        </Field>
       );
     }
 
-    default: {
+    case "classnames":
+    case "string":
+    default:
       return (
-        <Input
-          type="text"
-          value={String(value || "")}
-          onChange={(e) => onChange(property, e.target.value)}
-          className="h-9 border-border/60 bg-background text-sm"
-        />
+        <Field label={prop.label}>
+          <TextField
+            value={String(value || "")}
+            onChange={set}
+            aria-label={prop.label}
+            mono={prop.type === "classnames"}
+            placeholder={
+              prop.placeholder ||
+              (prop.type === "classnames"
+                ? t.classNamesPlaceholder
+                : prop.label)
+            }
+          />
+        </Field>
       );
-    }
   }
 }

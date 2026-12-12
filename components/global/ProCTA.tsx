@@ -5,6 +5,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { PRO_URL } from "@/registry/Data";
 import { cn } from "@/lib/utils";
 import { useT } from "@/components/i18n/I18nProvider";
+import { SURFACE } from "@/components/global/surface";
 
 interface ProCTAProps {
   className?: string;
@@ -26,12 +27,7 @@ export function ProCTA({
 }: ProCTAProps) {
   const t = useT();
   return (
-    <section
-      className={cn(
-        "mt-12 rounded-[20px] border border-border/60 bg-card p-6 sm:p-8",
-        className,
-      )}
-    >
+    <section className={cn("mt-12 p-6 sm:p-8", SURFACE.card, className)}>
       <div className="flex flex-col gap-4 text-center sm:text-left">
         <div className="space-y-2">
           <h2 className="flex items-center justify-center gap-2 text-lg font-medium text-card-foreground sm:justify-start">

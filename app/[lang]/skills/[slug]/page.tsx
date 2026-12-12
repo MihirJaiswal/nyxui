@@ -6,7 +6,7 @@ import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordio
 import { JsonLd } from "@/components/global/JsonLd";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { SkillExampleFrame } from "@/components/skills/SkillExample";
-import { Band } from "@/components/skills/Band";
+import { Section, Eyebrow } from "@/components/global/Section";
 import { SkillBody } from "@/components/skills/SkillBody";
 import { SkillDoc } from "@/components/skills/SkillDoc";
 import { SkillInstall } from "@/components/skills/SkillInstall";
@@ -109,7 +109,7 @@ export default async function SkillPage({
         <JsonLd key={i} data={schema} />
       ))}
       {/* Hero: title on the left, install on the right */}
-      <Band as="header" innerClassName="overflow-x-clip">
+      <Section as="header">
         <LandingBackdrop />
         <div className="relative px-6 py-12 sm:px-10 md:px-12 md:py-16">
           <div className="max-w-xl">
@@ -120,11 +120,11 @@ export default async function SkillPage({
               <ArrowLeft className="size-3.5" />
               {copy.allSkills}
             </Link>
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-brand">
+            <Eyebrow className="mb-4">
               {format(copy.eyebrow, {
                 number: String(index + 1).padStart(2, "0"),
               })}
-            </p>
+            </Eyebrow>
             <h1 className="text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
               {skill.title}
             </h1>
@@ -139,7 +139,7 @@ export default async function SkillPage({
             />
           </div>
         </div>
-      </Band>
+      </Section>
 
       {/* Live before / after */}
       <section aria-labelledby="example-heading">
@@ -147,7 +147,7 @@ export default async function SkillPage({
       </section>
 
       {/* The skill file: frontmatter + body, with an on-page rail */}
-      <Band innerClassName="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_15rem]">
+      <Section innerClassName="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <article className="min-w-0 px-6 py-12 sm:px-10 md:px-12 md:py-16">
           <div className="mb-14 overflow-hidden rounded-xl bg-white smooth-shadow-ring-xs dark:bg-card">
             <div className="flex items-center gap-3 border-b border-border/60 px-4 py-2.5">
@@ -155,11 +155,11 @@ export default async function SkillPage({
                 {skill.slug}/SKILL.md
               </span>
               {skill.free ? (
-                <span className="ml-auto inline-flex shrink-0 items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                <span className="ml-auto inline-flex shrink-0 items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-11 font-medium text-emerald-700 dark:text-emerald-400">
                   {copy.freeBadge}
                 </span>
               ) : (
-                <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium text-brand">
+                <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-11 font-medium text-brand">
                   <Lock aria-hidden className="size-3" />
                   {copy.proBadge}
                 </span>
@@ -167,7 +167,7 @@ export default async function SkillPage({
             </div>
             {/* The frontmatter, shown as the file itself: one mono face,
                 a line gutter, quiet keys, bright values. */}
-            <div className="py-3 font-mono text-[12.5px] leading-6">
+            <div className="py-3 font-mono text-13 leading-6">
               {[
                 { n: 1, rule: true },
                 { n: 2, k: "name", v: skill.name, strong: true },
@@ -210,7 +210,7 @@ export default async function SkillPage({
             <>
               {/* Public: the opening and what's inside. The rest is Pro. */}
               {skill.intro && (
-                <p className="text-[15px] leading-7 text-muted-foreground">
+                <p className="text-15 leading-7 text-muted-foreground">
                   {skill.intro}
                 </p>
               )}
@@ -222,7 +222,7 @@ export default async function SkillPage({
                   <ol className="mt-3 grid gap-x-8 gap-y-1.5 text-sm text-muted-foreground sm:grid-cols-2">
                     {headings.map((h, i) => (
                       <li key={h.id} className="flex gap-2.5">
-                        <span className="font-mono text-[11px] leading-5 text-muted-foreground/60 tabular-nums">
+                        <span className="font-mono text-11 leading-5 text-muted-foreground/60 tabular-nums">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {h.text}
@@ -245,10 +245,10 @@ export default async function SkillPage({
             </div>
           </aside>
         )}
-      </Band>
+      </Section>
 
       {/* FAQ: the questions people search, answered in plain text */}
-      <Band innerClassName="px-6 py-12 sm:px-10 md:px-12 md:py-16">
+      <Section innerClassName="px-6 py-12 sm:px-10 md:px-12 md:py-16">
         <h2 className="text-xl font-medium tracking-tight text-foreground">
           {format(copy.faqHeading, { title: skill.title })}
         </h2>
@@ -256,11 +256,11 @@ export default async function SkillPage({
           items={faq.map((f) => ({ q: f.question, a: f.answer }))}
           className="-mx-6 mt-6 sm:-mx-10 md:-mx-12"
         />
-      </Band>
+      </Section>
 
       {/* Related skills: internal links by topic */}
       {related.length > 0 && (
-        <Band innerClassName="px-6 py-12 sm:px-10 md:px-12">
+        <Section innerClassName="px-6 py-12 sm:px-10 md:px-12">
           <h2 className="text-xl font-medium tracking-tight text-foreground">
             {copy.relatedHeading}
           </h2>
@@ -274,7 +274,7 @@ export default async function SkillPage({
                   <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                     {r.title}
                     {r.free ? (
-                      <span className="rounded-full bg-emerald-500/10 px-1.5 py-px text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
+                      <span className="rounded-full bg-emerald-500/10 px-1.5 py-px text-10 font-medium text-emerald-700 dark:text-emerald-400">
                         {copy.freeBadge}
                       </span>
                     ) : (
@@ -284,18 +284,18 @@ export default async function SkillPage({
                       />
                     )}
                   </span>
-                  <span className="text-[13px] leading-5 text-muted-foreground">
+                  <span className="text-13 leading-5 text-muted-foreground">
                     {r.summary}
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </Band>
+        </Section>
       )}
 
       {/* Prev / next */}
-      <Band
+      <Section
         as="nav"
         aria-label={copy.moreSkillsAriaLabel}
         innerClassName="grid grid-cols-2"
@@ -332,7 +332,7 @@ export default async function SkillPage({
         ) : (
           <span />
         )}
-      </Band>
+      </Section>
     </main>
   );
 }

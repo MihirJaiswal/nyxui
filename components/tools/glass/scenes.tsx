@@ -330,7 +330,7 @@ export function SceneText({
       className="pointer-events-none absolute inset-0 select-none"
     >
       <div className="absolute inset-x-5 top-16 flex items-center justify-between text-white">
-        <span className="text-[11px] font-semibold tracking-[0.3em]">
+        <span className="text-11 font-semibold tracking-[0.3em]">
           {BRAND[scene]}
         </span>
         <span className="flex h-7 items-center gap-1 rounded-full border border-white/50 px-3 text-white/90">

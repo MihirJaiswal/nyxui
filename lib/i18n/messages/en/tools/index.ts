@@ -58,6 +58,7 @@ export const tools = {
   detail: {
     breadcrumb: "Tools",
     moreTools: "More tools",
+    allTools: "All tools",
     notFoundTitle: "Tool not found",
     howToHeading: "How to use it",
     featuresHeading: "What you get",

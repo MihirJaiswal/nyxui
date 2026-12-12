@@ -119,11 +119,11 @@ function ExampleTile({
       onPointerEnter={play}
       onFocus={play}
       aria-label={format(t.examples.load, { name: example.name })}
-      className="group flex flex-col gap-2 rounded-xl bg-muted/60 p-2 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/50 dark:hover:bg-neutral-800"
+      className="group flex flex-col gap-2 rounded-xl bg-well p-2 text-left transition-colors hover:bg-control-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
       {/* The SVG is absolutely positioned so a tall shape (heart, lightning)
           scales down inside the 8:5 frame instead of stretching the tile. */}
-      <span className="relative aspect-8/5 rounded-lg bg-background/60 text-foreground/80 group-hover:text-brand dark:bg-neutral-950/60">
+      <span className="relative aspect-8/5 rounded-lg bg-background/60 text-foreground/80 group-hover:text-brand">
         <Thumb
           strokes={example.strokes}
           playKey={playKey}
@@ -176,7 +176,7 @@ export function SavedPaths({
         </ToolButton>
       </form>
       {items.length === 0 ? (
-        <p className="rounded-xl bg-muted/40 px-4 py-6 text-center text-xs text-muted-foreground dark:bg-neutral-800/30">
+        <p className="rounded-xl bg-well px-4 py-6 text-center text-xs text-muted-foreground">
           {t.shared.empty}
         </p>
       ) : (
@@ -184,7 +184,7 @@ export function SavedPaths({
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex items-center gap-2 rounded-xl bg-muted/60 p-1.5 pr-2 dark:bg-neutral-800/50"
+              className="flex items-center gap-2 rounded-xl bg-well p-1.5 pr-2"
             >
               <button
                 type="button"
@@ -194,7 +194,7 @@ export function SavedPaths({
                 })}
                 className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <span className="flex h-10 w-16 shrink-0 items-center justify-center rounded-md bg-background/60 p-1.5 dark:bg-neutral-950/60">
+                <span className="flex h-10 w-16 shrink-0 items-center justify-center rounded-md bg-background/60 p-1.5">
                   <Thumb strokes={item.strokes} color={item.style.color} />
                 </span>
                 <span className="flex min-w-0 flex-col">

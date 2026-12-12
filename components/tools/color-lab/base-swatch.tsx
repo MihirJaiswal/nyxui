@@ -36,7 +36,7 @@ export function BaseSwatch({
         style={{ backgroundColor: css, color: ink }}
       >
         <div className="flex items-start justify-between gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-widest opacity-70">
+          <span className="font-mono text-11 uppercase tracking-widest opacity-70">
             {t.title}
           </span>
           <div className="flex items-center gap-1">
@@ -67,7 +67,7 @@ export function BaseSwatch({
           <p className="truncate font-mono text-xs opacity-75">
             {oklchString(rgbToOklch(base), base.a)}
           </p>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] opacity-75">
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-11 opacity-75">
             <span>
               {format(t.onWhite, {
                 ratio: formatRatio(contrastRatio(opaque, WHITE)),

@@ -99,15 +99,15 @@ export function LandingFaqAccordion({
                   // outside the collapsing bounds mid-transition.
                   style={{ overflow: "hidden" }}
                 >
-                  <p className="pt-1 pr-10 pb-5 px-6 text-sm leading-relaxed text-muted-foreground sm:px-10 sm:text-base md:px-12">
+                  <div className="pt-1 pr-10 pb-5 px-6 text-sm leading-relaxed text-muted-foreground sm:px-10 sm:text-base md:px-12">
                     {a}
-                  </p>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
             {keepMounted && !isOpen ? (
               <div id={panelId} hidden>
-                <p>{a}</p>
+                {a}
               </div>
             ) : null}
           </div>

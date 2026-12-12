@@ -28,6 +28,7 @@ import {
   makeId,
   PreviewStage,
   Segmented,
+  TextArea,
   TextField,
   ToolButton,
   ToolWorkspace,
@@ -516,18 +517,16 @@ export default function ClipPathTool(): React.ReactElement {
       </ControlSection>
 
       <ControlSection title={t.panel.custom}>
-        <textarea
+        <TextArea
           value={customD}
-          onChange={(e) => {
-            setCustomD(e.target.value);
+          mono
+          onChange={(v) => {
+            setCustomD(v);
             setCustomError(null);
           }}
-          rows={3}
-          spellCheck={false}
           aria-label={t.panel.custom}
           aria-invalid={customError !== null}
           placeholder={t.panel.customPlaceholder}
-          className="w-full resize-y rounded-lg bg-muted px-2.5 py-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/70"
         />
         {customError ? (
           <p role="alert" className="text-xs text-destructive">

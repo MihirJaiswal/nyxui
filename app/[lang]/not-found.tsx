@@ -34,7 +34,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 py-24 text-center">
       <p className="font-mono text-sm text-muted-foreground">404</p>
-      <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+      <h1 className="mt-4 text-balance text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
         {t.title}
       </h1>
       <p className="mt-4 max-w-md text-pretty text-base text-muted-foreground">

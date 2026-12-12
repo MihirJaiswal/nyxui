@@ -25,7 +25,7 @@ export function ReplayButton({ name }: ReplayButtonProps) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
+      className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
       aria-label={t.docs.preview.replay}
     >
       <RotateCcw size={16} />

@@ -108,13 +108,13 @@ export function PatternPicker({
             className={cn(
               "flex min-w-0 flex-col items-center gap-1.5 rounded-lg p-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
               active
-                ? "bg-muted text-foreground dark:bg-neutral-800"
-                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground dark:hover:bg-neutral-800/60",
+                ? "bg-control-strong text-foreground"
+                : "text-muted-foreground hover:bg-control hover:text-foreground",
             )}
           >
             <span
               className={cn(
-                "relative block h-9 w-full overflow-hidden rounded-md bg-background dark:bg-neutral-950",
+                "relative block h-9 w-full overflow-hidden rounded-md bg-background",
                 active ? "text-brand" : "text-muted-foreground/70",
               )}
             >

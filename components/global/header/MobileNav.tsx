@@ -129,10 +129,10 @@ export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
         </SheetTrigger>
         <SheetContent
           side="right"
-          className="my-3 mr-3 h-[calc(100%-1.5rem)] w-65 overflow-hidden rounded-xl border border-border/70 bg-card p-0"
+          className="my-3 mr-3 h-[calc(100%-1.5rem)] w-65 overflow-hidden rounded-card border-0 bg-popover p-0 text-popover-foreground smooth-shadow-ring-lg"
         >
           <div className="flex h-full flex-col">
-            <div className="flex h-12 shrink-0 items-center gap-3 border-b border-border/70 px-4">
+            <div className="flex h-12 shrink-0 items-center gap-3 border-b border-border/60 px-4">
               <SheetHeader className="p-0">
                 <SheetTitle className="flex items-center gap-3">
                   <div className="flex h-8 w-8 items-center justify-center">
@@ -210,7 +210,7 @@ export function MobileNav({ activeLink, navLinks, moreLinks }: MobileNavProps) {
               )}
             </AnimatePresence>
 
-            <div className="flex h-12 shrink-0 items-center justify-between border-t border-border/70 px-3">
+            <div className="flex h-12 shrink-0 items-center justify-between border-t border-border/60 px-3">
               <div className="flex gap-2">
                 <SocialLinkButton
                   href={externalLinks.githubRepo}

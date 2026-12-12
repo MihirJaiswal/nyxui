@@ -4,6 +4,13 @@ import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 interface ControlSliderProps {
@@ -52,7 +59,7 @@ export function ControlSlider({
       disabled={disabled}
       onValueChange={(v) => onChange(v[0] ?? value)}
       className={cn(
-        "group/slider relative flex h-8 w-full min-w-0 cursor-ew-resize touch-none items-center select-none overflow-hidden rounded-lg bg-muted transition-colors hover:bg-muted/80 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:bg-neutral-800/70 dark:hover:bg-neutral-800",
+        "group/slider relative flex h-8 w-full min-w-0 cursor-ew-resize touch-none items-center select-none overflow-hidden rounded-lg bg-control transition-colors hover:bg-control-strong data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
     >
@@ -169,7 +176,7 @@ export function Segmented<T extends string>({
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        "flex rounded-lg bg-muted p-0.5 dark:bg-neutral-800/70",
+        "flex rounded-lg bg-control p-0.5",
         fit ? "w-auto" : "w-full",
         className,
       )}
@@ -202,7 +209,7 @@ export function Segmented<T extends string>({
                     ? { duration: 0 }
                     : { type: "spring", bounce: 0.15, duration: 0.35 }
                 }
-                className="absolute inset-0 rounded-md bg-background smooth-shadow-ring-xs dark:bg-neutral-700"
+                className="absolute inset-0 rounded-md bg-control-thumb smooth-shadow-ring-xs"
               />
             ) : null}
             <span className="relative flex min-w-0 items-center gap-1.5">
@@ -267,11 +274,97 @@ export function TextField({
       onChange={(e) => onChange(e.target.value)}
       spellCheck={false}
       className={cn(
-        "h-8 w-full min-w-0 rounded-lg bg-muted px-2.5 text-xs text-foreground outline-none ring-brand placeholder:text-muted-foreground/70 focus-visible:ring-2 dark:bg-neutral-800/70",
+        "h-8 w-full min-w-0 rounded-lg bg-control px-2.5 text-xs text-foreground outline-none ring-brand placeholder:text-muted-foreground/70 focus-visible:ring-2",
         mono && "font-mono",
         className,
       )}
       {...props}
     />
+  );
+}
+
+interface TextAreaProps
+  extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "onChange"> {
+  value: string;
+  onChange: (value: string) => void;
+  mono?: boolean;
+}
+
+/** Multi-line sibling of TextField, for pasted paths, CSS and the like. */
+export function TextArea({
+  value,
+  onChange,
+  mono,
+  rows = 3,
+  className,
+  ...props
+}: TextAreaProps): React.ReactElement {
+  return (
+    <textarea
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      spellCheck={false}
+      rows={rows}
+      className={cn(
+        "w-full resize-y rounded-lg bg-control px-2.5 py-2 text-xs text-foreground outline-none ring-brand placeholder:text-muted-foreground/70 focus-visible:ring-2",
+        mono && "font-mono",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+interface ControlSelectOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+interface ControlSelectProps<T extends string> {
+  /** Accessible name; pair with Field to show it. */
+  label: string;
+  value: T;
+  onChange: (value: T) => void;
+  options: readonly ControlSelectOption<T>[];
+  disabled?: boolean;
+  className?: string;
+}
+
+/** Dropdown styled like the other panel controls. */
+export function ControlSelect<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+  disabled,
+  className,
+}: ControlSelectProps<T>): React.ReactElement {
+  return (
+    <Select
+      value={value}
+      disabled={disabled}
+      onValueChange={(v) => {
+        const hit = options.find((o) => o.value === v);
+        if (hit) onChange(hit.value);
+      }}
+    >
+      <SelectTrigger
+        size="sm"
+        aria-label={label}
+        className={cn(
+          "w-full rounded-lg border-0 bg-control text-xs shadow-none hover:bg-control-strong focus-visible:ring-2 focus-visible:ring-brand dark:bg-control dark:hover:bg-control-strong",
+          className,
+        )}
+      >
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((o) => (
+          <SelectItem key={o.value} value={o.value} className="text-xs">
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

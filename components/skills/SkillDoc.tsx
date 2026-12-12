@@ -24,7 +24,7 @@ const components = {
   h3: ({ className, ...props }: El<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        "mt-8 scroll-mt-24 text-[15px] font-medium text-foreground",
+        "mt-8 scroll-mt-24 text-15 font-medium text-foreground",
         className,
       )}
       {...props}
@@ -32,10 +32,7 @@ const components = {
   ),
   p: ({ className, ...props }: El<HTMLParagraphElement>) => (
     <p
-      className={cn(
-        "mt-4 text-[15px] leading-7 text-muted-foreground",
-        className,
-      )}
+      className={cn("mt-4 text-15 leading-7 text-muted-foreground", className)}
       {...props}
     />
   ),
@@ -77,7 +74,7 @@ const components = {
   ),
   li: ({ className, ...props }: El<HTMLLIElement>) => (
     <li
-      className={cn("text-[15px] leading-7 text-muted-foreground", className)}
+      className={cn("text-15 leading-7 text-muted-foreground", className)}
       {...props}
     />
   ),
@@ -105,7 +102,7 @@ const components = {
   ),
   thead: (props: El<HTMLTableSectionElement>) => <thead {...props} />,
   tr: ({ className, ...props }: El<HTMLTableRowElement>) => (
-    <tr className={cn("border-b border-border/50", className)} {...props} />
+    <tr className={cn("border-b border-border/60", className)} {...props} />
   ),
   th: ({ className, ...props }: El<HTMLTableCellElement>) => (
     <th
@@ -119,7 +116,7 @@ const components = {
   td: ({ className, ...props }: El<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "py-2.5 pr-6 align-top text-[13px] text-foreground/80 last:pr-0",
+        "py-2.5 pr-6 align-top text-13 text-foreground/80 last:pr-0",
         className,
       )}
       {...props}

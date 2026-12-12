@@ -52,7 +52,7 @@ export function AnchorPicker({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className="grid size-20 shrink-0 grid-cols-3 gap-0.5 rounded-lg bg-muted p-1 dark:bg-neutral-800/70"
+      className="grid size-20 shrink-0 grid-cols-3 gap-0.5 rounded-lg bg-control p-1"
     >
       {ANCHORS.map((anchor, i) => {
         const active = anchor === value;
@@ -69,7 +69,7 @@ export function AnchorPicker({
             title={labels[anchor]}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(anchor)}
-            className="group flex items-center justify-center rounded-md transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:hover:bg-neutral-700/60"
+            className="group flex items-center justify-center rounded-md transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <span
               className={cn(

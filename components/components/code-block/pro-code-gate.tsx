@@ -236,7 +236,7 @@ export function ProCodeGate({
             <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
               {title}
             </h3>
-            <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-balance text-muted-foreground">
+            <p className="mt-1.5 max-w-sm text-13 leading-relaxed text-balance text-muted-foreground">
               {signedInWithoutPlan
                 ? format(t.noPlan, { email: user?.email ?? "" })
                 : description}

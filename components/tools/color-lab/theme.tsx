@@ -82,7 +82,7 @@ export function ThemeSection({
             <h3 className="text-base font-semibold tracking-tight">
               {t.cardTitle}
             </h3>
-            <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground">
+            <span className="rounded-full bg-accent px-2 py-0.5 text-11 font-medium text-accent-foreground">
               {t.badge}
             </span>
           </div>
@@ -131,13 +131,13 @@ export function ThemeSection({
                   onClick={() => copy(value)}
                   aria-label={format(copyLabel, { format: `--${name}` })}
                   title={value}
-                  className="flex w-full items-center gap-2 rounded-lg p-1.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:hover:bg-neutral-800/60"
+                  className="flex w-full items-center gap-2 rounded-lg p-1.5 text-left transition-colors hover:bg-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <span
                     className="size-6 shrink-0 rounded-md shadow-[inset_0_0_0_1px_rgba(128,128,128,0.3)]"
                     style={{ backgroundColor: oklchToHex(active[name]) }}
                   />
-                  <span className="min-w-0 truncate font-mono text-[11px] text-foreground">
+                  <span className="min-w-0 truncate font-mono text-11 text-foreground">
                     {name}
                   </span>
                 </button>

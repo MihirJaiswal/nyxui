@@ -9,11 +9,13 @@ export {
   ToolWorkspace,
 } from "./layout";
 export {
+  ControlSelect,
   ControlSlider,
   ControlSwitch,
   Field,
   Segmented,
   type SegmentedOption,
+  TextArea,
   TextField,
 } from "./controls";
 export { CHECKER, ColorField, ColorPicker } from "./color-picker";

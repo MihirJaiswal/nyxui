@@ -48,7 +48,7 @@ function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] font-medium",
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-11 font-medium",
         pass
           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
           : "bg-red-500/15 text-red-700 dark:text-red-400",

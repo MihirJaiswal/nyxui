@@ -1,6 +1,7 @@
 import { Maximize } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getT } from "@/lib/i18n/server";
+import { SURFACE } from "@/components/global/surface";
 
 interface TemplateShowcaseProps {
   videoSrc: string;
@@ -17,7 +18,8 @@ export default function TemplateShowcase({
   return (
     <div
       className={cn(
-        "not-prose relative my-5 overflow-hidden rounded-[20px] border border-border/60 bg-card",
+        "not-prose relative my-5 overflow-hidden",
+        SURFACE.card,
         className,
       )}
     >
@@ -31,7 +33,7 @@ export default function TemplateShowcase({
             href={fullscreenHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex size-7 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50"
+            className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-control hover:text-foreground"
             aria-label={t.openFullScreen}
           >
             <Maximize size={16} />
@@ -40,7 +42,7 @@ export default function TemplateShowcase({
       </div>
 
       {/* Video */}
-      <div className="relative border-t border-border/40">
+      <div className="relative border-t border-border/60">
         <video
           autoPlay
           loop

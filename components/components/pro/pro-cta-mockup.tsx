@@ -23,7 +23,7 @@ export function ProCtaMockup() {
               <span className="size-2 rounded-full bg-neutral-300 dark:bg-neutral-700" />
               <span className="size-2 rounded-full bg-neutral-300 dark:bg-neutral-700" />
               <span className="size-2 rounded-full bg-neutral-300 dark:bg-neutral-700" />
-              <span className="ml-2 flex-1 truncate rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-[10px] text-neutral-400 dark:bg-neutral-900 dark:text-neutral-500">
+              <span className="ml-2 flex-1 truncate rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-10 text-neutral-400 dark:bg-neutral-900 dark:text-neutral-500">
                 nyxui.com/blocks
               </span>
             </div>
@@ -32,14 +32,14 @@ export function ProCtaMockup() {
             <div className="relative p-4">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold tracking-wide text-neutral-800 dark:text-neutral-100">
+                  <p className="text-11 font-semibold tracking-wide text-neutral-800 dark:text-neutral-100">
                     hero-section-07
                   </p>
-                  <p className="font-mono text-[9.5px] uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                  <p className="font-mono text-10 uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
                     {t.pro.ctaMockup.proBlock}
                   </p>
                 </div>
-                <span className="rounded-full bg-brand px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-brand-foreground uppercase">
+                <span className="rounded-full bg-brand px-2 py-0.5 font-mono text-10 font-semibold tracking-wider text-brand-foreground uppercase">
                   {t.pro.ctaMockup.unlocked}
                 </span>
               </div>
@@ -55,7 +55,7 @@ export function ProCtaMockup() {
               </div>
 
               {/* Copy line */}
-              <div className="mt-3 flex items-center gap-2 rounded-md bg-neutral-950 px-2.5 py-1.5 font-mono text-[10px] text-neutral-300 dark:bg-black dark:ring-1 dark:ring-white/10">
+              <div className="mt-3 flex items-center gap-2 rounded-md bg-neutral-950 px-2.5 py-1.5 font-mono text-10 text-neutral-300 dark:bg-black dark:ring-1 dark:ring-white/10">
                 <span className="text-brand">$</span>
                 <span className="truncate">
                   npx shadcn add https://nyxui.com/r/pro/hero-section-07.json

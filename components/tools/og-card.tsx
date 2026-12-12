@@ -1,4 +1,5 @@
 import type { ToolSlug } from "@/lib/tools";
+import { BRAND_HEX, BRAND_TILE_GRADIENT } from "@/lib/brand";
 
 /**
  * Social cards for /tools and each tool, rendered by `next/og` (Satori), so
@@ -8,7 +9,7 @@ import type { ToolSlug } from "@/lib/tools";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const BRAND = "#e86f32";
+const BRAND = BRAND_HEX;
 
 /** Card frame: brand mark, eyebrow, title, summary and a motif on the right. */
 export function OgCard({
@@ -54,7 +55,7 @@ export function OgCard({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #e86f32 0%, #c73e1d 100%)",
+              background: BRAND_TILE_GRADIENT,
               fontSize: 28,
               fontWeight: 800,
             }}
@@ -208,7 +209,7 @@ export function ToolMotif({ slug }: { slug: ToolSlug }): React.ReactElement {
             "#fde7dc",
             "#f8b99a",
             "#f08a5d",
-            "#e86f32",
+            BRAND_HEX,
             "#b9481a",
             "#7a2c0e",
           ].map((c) => (

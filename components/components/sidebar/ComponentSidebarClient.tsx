@@ -20,6 +20,8 @@ import type {
   ComponentSidebarClientProps,
 } from "@/types/sidebar";
 import { useT } from "@/components/i18n/I18nProvider";
+import { SURFACE } from "@/components/global/surface";
+import { cn } from "@/lib/utils";
 
 function groupItems(
   items: CategoryItem[],
@@ -120,7 +122,10 @@ export function ComponentSidebarClient({
         damping: 30,
         mass: 0.8,
       }}
-      className="overflow-hidden border border-border/70 bg-card xl:[--sidebar-expanded-w:288px] rounded-[20px]"
+      className={cn(
+        "overflow-hidden xl:[--sidebar-expanded-w:288px]",
+        SURFACE.card,
+      )}
     >
       <div className="flex h-full flex-col">
         <button

@@ -16,7 +16,7 @@ export function Landing({ components }: LandingHeroProps): React.ReactElement {
       className="relative max-w-295
      mx-auto border-x border-border/60"
     >
-      <div className="relative overflow-x-clip">
+      <div className="relative">
         <LandingBackdrop />
         <div className="relative pt-32 sm:pt-40">
           <LandingHeroIntro />

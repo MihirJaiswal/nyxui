@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { Check, Pause, Play, ZoomIn, ZoomOut } from "lucide-react";
-import { Band } from "@/components/skills/Band";
+import { Section, Eyebrow } from "@/components/global/Section";
 import { skillExamples } from "@/components/skills/examples";
 import { useT } from "@/components/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
@@ -80,14 +80,12 @@ export function SkillExampleFrame({
 
   return (
     <div ref={ref}>
-      <Band
+      <Section
         as="div"
         innerClassName="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-6 pt-12 pb-6 sm:px-10 md:px-12"
       >
         <div className="min-w-0">
-          <p className="mb-2 font-mono text-[10px] tracking-widest text-brand uppercase">
-            {copy.eyebrow}
-          </p>
+          <Eyebrow className="mb-2">{copy.eyebrow}</Eyebrow>
           <h2
             id={headingId}
             className="text-xl font-medium tracking-tight text-foreground"
@@ -126,16 +124,16 @@ export function SkillExampleFrame({
             </ControlButton>
           )}
         </div>
-      </Band>
+      </Section>
 
       {!Before ? (
-        <Band as="div">
+        <Section as="div">
           <figure className="relative h-[28rem] overflow-hidden">
             <After tick={tick} zoomed={zoomed} />
           </figure>
-        </Band>
+        </Section>
       ) : (
-        <Band as="div" innerClassName="grid grid-cols-1 md:grid-cols-2">
+        <Section as="div" innerClassName="grid grid-cols-1 md:grid-cols-2">
           {[
             {
               key: "before",
@@ -156,7 +154,7 @@ export function SkillExampleFrame({
             >
               <figcaption
                 className={cn(
-                  "flex h-10 items-center gap-2 border-b border-border/60 px-4 font-mono text-[10px] tracking-widest uppercase sm:px-5",
+                  "flex h-10 items-center gap-2 border-b border-border/60 px-4 font-mono text-10 tracking-widest uppercase sm:px-5",
                   good ? "text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -166,7 +164,7 @@ export function SkillExampleFrame({
                     "size-1.5 rounded-full",
                     good
                       ? "bg-brand ring-3 ring-brand/20"
-                      : "bg-neutral-400 dark:bg-neutral-500",
+                      : "bg-muted-foreground/60",
                   )}
                 />
                 {label}
@@ -176,10 +174,10 @@ export function SkillExampleFrame({
               </div>
             </figure>
           ))}
-        </Band>
+        </Section>
       )}
 
-      <Band as="div">
+      <Section as="div">
         <ul className="grid grid-cols-1 gap-x-8 gap-y-3 px-6 py-6 sm:grid-cols-2 sm:px-10 md:px-12">
           {example.rules.map((rule) => (
             <li
@@ -191,7 +189,7 @@ export function SkillExampleFrame({
             </li>
           ))}
         </ul>
-      </Band>
+      </Section>
     </div>
   );
 }

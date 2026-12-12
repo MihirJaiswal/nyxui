@@ -75,7 +75,7 @@ export function TocLinks() {
         href={issueUrl("[Bug] ", BUG_REPORT_TEMPLATE)}
         target="_blank"
         rel="noopener noreferrer"
-        className="block text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
+        className="block text-13 leading-5 text-muted-foreground transition-colors hover:text-foreground"
       >
         {t.reportIssue}
       </a>
@@ -83,7 +83,7 @@ export function TocLinks() {
         href={issueUrl("[Component Request] ", COMPONENT_REQUEST_TEMPLATE)}
         target="_blank"
         rel="noopener noreferrer"
-        className="block text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground"
+        className="block text-13 leading-5 text-muted-foreground transition-colors hover:text-foreground"
       >
         {t.requestComponent}
       </a>
@@ -156,7 +156,7 @@ export function DocToc({ headings }: { headings: TocHeading[] }) {
               <a
                 href={`#${h.slug}`}
                 className={cn(
-                  "block text-[13px] leading-5 text-muted-foreground transition-colors hover:text-foreground",
+                  "block text-13 leading-5 text-muted-foreground transition-colors hover:text-foreground",
                   h.depth === 3 && "pl-3",
                 )}
               >

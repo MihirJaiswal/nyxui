@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_TILE_GRADIENT } from "@/lib/brand";
 
 /**
  * Homepage Open Graph image.
@@ -49,7 +50,7 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #e86f32 0%, #c73e1d 100%)",
+              background: BRAND_TILE_GRADIENT,
               fontSize: 28,
               fontWeight: 800,
               letterSpacing: "-0.02em",

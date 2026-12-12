@@ -42,7 +42,7 @@ export function HarmoniesSection({
                       className="flex w-full flex-col items-start justify-end p-2 transition-opacity hover:opacity-90 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand motion-reduce:transition-none"
                       style={{ backgroundColor: hex, color: ink }}
                     >
-                      <span className="truncate font-mono text-[10px] opacity-90">
+                      <span className="truncate font-mono text-10 opacity-90">
                         {isBase ? "●" : null} {hex.slice(1)}
                       </span>
                     </button>

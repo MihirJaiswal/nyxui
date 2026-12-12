@@ -34,13 +34,10 @@ export function VisionSection({
         {VISION_IDS.map((id) => {
           const blur = id === "blurred";
           return (
-            <li
-              key={id}
-              className="flex flex-col gap-2 rounded-xl bg-muted/60 p-3 dark:bg-neutral-800/40"
-            >
+            <li key={id} className="flex flex-col gap-2 rounded-xl bg-well p-3">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-xs font-medium text-foreground">{t[id]}</h3>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-11 text-muted-foreground">
                   {t[`${id}Hint`]}
                 </span>
               </div>

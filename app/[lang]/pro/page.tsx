@@ -8,11 +8,7 @@ import {
   PricingPlans,
   SignInStrip,
 } from "@/components/components/pro/pricing-plans";
-import {
-  CELL,
-  Eyebrow,
-  ProSection,
-} from "@/components/components/pro/pro-section";
+import { CELL, Eyebrow, Section } from "@/components/global/Section";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { ProCtaMockup } from "@/components/components/pro/pro-cta-mockup";
 import { getT, setRequestLocale } from "@/lib/i18n/server";
@@ -68,8 +64,8 @@ export default async function ProPage({
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {/* Hero */}
-      <ProSection>
-        <div className={cn(CELL, "relative overflow-x-clip sm:py-20")}>
+      <Section>
+        <div className={cn(CELL, "relative sm:py-20")}>
           <LandingBackdrop />
           <div className="relative">
             <Eyebrow>{copy.hero.eyebrow}</Eyebrow>
@@ -85,7 +81,7 @@ export default async function ProPage({
             <p className="mt-6 text-muted-foreground">{copy.hero.intro}</p>
           </div>
         </div>
-      </ProSection>
+      </Section>
 
       {/* Pricing */}
       <PricingPlans
@@ -96,7 +92,7 @@ export default async function ProPage({
       <SignInStrip />
 
       {/* FAQ */}
-      <ProSection>
+      <Section>
         <div className={cn(CELL, "pb-0 sm:pb-0")}>
           <Eyebrow>{copy.faq.eyebrow}</Eyebrow>
         </div>
@@ -113,10 +109,10 @@ export default async function ProPage({
             </div>
           ))}
         </dl>
-      </ProSection>
+      </Section>
 
       {/* Contact strip */}
-      <ProSection>
+      <Section>
         <div className="px-6 py-6 sm:px-10 md:px-12">
           <p className="text-sm text-muted-foreground">
             {copy.contact}{" "}
@@ -128,10 +124,10 @@ export default async function ProPage({
             </a>
           </p>
         </div>
-      </ProSection>
+      </Section>
 
       {/* Closing CTA */}
-      <ProSection bordered={false}>
+      <Section ruled={false}>
         <div className="relative overflow-x-clip lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className={cn(CELL, "flex flex-col items-start sm:py-16")}>
             <h2 className="max-w-3xl text-3xl leading-[1.05] font-medium tracking-tight sm:text-5xl">
@@ -154,7 +150,7 @@ export default async function ProPage({
             <ProCtaMockup />
           </div>
         </div>
-      </ProSection>
+      </Section>
     </div>
   );
 }

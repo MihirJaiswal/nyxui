@@ -19,6 +19,7 @@ import {
   ColorField,
   ControlPanel,
   ControlSection,
+  ControlSelect,
   ControlSlider,
   ControlSwitch,
   Field,
@@ -26,6 +27,7 @@ import {
   makeId,
   PreviewStage,
   Segmented,
+  TextArea,
   TextField,
   ToolButton,
   ToolSection,
@@ -33,13 +35,6 @@ import {
   useLocalStorage,
   type StageTone,
 } from "@/components/tools/shared";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { format } from "@/lib/i18n/messages";
 import { Canvas } from "./canvas";
 import { buildShape, cssCode, reactCode, svgCode } from "./codegen";
@@ -67,7 +62,6 @@ import {
   ORDERS,
   REPEATS,
   type AnimSettings,
-  type EasingId,
   type Mode,
   type StrokeStyle,
 } from "./settings";
@@ -91,9 +85,6 @@ const plain = (s: Stroke): Stroke => ({
   segs: s.segs,
   closed: s.closed,
 });
-
-const isEasing = (v: string): v is EasingId =>
-  (EASING_IDS as readonly string[]).includes(v);
 
 const isTyping = (el: EventTarget | null): boolean =>
   el instanceof HTMLElement &&
@@ -338,7 +329,7 @@ export default function SvgLineDraw(): React.ReactElement {
           onChange={setMode}
           options={modeOptions}
           fit
-          className="bg-background/80 backdrop-blur dark:bg-neutral-900/80"
+          className="bg-overlay backdrop-blur"
         />
       }
     >
@@ -539,27 +530,15 @@ export default function SvgLineDraw(): React.ReactElement {
           format={(v) => `${v.toFixed(1)}s`}
         />
         <Field label={tt.animation.easing}>
-          <Select
+          <ControlSelect
+            label={tt.animation.easing}
             value={anim.easing}
-            onValueChange={(v) => {
-              if (isEasing(v)) patchAnim({ easing: v });
-            }}
-          >
-            <SelectTrigger
-              size="sm"
-              aria-label={tt.animation.easing}
-              className="w-full border-0 bg-muted text-xs focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/70"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {EASING_IDS.map((id) => (
-                <SelectItem key={id} value={id} className="text-xs">
-                  {tt.animation.easings[id]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            onChange={(easing) => patchAnim({ easing })}
+            options={EASING_IDS.map((id) => ({
+              value: id,
+              label: tt.animation.easings[id],
+            }))}
+          />
         </Field>
         <Field label={tt.animation.repeat}>
           <Segmented
@@ -627,19 +606,18 @@ export default function SvgLineDraw(): React.ReactElement {
             >
               {tt.paste.d}
             </label>
-            <textarea
+            <TextArea
               id={`${pasteId}-d`}
               value={pasteD}
-              onChange={(e) => {
-                setPasteD(e.target.value);
+              mono
+              onChange={(v) => {
+                setPasteD(v);
                 setPasteError(null);
               }}
               placeholder={tt.paste.dPlaceholder}
-              spellCheck={false}
-              rows={3}
               aria-invalid={pasteError ? true : undefined}
               aria-describedby={pasteError ? `${pasteId}-err` : undefined}
-              className="min-h-20 w-full resize-y rounded-lg bg-muted px-2.5 py-2 font-mono text-xs text-foreground outline-none ring-brand placeholder:text-muted-foreground/70 focus-visible:ring-2 dark:bg-neutral-800/70"
+              className="min-h-20"
             />
           </div>
           <div className="flex flex-col gap-2">

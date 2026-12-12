@@ -204,7 +204,7 @@ export function ImagePicker({
 
       {hasImage ? (
         <>
-          <div className="flex justify-center rounded-lg bg-muted dark:bg-neutral-800/50">
+          <div className="flex justify-center rounded-lg bg-well">
             <div className="relative max-w-full">
               <canvas
                 ref={canvasRef}
@@ -254,14 +254,14 @@ export function ImagePicker({
                     height={LOUPE_SIZE}
                     className="size-20 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
                   />
-                  <span className="rounded bg-neutral-950/80 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                  <span className="rounded bg-neutral-950/80 px-1.5 py-0.5 font-mono text-10 text-white">
                     {cursor.hex}
                   </span>
                 </div>
               ) : null}
             </div>
           </div>
-          <p className="text-[11px] text-muted-foreground">{t.hint}</p>
+          <p className="text-11 text-muted-foreground">{t.hint}</p>
           {palette.length ? (
             <div className="flex flex-col gap-1.5">
               <span className="text-xs text-muted-foreground">
@@ -282,7 +282,7 @@ export function ImagePicker({
           ) : null}
         </>
       ) : (
-        <p className="text-[11px] text-muted-foreground">{t.privacy}</p>
+        <p className="text-11 text-muted-foreground">{t.privacy}</p>
       )}
     </div>
   );

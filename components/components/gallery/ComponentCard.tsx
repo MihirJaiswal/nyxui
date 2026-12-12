@@ -3,6 +3,7 @@ import Link from "@/components/i18n/link";
 import { cn } from "@/lib/utils";
 import { ProBadge } from "./ProBadge";
 import { PRO_URL } from "@/registry/Data";
+import { SURFACE } from "@/components/global/surface";
 
 interface ComponentCardProps {
   slug: string;
@@ -44,7 +45,7 @@ export const ComponentCard = ({
             <div className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-muted px-2 py-0.5">
               {isPro && <ProBadge />}
               {typeof count === "number" && (
-                <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
+                <span className="text-10 font-semibold tabular-nums text-muted-foreground">
                   {count}
                 </span>
               )}
@@ -55,14 +56,10 @@ export const ComponentCard = ({
 
       {/* Preview Area */}
       <div
-        className="
-    inset-ring-shadow relative w-full flex-1 min-h-60 sm:min-h-70 xl:min-h-80
-    overflow-hidden rounded-2xl border border-background bg-background
-    after:pointer-events-none
-    after:absolute after:inset-0 after:z-10
-    after:rounded-2xl
-    after:shadow-[inset_0_0_0.1px_var(--preview-inset),inset_0_1px_1px_var(--preview-inset)]
-  "
+        className={cn(
+          SURFACE.frame,
+          "w-full flex-1 min-h-60 sm:min-h-70 xl:min-h-80",
+        )}
       >
         {imageSrc ? (
           <div className="relative w-full h-full bg-background isolate overflow-hidden">
@@ -94,16 +91,7 @@ export const ComponentCard = ({
   );
 
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group relative flex h-full cursor-pointer flex-col overflow-hidden",
-        "rounded-[20px] border border-muted bg-card dark:bg-border/30 p-3",
-        "shadow-glass transition-colors duration-200",
-        "hover:bg-card/80 hover:shadow-glass-lg",
-        className,
-      )}
-    >
+    <Link href={href} className={cn(SURFACE.cardLink, className)}>
       {cardBody}
     </Link>
   );

@@ -5,6 +5,7 @@ import { ChevronRight, File, Folder } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/components/code-block/copy-button";
 import { useT } from "@/components/i18n/I18nProvider";
+import { SURFACE } from "@/components/global/surface";
 
 export interface FileCodeViewerFile {
   /** Raw source (used for copy). */
@@ -96,7 +97,7 @@ function FileIcon({ name }: { name: string }) {
     return (
       <span
         aria-hidden="true"
-        className="flex size-4 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-amber-500"
+        className="flex size-4 shrink-0 items-center justify-center text-10 font-bold leading-none text-amber-500"
       >
         {"{}"}
       </span>
@@ -268,14 +269,15 @@ export function FileCodeViewer({
   return (
     <div
       className={cn(
-        "flex w-full max-w-full flex-col overflow-hidden rounded-xl border border-border bg-background sm:flex-row sm:items-stretch",
+        "flex w-full max-w-full flex-col overflow-hidden sm:flex-row sm:items-stretch",
+        SURFACE.block,
         className,
       )}
     >
       {/* file tree rail */}
       {showTree && (
-        <div className="flex min-h-full w-full shrink-0 flex-col border-b border-border bg-muted/40 sm:w-64 sm:self-stretch sm:border-r sm:border-b-0">
-          <div className="flex h-12 shrink-0 items-center border-b border-border px-4 text-sm font-medium text-muted-foreground">
+        <div className="flex min-h-full w-full shrink-0 flex-col border-b border-border/60 bg-well sm:w-64 sm:self-stretch sm:border-r sm:border-b-0">
+          <div className="flex h-12 shrink-0 items-center border-b border-border/60 px-4 text-sm font-medium text-muted-foreground">
             {t.docs.code.files}
           </div>
           <div className="flex flex-1 flex-col overflow-y-auto py-1">
@@ -294,11 +296,9 @@ export function FileCodeViewer({
         data-rehype-pretty-code-figure
         className="relative m-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-none border-none"
       >
-        <figcaption className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4 py-2 text-sm text-foreground">
+        <figcaption className="flex h-12 shrink-0 items-center gap-2 border-b border-border/60 px-4 py-2 text-sm text-foreground">
           <FileIcon name={activeFile.name ?? activeFile.path} />
-          <span className="truncate font-mono text-[13px]">
-            {activeFile.path}
-          </span>
+          <span className="truncate font-mono text-13">{activeFile.path}</span>
           <CopyButton
             value={activeFile.code}
             src={activeFile.path}
@@ -310,7 +310,7 @@ export function FileCodeViewer({
           />
         </figcaption>
         <div
-          className="h-162.5 min-w-0 overflow-y-auto scrollbar-no px-4 py-3.5 [&_pre]:!m-0 [&_pre]:!rounded-none [&_pre]:!bg-transparent [&_pre]:text-[13px] [&_pre]:leading-6 [&_pre]:whitespace-pre-wrap [&_pre]:break-words"
+          className="h-162.5 min-w-0 overflow-y-auto scrollbar-no px-4 py-3.5 [&_pre]:!m-0 [&_pre]:!rounded-none [&_pre]:!bg-transparent [&_pre]:text-13 [&_pre]:leading-6 [&_pre]:whitespace-pre-wrap [&_pre]:break-words"
           dangerouslySetInnerHTML={{ __html: activeFile.html }}
         />
       </figure>

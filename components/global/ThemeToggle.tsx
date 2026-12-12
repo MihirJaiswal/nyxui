@@ -28,8 +28,8 @@ export const ModeToggle = React.forwardRef<
         disabled
         {...props}
       >
-        <SunIcon className="size-4 text-neutral-800 dark:hidden dark:text-neutral-200" />
-        <MoonIcon className="hidden size-4 text-neutral-800 dark:block dark:text-neutral-200" />
+        <SunIcon className="size-4 text-foreground dark:hidden" />
+        <MoonIcon className="hidden size-4 text-foreground dark:block" />
       </Button>
     );
   }
@@ -48,8 +48,8 @@ export const ModeToggle = React.forwardRef<
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       {...props}
     >
-      <SunIcon className="size-4 text-neutral-800 dark:hidden dark:text-neutral-200 transition-all duration-150" />
-      <MoonIcon className="hidden size-4 text-neutral-800 dark:block dark:text-neutral-200 transition-all duration-150" />
+      <SunIcon className="size-4 text-foreground dark:hidden transition-all duration-150" />
+      <MoonIcon className="hidden size-4 text-foreground dark:block transition-all duration-150" />
     </Button>
   );
 });

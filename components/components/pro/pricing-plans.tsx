@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n/messages";
-import { CELL, Eyebrow, ProSection } from "./pro-section";
+import { CELL, Eyebrow, Section } from "@/components/global/Section";
 import { Gap } from "@/components/i18n/Gap";
 
 /**
@@ -34,7 +34,7 @@ export function SignInStrip() {
   };
 
   return (
-    <ProSection>
+    <Section>
       <p className="px-6 py-6 text-sm text-muted-foreground sm:px-10 md:px-12">
         {t.pro.signIn.prompt}{" "}
         <button
@@ -46,7 +46,7 @@ export function SignInStrip() {
           {signingIn ? t.pro.signIn.signingIn : t.pro.signIn.button}
         </button>
       </p>
-    </ProSection>
+    </Section>
   );
 }
 
@@ -98,7 +98,7 @@ export function PricingPlans({
 
   if (entitled) {
     return (
-      <ProSection>
+      <Section>
         <div className={cn(CELL, "flex flex-col items-start")}>
           <Eyebrow>{copy.entitled.eyebrow}</Eyebrow>
           <h2 className="mt-5 max-w-2xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl">
@@ -138,7 +138,7 @@ export function PricingPlans({
             </a>
           </div>
         </div>
-      </ProSection>
+      </Section>
     );
   }
 
@@ -186,7 +186,7 @@ export function PricingPlans({
   ];
 
   return (
-    <ProSection>
+    <Section>
       <div className={cn(CELL, "pb-6 sm:pb-8")}>
         <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h2 className="mt-5 max-w-md text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl">
@@ -208,12 +208,12 @@ export function PricingPlans({
               )}
             >
               {tier.featured && (
-                <span className="absolute -top-2.5 left-6 rounded-full bg-brand px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-brand-foreground uppercase">
+                <span className="absolute -top-2.5 left-6 rounded-full bg-brand px-2.5 py-0.5 font-mono text-10 font-semibold tracking-widest text-brand-foreground uppercase">
                   {copy.bestValue}
                 </span>
               )}
               {isPaid && tier.offLabel && (
-                <span className="absolute top-0 right-0 rounded-tr-2xl rounded-bl-2xl border-b border-l border-border/60 bg-muted/60 px-3 py-1.5 font-mono text-[10px] font-medium tracking-wide text-brand">
+                <span className="absolute top-0 right-0 rounded-tr-2xl rounded-bl-2xl border-b border-l border-border/60 bg-muted/60 px-3 py-1.5 font-mono text-10 font-medium tracking-wide text-brand">
                   {tier.offLabel}
                 </span>
               )}
@@ -273,7 +273,7 @@ export function PricingPlans({
                 )}
               </div>
 
-              <p className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted-foreground/80 pb-6 sm:pb-8">
+              <p className="mt-4 text-center font-mono text-11 leading-relaxed text-muted-foreground/80 pb-6 sm:pb-8">
                 {isPaid ? (
                   user ? (
                     <>
@@ -291,7 +291,7 @@ export function PricingPlans({
           );
         })}
       </div>
-    </ProSection>
+    </Section>
   );
 }
 

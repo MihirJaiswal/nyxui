@@ -96,7 +96,7 @@ export function SkillInstall({
         <div
           role="tablist"
           aria-label={copy.scopeAriaLabel}
-          className="flex rounded-lg bg-foreground/5 p-0.5"
+          className="flex rounded-lg bg-control p-0.5"
         >
           {options.map((option) => {
             const selected = option.id === active?.id;
@@ -118,11 +118,11 @@ export function SkillInstall({
                 {selected && (
                   <motion.span
                     layoutId={pillId}
-                    className="absolute inset-0 rounded-md bg-foreground/10"
+                    className="absolute inset-0 rounded-md bg-control-thumb smooth-shadow-ring-xs"
                     transition={
                       reduce
                         ? { duration: 0 }
-                        : { type: "spring", stiffness: 500, damping: 36 }
+                        : { type: "spring", bounce: 0.15, duration: 0.35 }
                     }
                   />
                 )}
@@ -160,26 +160,22 @@ export function SkillInstall({
       </div>
 
       {active && (
-        <div className="flex h-11 items-stretch overflow-hidden rounded-lg bg-white smooth-shadow-ring-sm dark:bg-neutral-950">
+        <div className="flex h-11 items-stretch overflow-hidden rounded-lg bg-card smooth-shadow-ring-sm">
           <div className="flex min-w-0 flex-1 items-center overflow-x-auto px-3.5 [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] sm:[mask-image:none]">
             <code
               className={cn(
-                "font-mono text-[13px] whitespace-nowrap transition-opacity",
+                "font-mono text-13 whitespace-nowrap transition-opacity",
                 !ready && "opacity-60",
               )}
               title={format(copy.savesTo, { path: active.path })}
             >
-              <span className="select-none text-neutral-400 dark:text-neutral-600">
-                ${" "}
-              </span>
-              <span className="text-neutral-500 dark:text-neutral-500">
+              <span className="select-none text-muted-foreground/60">$ </span>
+              <span className="text-muted-foreground">
                 {active.parts.tool}
               </span>{" "}
-              <span className="text-neutral-900 dark:text-neutral-100">
-                {active.parts.url}
-              </span>
+              <span className="text-foreground">{active.parts.url}</span>
               {!free && (
-                <span className="text-neutral-400 dark:text-neutral-600">
+                <span className="text-muted-foreground/60">
                   ?t={ready ? "••••••" : "pro"}
                 </span>
               )}{" "}
@@ -192,7 +188,7 @@ export function SkillInstall({
               onClick={() => command.copy(fullCommand)}
               aria-label={copy.copyCommandAriaLabel}
               title={free ? copy.copyCommandTitle : copy.tokenExpiryTitle}
-              className="flex w-11 shrink-0 items-center justify-center border-l border-black/5 text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 focus-visible:bg-black/5 focus-visible:outline-none dark:border-white/5 dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-neutral-100 dark:focus-visible:bg-white/5"
+              className="flex w-11 shrink-0 items-center justify-center border-l border-border/60 text-muted-foreground transition-colors hover:bg-control hover:text-foreground focus-visible:bg-control focus-visible:outline-none"
             >
               {command.hasCopied ? (
                 <CheckIcon className="size-4 text-brand" />
@@ -206,7 +202,7 @@ export function SkillInstall({
               prefetch={false}
               aria-disabled={!locked}
               className={cn(
-                "flex shrink-0 items-center gap-1.5 border-l border-black/5 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-black/5 focus-visible:bg-black/5 focus-visible:outline-none dark:border-white/5 dark:hover:bg-white/5",
+                "flex shrink-0 items-center gap-1.5 border-l border-border/60 px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-control focus-visible:bg-control focus-visible:outline-none",
                 !locked && "pointer-events-none text-muted-foreground",
               )}
             >

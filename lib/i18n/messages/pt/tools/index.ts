@@ -56,6 +56,7 @@ export const tools: Messages["tools"] = {
   detail: {
     breadcrumb: "Ferramentas",
     moreTools: "Mais ferramentas",
+    allTools: "Todas as ferramentas",
     notFoundTitle: "Ferramenta não encontrada",
     howToHeading: "Como usar",
     featuresHeading: "O que você recebe",

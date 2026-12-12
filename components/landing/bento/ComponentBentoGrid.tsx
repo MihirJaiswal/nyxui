@@ -9,6 +9,7 @@ import {
   BentoComponentPreview,
 } from "./BentoComponentPreview";
 import { Gap } from "@/components/i18n/Gap";
+import { Section, Eyebrow } from "@/components/global/Section";
 
 interface BentoCellDefinition {
   className: string;
@@ -141,13 +142,13 @@ function BentoCell({
         ease: [0.22, 1, 0.36, 1],
       }}
       className={cn(
-        "relative isolate overflow-hidden rounded-3xl border border-border/70 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+        "relative isolate overflow-hidden rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="absolute inset-3 rounded-2xl border border-dashed border-border/45"
+        className="absolute inset-3 rounded-2xl border border-dashed border-border/60"
       />
       <BentoComponentPreview name={name} />
     </motion.div>
@@ -161,46 +162,44 @@ export function ComponentBentoGrid(): React.ReactElement {
   const activeLayout: BentoLayoutDefinition = BENTO_LAYOUTS[activeLayoutIndex];
 
   return (
-    <section
+    <Section
+      bleed
+      ruled={false}
       aria-label={t.landing.bento.ariaLabel}
-      className="relative left-1/2 w-screen -translate-x-1/2"
+      innerClassName="pt-12"
     >
-      <div className="relative mx-auto max-w-295 border-x border-border/60 pt-12">
-        <div className="grid border-b border-border/60 md:grid-cols-2">
-          <div className="px-6 sm:py-14 sm:px-10 md:px-12 md:py-18">
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-brand">
-              {t.landing.bento.eyebrow}
-            </p>
-            <h2 className="max-w-xl text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
-              {t.landing.bento.titleLine1}
-              <br />
-              {t.landing.bento.titleLine2}
-              <Gap />
-              <span className="font-caveat text-brand text-6xl">
-                {t.landing.bento.titleAccent}
-              </span>
-            </h2>
-          </div>
-
-          <div className="flex items-end px-6 py-10 sm:px-10 md:px-12 md:py-18">
-            <p className="max-w-lg text-base leading-7 text-muted-foreground">
-              {t.landing.bento.description}
-            </p>
-          </div>
+      <div className="grid border-b border-border/60 md:grid-cols-2">
+        <div className="px-6 sm:py-14 sm:px-10 md:px-12 md:py-18">
+          <Eyebrow className="mb-4">{t.landing.bento.eyebrow}</Eyebrow>
+          <h2 className="max-w-xl text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
+            {t.landing.bento.titleLine1}
+            <br />
+            {t.landing.bento.titleLine2}
+            <Gap />
+            <span className="font-caveat text-brand text-6xl">
+              {t.landing.bento.titleAccent}
+            </span>
+          </h2>
         </div>
 
-        <div className="grid grid-flow-row-dense grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 md:grid-cols-12 lg:auto-rows-52">
-          {activeLayout.cells.map((cell, index) => (
-            <BentoCell
-              key={`${activeLayout.name}-${cell.name}`}
-              className={cell.className}
-              index={index}
-              name={cell.name}
-              reduceMotion={Boolean(shouldReduceMotion)}
-            />
-          ))}
+        <div className="flex items-end px-6 py-10 sm:px-10 md:px-12 md:py-18">
+          <p className="max-w-lg text-base leading-7 text-muted-foreground">
+            {t.landing.bento.description}
+          </p>
         </div>
       </div>
-    </section>
+
+      <div className="grid grid-flow-row-dense grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-5 md:grid-cols-12 lg:auto-rows-52">
+        {activeLayout.cells.map((cell, index) => (
+          <BentoCell
+            key={`${activeLayout.name}-${cell.name}`}
+            className={cell.className}
+            index={index}
+            name={cell.name}
+            reduceMotion={Boolean(shouldReduceMotion)}
+          />
+        ))}
+      </div>
+    </Section>
   );
 }

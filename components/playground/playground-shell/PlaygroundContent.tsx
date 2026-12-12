@@ -115,7 +115,7 @@ export const PlaygroundContent = ({
   const mainPanelContent = selectedComponent ? (
     <div
       className="flex-1 flex flex-col w-full
-     mx-auto max-w-[120ch]"
+     mx-auto max-w-workspace"
     >
       <div className="flex-1 py-4 lg:py-4">
         <LivePreview
@@ -191,7 +191,7 @@ export const PlaygroundContent = ({
                 <div
                   className={cn(
                     SIDEBAR_OUTER_CLASSNAME,
-                    "w-65 shrink-0 xl:w-77.5",
+                    "w-80 shrink-0 xl:w-92",
                   )}
                 >
                   <div className={SIDEBAR_INNER_CLASSNAME}>

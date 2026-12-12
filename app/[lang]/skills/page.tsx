@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { MorphLink } from "@/components/ui/morph-link";
-import { Band } from "@/components/skills/Band";
+import { Section, Eyebrow } from "@/components/global/Section";
 import { SkillsGallery } from "@/components/skills/SkillsGallery";
 import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import { JsonLd } from "@/components/global/JsonLd";
@@ -132,12 +132,10 @@ export default async function SkillsPage({
       {schemas.map((schema, i) => (
         <JsonLd key={i} data={schema} />
       ))}
-      <Band as="header" innerClassName="overflow-x-clip">
+      <Section as="header">
         <LandingBackdrop />
         <div className="relative px-6 py-16 md:py-20 lg:px-12">
-          <p className="mb-5 font-mono text-[10px] uppercase tracking-widest text-brand">
-            {copy.hero.eyebrow}
-          </p>
+          <Eyebrow className="mb-5">{copy.hero.eyebrow}</Eyebrow>
           <h1 className="max-w-3xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl md:text-6xl">
             {copy.hero.titleLead}
             <Gap />
@@ -149,7 +147,7 @@ export default async function SkillsPage({
             {format(copy.hero.intro, { count: skills.length, freeCount })}
           </p>
         </div>
-      </Band>
+      </Section>
 
       <SkillsGallery
         categories={SKILL_CATEGORIES}
@@ -165,7 +163,7 @@ export default async function SkillsPage({
         }))}
       />
 
-      <Band innerClassName="px-6 py-12 sm:px-10 md:px-12">
+      <Section innerClassName="px-6 py-12 sm:px-10 md:px-12">
         <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground">
           {copy.howItWorks.heading}
         </h2>
@@ -185,9 +183,9 @@ export default async function SkillsPage({
             {copy.howItWorks.p2End}
           </p>
         </div>
-      </Band>
+      </Section>
 
-      <Band innerClassName="px-6 py-12 sm:px-10 md:px-12">
+      <Section innerClassName="px-6 py-12 sm:px-10 md:px-12">
         <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground">
           {copy.faqHeading}
         </h2>
@@ -195,9 +193,9 @@ export default async function SkillsPage({
           items={faq.map((f) => ({ q: f.question, a: f.answer }))}
           className="-mx-6 sm:-mx-10 md:-mx-12"
         />
-      </Band>
+      </Section>
 
-      <Band innerClassName="flex flex-col items-center justify-between gap-4 px-6 py-10 sm:px-10 md:flex-row md:px-12">
+      <Section innerClassName="flex flex-col items-center justify-between gap-4 px-6 py-10 sm:px-10 md:flex-row md:px-12">
         <p className="max-w-md text-sm text-muted-foreground">
           {copy.cta.text}
         </p>
@@ -207,7 +205,7 @@ export default async function SkillsPage({
             <ArrowUpRight className="inline size-4" />
           </div>
         </MorphLink>
-      </Band>
+      </Section>
     </main>
   );
 }

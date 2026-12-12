@@ -1,8 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
-import { Band } from "@/components/skills/Band";
 import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import type { Messages } from "@/lib/i18n/messages";
+import { SURFACE } from "@/components/global/surface";
+import { cn } from "@/lib/utils";
 
 type ToolSeo = Messages["tools"]["shadows"]["seo"];
 type DetailCopy = Messages["tools"]["detail"];
@@ -16,8 +17,8 @@ interface ToolGuideProps {
   related: readonly { slug: string; title: string }[];
 }
 
-const H2 =
-  "mb-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground";
+/** One heading style for every section of the guide. */
+const H2 = "mb-5 text-xl font-medium tracking-tight text-foreground";
 
 /**
  * The tool's FAQ, led by its explainer as the first question so the copy
@@ -31,8 +32,9 @@ export function toolFaq(seo: ToolSeo): { q: string; a: string }[] {
 }
 
 /**
- * Server-rendered guide under a tool: how to use it, what it outputs, a FAQ
- * (answers stay in the HTML) and related components.
+ * Server-rendered guide under a tool: how-to steps, then one accordion that
+ * opens with what the tool outputs and continues with the FAQ (answers stay
+ * in the HTML), then related components.
  * All of it is in the first paint, so it adds no layout shift.
  */
 export function ToolGuide({
@@ -42,62 +44,64 @@ export function ToolGuide({
 }: ToolGuideProps): React.ReactElement {
   return (
     <>
-      <Band innerClassName="grid gap-10 py-12 max-w-420 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-        <div>
-          <h2 className={H2}>{headings.howToHeading}</h2>
-          <ol className="flex flex-col gap-3">
-            {seo.howTo.map((step, i) => (
-              <li key={step} className="flex gap-3 text-sm leading-6">
-                <span
-                  aria-hidden
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[11px] text-muted-foreground dark:bg-neutral-800"
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-0.5 text-foreground/90">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h2 className={H2}>{headings.featuresHeading}</h2>
-          <ul className="grid gap-2.5 sm:grid-cols-2">
-            {seo.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-2.5 text-sm leading-6 text-foreground/90"
+      <section className="border-t border-border/60 px-4 py-12 sm:px-6">
+        <h2 className={H2}>{headings.howToHeading}</h2>
+        <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {seo.howTo.map((step, i) => (
+            <li
+              key={step}
+              className={cn(SURFACE.card, "relative flex flex-col gap-4 p-5")}
+            >
+              <span
+                aria-hidden
+                className="flex size-7 shrink-0 self-start items-center justify-center rounded-lg bg-brand/10 font-mono text-xs font-medium text-brand"
               >
-                <span
-                  aria-hidden
-                  className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand"
-                />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Band>
+                {i + 1}
+              </span>
+              <p className="text-sm leading-6 text-pretty text-foreground/90">
+                {step}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <Band innerClassName="overflow-x-clip py-12 max-w-420 px-4 sm:px-6">
-        <h2 className="mb-2 text-xl font-medium tracking-tight text-foreground">
-          {headings.faqHeading}
-        </h2>
+      <section className="overflow-x-clip border-t border-border/60 px-4 py-12 sm:px-6">
+        <h2 className={cn(H2, "mb-2")}>{headings.faqHeading}</h2>
         <LandingFaqAccordion
           keepMounted
-          items={toolFaq(seo).map((item) => ({ q: item.q, a: item.a }))}
-          className="-mx-4 sm:-mx-6"
+          items={[
+            {
+              q: headings.featuresHeading,
+              a: (
+                <ul className="grid gap-x-8 gap-y-2.5 pt-1 sm:grid-cols-2">
+                  {seo.features.map((feature) => (
+                    <li key={feature} className="flex gap-2.5">
+                      <span
+                        aria-hidden
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand"
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+            ...toolFaq(seo).map((item) => ({ q: item.q, a: item.a })),
+          ]}
+          className="-mx-6 sm:-mx-10 md:-mx-12"
         />
-      </Band>
+      </section>
 
       {related.length ? (
-        <Band innerClassName="py-12 max-w-420 px-4 sm:px-6">
+        <section className="border-t border-border/60 px-4 py-12 sm:px-6">
           <h2 className={H2}>{headings.relatedHeading}</h2>
           <ul className="flex flex-wrap gap-2">
             {related.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={`/components/${item.slug}`}
-                  className="group inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-1.5 text-sm text-foreground/90 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-900"
+                  className="group inline-flex items-center gap-1.5 rounded-lg bg-control px-3 py-1.5 text-sm text-foreground/90 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   {item.title}
                   <ArrowUpRight
@@ -108,7 +112,7 @@ export function ToolGuide({
               </li>
             ))}
           </ul>
-        </Band>
+        </section>
       ) : null}
     </>
   );

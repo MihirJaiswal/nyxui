@@ -13,7 +13,7 @@ export const PlaygroundEmptyState = () => {
   return (
     <div
       className="flex-1 flex flex-col overflow-hidden min-w-0 w-full
-     mx-auto max-w-[120ch]"
+     mx-auto max-w-workspace"
     >
       <div className="flex-1 py-4 overflow-auto">
         <div className="h-full flex">
@@ -31,11 +31,11 @@ export const PlaygroundLoading = () => {
   return (
     <div
       className="h-full flex flex-col bg-background w-full
-     mx-auto max-w-[120ch]"
+     mx-auto max-w-workspace"
     >
       {/* Desktop layout */}
       <div className="hidden w-full flex-1 lg:flex lg:flex-row">
-        <div className={cn(SIDEBAR_OUTER_CLASSNAME, "w-65 shrink-0 xl:w-77.5")}>
+        <div className={cn(SIDEBAR_OUTER_CLASSNAME, "w-80 shrink-0 xl:w-92")}>
           <div className={SIDEBAR_INNER_CLASSNAME}>
             <div className="flex-1 flex items-center justify-center p-6 lg:p-8">
               <div className="text-center">

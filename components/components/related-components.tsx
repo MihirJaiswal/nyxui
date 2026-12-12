@@ -23,7 +23,7 @@ export function RelatedComponents({ slug }: { slug: string }) {
 
   return (
     <aside className="mt-16 mx-auto max-w-[120ch] w-full">
-      <h2 className="mb-6 text-xl font-semibold text-foreground">
+      <h2 className="mb-6 text-xl font-medium text-foreground">
         {getT().docs.related.components}
       </h2>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -62,7 +62,7 @@ export function RelatedBlocks({ slug }: { slug: string }) {
 
   return (
     <aside className="mt-16 mx-auto max-w-[120ch] w-full">
-      <h2 className="mb-6 text-xl font-semibold text-foreground">
+      <h2 className="mb-6 text-xl font-medium text-foreground">
         {getT().docs.related.blocks}
       </h2>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">

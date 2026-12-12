@@ -37,12 +37,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Main column width for the playground and tools (max-w-workspace). */
+  --container-workspace: 120ch;
   --breakpoint-xs: 30rem;
-  --shadow-xs: var(--smooth-shadow-xs);
-  --shadow-sm: var(--smooth-shadow-sm);
-  --shadow-md: var(--smooth-shadow-md);
-  --shadow-lg: var(--smooth-shadow-lg);
-  --shadow-xl: var(--smooth-shadow-xl);
   --shadow-2xl: var(--smooth-shadow-2xl);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -72,6 +69,14 @@
   --color-brand: var(--brand);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+  /* Site surface ladder: panel > well > control > control-strong > control-thumb.
+     Use these instead of bg-muted + dark:bg-neutral-* overrides. */
+  --color-panel: var(--panel);
+  --color-overlay: var(--overlay);
+  --color-well: var(--well);
+  --color-control: var(--control);
+  --color-control-strong: var(--control-strong);
+  --color-control-thumb: var(--control-thumb);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
@@ -84,6 +89,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Every card on the site: tool panels, playground, galleries, previews. */
+  --radius-card: 1.25rem;
   --animate-grid: grid 15s linear infinite;
   --animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0) * 0.2s)
     infinite;
@@ -103,6 +110,9 @@
 :root {
   --radius: 0.625rem;
   --content-h: calc(100vh - 9rem);
+  /* Tool preview stage (and the controls beside it) on lg+: fills the
+     screen under the page title, between 32rem and 52rem. */
+  --tool-stage-h: clamp(32rem, calc(100svh - 17.5rem), 52rem);
   /* Subtle light-mode elevation scale */
   --elevation-xs: 0 1px 1px 0 rgb(0 0 0 / 0.03);
   --elevation-sm:
@@ -131,6 +141,12 @@
   --secondary: oklch(0.962 0.002 55);
   --secondary-foreground: oklch(0.25 0.008 55);
   --muted: oklch(0.962 0.002 55);
+  --panel: oklch(0.985 0.002 55);
+  --overlay: oklch(0.985 0.002 55 / 82%);
+  --well: oklch(0.962 0.002 55 / 55%);
+  --control: oklch(0.955 0.003 55);
+  --control-strong: oklch(0.93 0.004 55);
+  --control-thumb: oklch(1 0 0);
   --muted-foreground: oklch(0.5 0.008 55);
   --accent: oklch(0.955 0.003 55);
   --accent-foreground: oklch(0.25 0.008 55);
@@ -185,6 +201,13 @@
   --secondary: oklch(0.18 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.155 0 0);
+  /* Solid (the old 60% card over the page), so backdrops never show through. */
+  --panel: oklch(0.181 0 0);
+  --overlay: oklch(0.205 0 0 / 82%);
+  --well: oklch(0.269 0 0 / 40%);
+  --control: oklch(0.269 0 0 / 70%);
+  --control-strong: oklch(0.269 0 0);
+  --control-thumb: oklch(0.371 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.21 0 0);
   --accent-foreground: oklch(0.985 0 0);
@@ -1145,7 +1168,7 @@ html::-webkit-scrollbar {
   display: inline-block !important;
   width: 2em !important;
   margin-right: 1em !important;
-  color: hsl(var(--muted-foreground)) !important;
+  color: var(--muted-foreground) !important;
   text-align: right !important;
   user-select: none !important;
 }
@@ -1223,7 +1246,13 @@ html::-webkit-scrollbar {
 /* ------------------------------------------------------------------ */
 
 @theme {
+  /* Small mono labels and eyebrows: use text-10 / text-11, not text-[10px]. */
   --text-10: 10px;
+  --text-11: 11px;
+  /* Code, table of contents, compact nav. */
+  --text-13: 13px;
+  /* Long-form skill prose. */
+  --text-15: 15px;
   --tracking-snugger: -0.02em;
 }
 

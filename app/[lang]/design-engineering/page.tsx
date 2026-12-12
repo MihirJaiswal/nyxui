@@ -8,6 +8,7 @@ import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { getT, setRequestLocale } from "@/lib/i18n/server";
 import { withLanguages } from "@/lib/i18n/seo";
 import { Gap } from "@/components/i18n/Gap";
+import { Eyebrow } from "@/components/global/Section";
 
 function getBaseMetadata(): Metadata {
   const m = getT().docs.meta.designEngineering;
@@ -44,15 +45,13 @@ export default async function DesignEngineeringPage({
   const t = getT().docs.designEngineering;
   return (
     <main className="relative min-h-dvh w-full overflow-x-clip bg-background">
-      <div className="relative z-10 mx-auto max-w-295 border-border/60 bg-background lg:border-x">
+      <div className="relative z-10 mx-auto max-w-295 border-border/60 bg-background border-x">
         {/* Header */}
         <header className="relative border-b border-border/60">
-          <div className="relative overflow-x-clip">
+          <div className="relative">
             <LandingBackdrop />
             <div className="relative px-6 py-16 md:py-20 lg:px-12">
-              <p className="mb-5 font-mono text-[10px] uppercase tracking-widest text-brand">
-                {t.eyebrow}
-              </p>
+              <Eyebrow className="mb-5">{t.eyebrow}</Eyebrow>
               <h1
                 id="de-heading"
                 className="max-w-3xl text-4xl leading-tight font-medium tracking-tight text-foreground sm:text-5xl md:text-6xl"

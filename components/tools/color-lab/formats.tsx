@@ -35,9 +35,9 @@ export function FormatsSection({ base }: { base: Rgba }): React.ReactElement {
       {rows.map((row) => (
         <li
           key={row.id}
-          className="flex min-w-0 items-center gap-3 rounded-lg bg-muted/60 py-1.5 pl-3 pr-1.5 dark:bg-neutral-800/50"
+          className="flex min-w-0 items-center gap-3 rounded-lg bg-well py-1.5 pl-3 pr-1.5"
         >
-          <span className="w-12 shrink-0 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:w-auto sm:max-w-28 sm:truncate">
+          <span className="w-12 shrink-0 font-mono text-11 uppercase tracking-wider text-muted-foreground sm:w-auto sm:max-w-28 sm:truncate">
             {row.label}
           </span>
           <code className="ml-auto min-w-0 truncate font-mono text-xs text-foreground">

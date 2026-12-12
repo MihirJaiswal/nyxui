@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
-import { Band } from "@/components/skills/Band";
 import { useT } from "@/components/i18n/I18nProvider";
 import {
   TOOL_COPY_KEY,
@@ -14,6 +13,7 @@ import {
 } from "@/lib/tools";
 import { TOOL_ICONS } from "./tool-icons";
 import { cn } from "@/lib/utils";
+import { SURFACE } from "@/components/global/surface";
 
 interface ToolsGalleryProps {
   slugs: readonly ToolSlug[];
@@ -22,15 +22,15 @@ interface ToolsGalleryProps {
 /** Grid of tool cards, each with a small live illustration of the tool. */
 export function ToolsGallery({ slugs }: ToolsGalleryProps): React.ReactElement {
   return (
-    <Band innerClassName="px-6 py-10 sm:px-10 md:px-12">
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="border-t border-border/60 px-4 py-8 sm:px-6">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {slugs.map((slug, i) => (
           <li key={slug}>
             <ToolTile slug={slug} index={i} />
           </li>
         ))}
       </ul>
-    </Band>
+    </div>
   );
 }
 
@@ -71,9 +71,9 @@ export function ToolTile({
         onPointerLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-muted bg-card p-3 shadow-glass transition-colors duration-200 hover:bg-card/80 hover:shadow-glass-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-border/30"
+        className={SURFACE.cardLink}
       >
-        <div className="inset-ring-shadow relative aspect-16/10 overflow-hidden rounded-2xl border border-background bg-background after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-2xl after:shadow-[inset_0_0_0.1px_var(--preview-inset),inset_0_1px_1px_var(--preview-inset)]">
+        <div className={cn(SURFACE.frame, "aspect-16/10")}>
           <ToolArt slug={slug} active={hovered && !reduce} />
         </div>
         <div
@@ -89,7 +89,7 @@ export function ToolTile({
                 compact ? "text-sm" : "text-base",
               )}
             >
-              <span className="flex size-6 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover:text-brand dark:bg-neutral-800">
+              <span className="flex size-6 items-center justify-center rounded-md bg-control-strong text-muted-foreground transition-colors group-hover:text-brand">
                 <Icon aria-hidden className="size-3.5" />
               </span>
               {meta.title}
@@ -112,7 +112,7 @@ export function ToolTile({
               {TOOL_OUTPUTS[slug].map((out) => (
                 <li
                   key={out}
-                  className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground dark:bg-neutral-800/80"
+                  className="rounded-md bg-control px-1.5 py-0.5 font-mono text-10 text-muted-foreground"
                 >
                   {out}
                 </li>

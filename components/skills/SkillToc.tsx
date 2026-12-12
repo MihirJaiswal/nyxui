@@ -65,7 +65,7 @@ export function SkillToc({
                 href={`#${h.id}`}
                 aria-current={active ? "location" : undefined}
                 className={cn(
-                  "-ml-px block border-l py-1.5 pl-4 text-[13px] transition-colors",
+                  "-ml-px block border-l py-1.5 pl-4 text-13 transition-colors",
                   active
                     ? "border-brand text-foreground"
                     : "border-transparent text-muted-foreground hover:text-foreground",

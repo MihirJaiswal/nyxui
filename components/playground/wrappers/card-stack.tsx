@@ -41,7 +41,7 @@ export default function CardStackPlayground(props: Props) {
         onEmpty={() => window.setTimeout(() => setRound((r) => r + 1), 400)}
         renderCard={(card) => (
           <div className="flex h-full flex-col justify-between p-5">
-            <span className="font-mono text-[10px] tracking-widest text-muted-foreground">
+            <span className="font-mono text-10 tracking-widest text-muted-foreground">
               {card.tag}
             </span>
             <span className="text-2xl font-semibold tracking-tight text-foreground">

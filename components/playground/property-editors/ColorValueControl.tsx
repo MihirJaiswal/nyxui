@@ -1,10 +1,9 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
+import { ColorField } from "@/components/tools/shared";
 import { hexToRgbString } from "@/lib/colors";
 import type { ComponentProp } from "@/types/playground";
 import { getColorPickerValue } from "@/lib/playground-color-utils";
-import { useT } from "@/components/i18n/I18nProvider";
 
 interface ColorValueControlProps {
   label: string;
@@ -13,43 +12,29 @@ interface ColorValueControlProps {
   colorFormat?: ComponentProp["colorFormat"];
 }
 
+/**
+ * A playground colour prop on the shared ColorField. "rgb-triplet" props
+ * store bare "r, g, b" strings; they are shown and picked as hex, then
+ * written back as a triplet.
+ */
 export function ColorValueControl({
   label,
   value,
   onValueChange,
   colorFormat = "css",
-}: ColorValueControlProps) {
-  const t = useT();
-  const pickerValue = getColorPickerValue(value);
-
-  return (
-    <div className="flex items-center gap-2">
-      <input
-        type="color"
-        value={pickerValue}
-        onChange={(event) =>
-          onValueChange(
-            colorFormat === "rgb-triplet"
-              ? hexToRgbString(event.target.value)
-              : event.target.value,
-          )
+}: ColorValueControlProps): React.ReactElement {
+  if (colorFormat === "rgb-triplet") {
+    return (
+      <ColorField
+        label={label}
+        value={getColorPickerValue(value)}
+        onChange={(css) =>
+          onValueChange(hexToRgbString(getColorPickerValue(css)))
         }
-        aria-label={label || t.docs.playground.colorValue}
-        className="h-10 w-10 shrink-0 cursor-pointer rounded-md bg-transparent p-0.5"
       />
-      <div className="min-w-0 flex-1 space-y-1">
-        {label && (
-          <span className="block truncate text-[11px] text-muted-foreground">
-            {label}
-          </span>
-        )}
-        <Input
-          type="text"
-          value={value}
-          onChange={(event) => onValueChange(event.target.value)}
-          className="h-8 border-border/60 bg-background font-mono text-xs"
-        />
-      </div>
-    </div>
+    );
+  }
+  return (
+    <ColorField label={label} value={value} alpha onChange={onValueChange} />
   );
 }

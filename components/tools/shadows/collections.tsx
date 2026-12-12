@@ -18,7 +18,7 @@ import { ShadowTile } from "./shadow-tile";
 import type { SavedShadow } from "./types";
 
 const CARD =
-  "flex w-full flex-col gap-2 rounded-xl bg-muted/40 p-1.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-neutral-800/40 dark:hover:bg-neutral-800";
+  "flex w-full flex-col gap-2 rounded-xl bg-well p-1.5 text-left transition-colors hover:bg-control-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
 
 interface PresetGridProps {
   presets: readonly ShadowPreset[];
@@ -121,7 +121,7 @@ export function SavedList({
         </ToolButton>
       </form>
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center gap-1 rounded-xl bg-muted/40 px-4 py-8 text-center dark:bg-neutral-800/30">
+        <div className="flex flex-col items-center gap-1 rounded-xl bg-well px-4 py-8 text-center">
           <p className="text-sm text-foreground">{t.shared.empty}</p>
           <p className="text-xs text-muted-foreground">{t.shadows.emptyHint}</p>
         </div>
@@ -130,7 +130,7 @@ export function SavedList({
           {sorted.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-1.5 rounded-xl bg-muted/40 p-1.5 dark:bg-neutral-800/40"
+              className="flex flex-col gap-1.5 rounded-xl bg-well p-1.5"
             >
               <button
                 type="button"

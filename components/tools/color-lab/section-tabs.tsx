@@ -108,7 +108,7 @@ export function SectionTabs({
                     ? { duration: 0 }
                     : { type: "spring", bounce: 0.15, duration: 0.35 }
                 }
-                className="absolute inset-0 rounded-lg bg-muted dark:bg-neutral-800"
+                className="absolute inset-0 rounded-lg bg-control-strong"
               />
             ) : null}
             <Icon className="relative size-3.5" />

@@ -127,8 +127,8 @@ function BentoPreviewContent({
     <div className="absolute inset-4 flex items-center justify-center overflow-hidden rounded-2xl p-6">
       <GlitchButton
         glitchAlways
-        className="rounded-xl bg-zinc-900 px-6 py-4 text-lg sm:text-2xl md:text-3xl border"
-        bgClassName="bg-zinc-900"
+        className="rounded-xl bg-neutral-900 px-6 py-4 text-lg sm:text-2xl md:text-3xl border"
+        bgClassName="bg-neutral-900"
         textClassName="text-white"
       >
         {t.landing.bento.glitchButton}

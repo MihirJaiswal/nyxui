@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { JsonLd } from "@/components/global/JsonLd";
-import { Band } from "@/components/skills/Band";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { ToolGuide, toolFaq } from "@/components/tools/ToolGuide";
 import { ToolLoader } from "@/components/tools/ToolLoader";
 import { ToolTile } from "@/components/tools/ToolsGallery";
+import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
+import { CONTAINER } from "@/lib/layout";
 import { createBaseMetadata } from "@/lib/docs";
 import { createBreadcrumbSchema } from "@/lib/docs-schema";
 import { siteLinks } from "@/lib/links";
@@ -19,7 +20,7 @@ import {
   type ToolSlug,
   toolHref,
 } from "@/lib/tools";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, cn } from "@/lib/utils";
 import { getT, setRequestLocale } from "@/lib/i18n/server";
 import { getMessages } from "@/lib/i18n/messages";
 import { LOCALE_META } from "@/lib/i18n/config";
@@ -238,57 +239,65 @@ export default async function ToolPage({
       {schemas.map((schema, i) => (
         <JsonLd key={i} data={schema} />
       ))}
-      <Band innerClassName="overflow-x-clip max-w-420 px-4 sm:px-6">
-        <LandingBackdrop />
-        <header className="relative flex flex-col gap-3 pt-16 pb-8 md:pt-20">
-          <nav
-            aria-label={copy.detail.breadcrumb}
-            className="flex items-center gap-1.5 text-xs text-muted-foreground"
-          >
-            <Link
-              href={siteLinks.tools}
-              className="rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            >
-              {copy.detail.breadcrumb}
-            </Link>
-            <ChevronRight aria-hidden className="size-3" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-brand">
-              {meta.title}
-            </span>
-          </nav>
-          <div className="min-w-0">
-            <h1 className="text-3xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-4xl">
-              {meta.h1}
-            </h1>
-            <p className="mt-2 max-w-2xl text-base leading-7 text-pretty text-muted-foreground">
-              {meta.summary}
-            </p>
+      <div className={cn(CONTAINER.wide, "relative flex gap-4 lg:gap-8")}>
+        <ToolsSidebar current={slug} />
+
+        <div className="relative mx-auto w-full max-w-workspace min-w-0 flex-1 border-x border-border/60">
+          {/* Only behind the main column, not the sidebar. */}
+          <LandingBackdrop className="left-0 w-full translate-x-0" />
+          <div className="relative px-4 sm:px-6">
+            <header className="relative flex flex-col gap-3 pt-10 pb-6 md:pt-12">
+              <nav
+                aria-label={copy.detail.breadcrumb}
+                className="flex items-center gap-1.5 text-sm text-muted-foreground"
+              >
+                <Link
+                  href={siteLinks.tools}
+                  className="rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  {copy.detail.breadcrumb}
+                </Link>
+                <ChevronRight aria-hidden className="size-3.5 opacity-60" />
+                <span aria-current="page" className="text-foreground">
+                  {meta.title}
+                </span>
+              </nav>
+              <div className="min-w-0">
+                <h1 className="text-3xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-4xl">
+                  {meta.h1}
+                </h1>
+                <p className="mt-2 max-w-2xl text-base leading-7 text-pretty text-muted-foreground">
+                  {meta.summary}
+                </p>
+              </div>
+            </header>
+
+            <div className="relative pb-12">
+              <ToolLoader slug={slug} />
+            </div>
           </div>
-        </header>
 
-        <div className="relative pb-12">
-          <ToolLoader slug={slug} />
+          <ToolGuide
+            headings={copy.detail}
+            seo={seo}
+            related={TOOL_RELATED[slug]}
+          />
+
+          {/* Below lg the sidebar is hidden, so the other tools sit here. */}
+          <section className="border-t border-border/60 px-4 py-10 sm:px-6 lg:hidden">
+            <h2 className="mb-4 font-mono text-11 uppercase tracking-widest text-muted-foreground">
+              {copy.detail.moreTools}
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {others.map((other, i) => (
+                <li key={other}>
+                  <ToolTile slug={other} index={i} compact />
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </Band>
-
-      <ToolGuide
-        headings={copy.detail}
-        seo={seo}
-        related={TOOL_RELATED[slug]}
-      />
-
-      <Band innerClassName="py-10 max-w-420 px-4 sm:px-6">
-        <h2 className="mb-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-          {copy.detail.moreTools}
-        </h2>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
-          {others.map((other, i) => (
-            <li key={other}>
-              <ToolTile slug={other} index={i} compact />
-            </li>
-          ))}
-        </ul>
-      </Band>
+      </div>
     </main>
   );
 }

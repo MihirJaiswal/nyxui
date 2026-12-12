@@ -1,6 +1,7 @@
 import type { AnchorHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import { CustomLink } from "./CustomLink";
+import { SURFACE } from "@/components/global/surface";
 
 export const headings = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
@@ -121,7 +122,9 @@ export const text = {
 
 export const table = {
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 w-full max-w-full overflow-x-auto rounded-xl border border-border/70 bg-card text-card-foreground">
+    <div
+      className={cn("my-6 w-full max-w-full overflow-x-auto", SURFACE.block)}
+    >
       <table
         className={cn("min-w-full border-collapse text-sm", className)}
         {...props}
@@ -134,7 +137,7 @@ export const table = {
   }: React.HTMLAttributes<HTMLTableSectionElement>) => (
     <thead
       className={cn(
-        "border-b border-border/70 bg-muted/50 text-muted-foreground",
+        "border-b border-border/60 bg-well text-muted-foreground",
         className,
       )}
       {...props}
