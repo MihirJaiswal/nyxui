@@ -2,6 +2,7 @@ import type { ToolSlug } from "@/lib/tools";
 import BackgroundPatternsTool from "./background-patterns";
 import ClipPathTool from "./clip-paths";
 import ColorLab from "./color-lab";
+import GlassTool from "./glass";
 import MeshGradientTool from "./mesh-gradients";
 import ShadowGenerator from "./shadows";
 import SvgLineDraw from "./svg-line-draw";
@@ -23,6 +24,7 @@ const TOOLS: Record<ToolSlug, React.ComponentType> = {
   "clip-path-generator": ClipPathTool,
   "svg-line-drawing-animation": SvgLineDraw,
   "color-converter": ColorLab,
+  "glassmorphism-generator": GlassTool,
 };
 
 /** Renders the interactive tool for `slug`. */

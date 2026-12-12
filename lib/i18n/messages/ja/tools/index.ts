@@ -3,6 +3,7 @@ import type { Messages } from "../../index";
 import { backgroundPatterns } from "./background-patterns";
 import { clipPaths } from "./clip-paths";
 import { colorLab } from "./color-lab";
+import { glass } from "./glass";
 import { meshGradients } from "./mesh-gradients";
 import { shadows } from "./shadows";
 import { svgLineDraw } from "./svg-line-draw";
@@ -53,7 +54,6 @@ export const tools: Messages["tools"] = {
     },
   },
   detail: {
-    switchTool: "ツールを切り替え",
     breadcrumb: "ツール",
     moreTools: "その他のツール",
     notFoundTitle: "ツールが見つかりません",
@@ -119,4 +119,5 @@ export const tools: Messages["tools"] = {
   clipPaths,
   svgLineDraw,
   colorLab,
+  glass,
 };

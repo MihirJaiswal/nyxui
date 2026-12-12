@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
+import { Band } from "@/components/skills/Band";
 import { LandingFaqAccordion } from "@/components/landing/faq/LandingFaqAccordion";
 import type { Messages } from "@/lib/i18n/messages";
 
@@ -40,8 +41,8 @@ export function ToolGuide({
   related,
 }: ToolGuideProps): React.ReactElement {
   return (
-    <section className="border-t border-border/60">
-      <div className="mx-auto grid w-full max-w-420 border-border/60 2xl:border-x gap-10 px-3 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+    <>
+      <Band innerClassName="grid gap-10 py-12 max-w-420 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <h2 className={H2}>{headings.howToHeading}</h2>
           <ol className="flex flex-col gap-3">
@@ -75,21 +76,21 @@ export function ToolGuide({
             ))}
           </ul>
         </div>
-      </div>
+      </Band>
 
-      <div className="mx-auto w-full max-w-420 border-border/60 2xl:border-x px-3 pb-12 sm:px-6 overflow-x-clip">
+      <Band innerClassName="overflow-x-clip py-12 max-w-420 px-4 sm:px-6">
         <h2 className="mb-2 text-xl font-medium tracking-tight text-foreground">
           {headings.faqHeading}
         </h2>
         <LandingFaqAccordion
           keepMounted
           items={toolFaq(seo).map((item) => ({ q: item.q, a: item.a }))}
-          className="-mx-6 sm:-mx-10 md:-mx-12"
+          className="-mx-4 sm:-mx-6"
         />
-      </div>
+      </Band>
 
       {related.length ? (
-        <div className="mx-auto w-full max-w-420 border-border/60 2xl:border-x px-3 pb-12 sm:px-6">
+        <Band innerClassName="py-12 max-w-420 px-4 sm:px-6">
           <h2 className={H2}>{headings.relatedHeading}</h2>
           <ul className="flex flex-wrap gap-2">
             {related.map((item) => (
@@ -107,8 +108,8 @@ export function ToolGuide({
               </li>
             ))}
           </ul>
-        </div>
+        </Band>
       ) : null}
-    </section>
+    </>
   );
 }

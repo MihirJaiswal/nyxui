@@ -9,6 +9,7 @@ export const TOOL_SLUGS = [
   "clip-path-generator",
   "svg-line-drawing-animation",
   "color-converter",
+  "glassmorphism-generator",
 ] as const;
 
 export type ToolSlug = (typeof TOOL_SLUGS)[number];
@@ -29,6 +30,7 @@ export const TOOL_COPY_KEY = {
   "clip-path-generator": "clipPaths",
   "svg-line-drawing-animation": "svgLineDraw",
   "color-converter": "colorLab",
+  "glassmorphism-generator": "glass",
 } as const satisfies Record<ToolSlug, string>;
 
 export type ToolCopyKey = (typeof TOOL_COPY_KEY)[ToolSlug];
@@ -41,6 +43,7 @@ export const TOOL_OUTPUTS: Record<ToolSlug, readonly string[]> = {
   "clip-path-generator": ["CSS", "SVG", "Tailwind"],
   "svg-line-drawing-animation": ["React", "CSS", "SVG"],
   "color-converter": ["CSS", "Tailwind", "OKLCH"],
+  "glassmorphism-generator": ["HTML", "React", "Tailwind"],
 };
 
 /** Nyx UI components a tool's output pairs with (component slug + name). */
@@ -83,5 +86,11 @@ export const TOOL_RELATED: Record<
     { slug: "halo-ring", title: "Halo Ring" },
     { slug: "apple-glass-effect", title: "Apple Glass Effect" },
     { slug: "liquid-metal-button", title: "Liquid Metal Button" },
+  ],
+  "glassmorphism-generator": [
+    { slug: "apple-glass-effect", title: "Apple Glass Effect" },
+    { slug: "water-ripple-effect", title: "Water Ripple Effect" },
+    { slug: "glow-card", title: "Glow Card" },
+    { slug: "music-player", title: "Music Player" },
   ],
 };

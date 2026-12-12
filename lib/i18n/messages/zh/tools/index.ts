@@ -3,6 +3,7 @@ import type { Messages } from "../../index";
 import { backgroundPatterns } from "./background-patterns";
 import { clipPaths } from "./clip-paths";
 import { colorLab } from "./color-lab";
+import { glass } from "./glass";
 import { meshGradients } from "./mesh-gradients";
 import { shadows } from "./shadows";
 import { svgLineDraw } from "./svg-line-draw";
@@ -52,7 +53,6 @@ export const tools: Messages["tools"] = {
     },
   },
   detail: {
-    switchTool: "切换工具",
     breadcrumb: "工具",
     moreTools: "更多工具",
     notFoundTitle: "未找到工具",
@@ -116,4 +116,5 @@ export const tools: Messages["tools"] = {
   clipPaths,
   svgLineDraw,
   colorLab,
+  glass,
 };

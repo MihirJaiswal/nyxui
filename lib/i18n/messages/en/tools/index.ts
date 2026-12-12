@@ -2,6 +2,7 @@
 import { backgroundPatterns } from "./background-patterns";
 import { clipPaths } from "./clip-paths";
 import { colorLab } from "./color-lab";
+import { glass } from "./glass";
 import { meshGradients } from "./mesh-gradients";
 import { shadows } from "./shadows";
 import { svgLineDraw } from "./svg-line-draw";
@@ -55,7 +56,6 @@ export const tools = {
   },
   /** The /tools/[slug] page chrome. */
   detail: {
-    switchTool: "Switch tool",
     breadcrumb: "Tools",
     moreTools: "More tools",
     notFoundTitle: "Tool not found",
@@ -122,4 +122,5 @@ export const tools = {
   clipPaths,
   svgLineDraw,
   colorLab,
+  glass,
 };

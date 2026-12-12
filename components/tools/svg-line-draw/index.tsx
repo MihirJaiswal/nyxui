@@ -343,7 +343,7 @@ export default function SvgLineDraw(): React.ReactElement {
       }
     >
       <div className="flex flex-1 items-center">
-        <div className="w-full">
+        <div className="mx-auto w-full max-w-2xl">
           <Canvas
             mode={mode}
             strokes={strokes}

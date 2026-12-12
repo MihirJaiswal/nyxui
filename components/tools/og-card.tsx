@@ -224,5 +224,44 @@ export function ToolMotif({ slug }: { slug: ToolSlug }): React.ReactElement {
           ))}
         </div>
       );
+    case "glassmorphism-generator":
+      return (
+        <div
+          style={{
+            ...tile,
+            position: "relative",
+            backgroundColor: "#171717",
+          }}
+        >
+          <svg
+            width="360"
+            height="360"
+            viewBox="0 0 360 360"
+            style={{ position: "absolute", left: 0, top: 0 }}
+          >
+            {Array.from({ length: 14 }, (_, i) => (
+              <rect
+                key={i}
+                x={i * 36 - 180}
+                y="-40"
+                width="18"
+                height="520"
+                fill={i % 2 ? "#fff1e8" : BRAND}
+                transform="rotate(35 180 180)"
+              />
+            ))}
+          </svg>
+          <div
+            style={{
+              width: 240,
+              height: 160,
+              borderRadius: 40,
+              backgroundColor: "rgba(255,255,255,0.55)",
+              boxShadow:
+                "inset 0 2px 0 rgba(255,255,255,0.9), inset 0 0 0 2px rgba(255,255,255,0.45), 0 24px 50px rgba(0,0,0,0.35)",
+            }}
+          />
+        </div>
+      );
   }
 }

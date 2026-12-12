@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { JsonLd } from "@/components/global/JsonLd";
+import { Band } from "@/components/skills/Band";
 import { LandingBackdrop } from "@/components/landing/hero/LandingBackdrop";
 import { ToolGuide, toolFaq } from "@/components/tools/ToolGuide";
 import { ToolLoader } from "@/components/tools/ToolLoader";
-import { ToolSwitcher } from "@/components/tools/ToolSwitcher";
 import { ToolTile } from "@/components/tools/ToolsGallery";
 import { createBaseMetadata } from "@/lib/docs";
 import { createBreadcrumbSchema } from "@/lib/docs-schema";
@@ -95,6 +95,16 @@ const KEYWORDS: Record<ToolSlug, string[]> = {
     "color blindness simulator",
     "shadcn theme generator",
   ],
+  "glassmorphism-generator": [
+    "glassmorphism generator",
+    "liquid glass css",
+    "liquid glass generator",
+    "frosted glass css",
+    "glassmorphism css",
+    "backdrop-filter generator",
+    "svg displacement map",
+    "apple liquid glass web",
+  ],
 };
 
 /** Other names people search for each tool (WebApplication.alternateName). */
@@ -131,6 +141,11 @@ const ALTERNATE_NAMES: Record<ToolSlug, string[]> = {
     "Color Contrast Checker",
     "Color Palette Generator",
   ],
+  "glassmorphism-generator": [
+    "Liquid Glass Generator",
+    "Glassmorphism CSS Generator",
+    "Frosted Glass CSS Generator",
+  ],
 };
 
 const SUB_CATEGORY: Record<ToolSlug, string> = {
@@ -140,6 +155,7 @@ const SUB_CATEGORY: Record<ToolSlug, string> = {
   "clip-path-generator": "CSS generator",
   "svg-line-drawing-animation": "SVG animation generator",
   "color-converter": "Color tool",
+  "glassmorphism-generator": "CSS generator",
 };
 
 export async function generateMetadata({
@@ -222,39 +238,38 @@ export default async function ToolPage({
       {schemas.map((schema, i) => (
         <JsonLd key={i} data={schema} />
       ))}
-      <div className="relative mx-auto w-full max-w-420 border-border/60 2xl:border-x px-3 sm:px-6">
+      <Band innerClassName="overflow-x-clip max-w-420 px-4 sm:px-6">
         <LandingBackdrop />
-        <header className="relative flex flex-col gap-4 pt-6 pb-5 md:flex-row md:items-end md:justify-between">
-          <div className="min-w-0">
-            <nav
-              aria-label={copy.detail.breadcrumb}
-              className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground"
+        <header className="relative flex flex-col gap-3 pt-16 pb-8 md:pt-20">
+          <nav
+            aria-label={copy.detail.breadcrumb}
+            className="flex items-center gap-1.5 text-xs text-muted-foreground"
+          >
+            <Link
+              href={siteLinks.tools}
+              className="rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              <Link
-                href={siteLinks.tools}
-                className="rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              >
-                {copy.detail.breadcrumb}
-              </Link>
-              <ChevronRight aria-hidden className="size-3" />
-              <span className="font-mono text-[10px] uppercase tracking-widest text-brand">
-                {meta.title}
-              </span>
-            </nav>
-            <h1 className="text-2xl leading-tight font-medium tracking-tight text-foreground sm:text-3xl">
+              {copy.detail.breadcrumb}
+            </Link>
+            <ChevronRight aria-hidden className="size-3" />
+            <span className="font-mono text-[10px] uppercase tracking-widest text-brand">
+              {meta.title}
+            </span>
+          </nav>
+          <div className="min-w-0">
+            <h1 className="text-3xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-4xl">
               {meta.h1}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 max-w-2xl text-base leading-7 text-pretty text-muted-foreground">
               {meta.summary}
             </p>
           </div>
-          <ToolSwitcher active={slug} className="self-start md:self-auto" />
         </header>
 
         <div className="relative pb-12">
           <ToolLoader slug={slug} />
         </div>
-      </div>
+      </Band>
 
       <ToolGuide
         headings={copy.detail}
@@ -262,20 +277,18 @@ export default async function ToolPage({
         related={TOOL_RELATED[slug]}
       />
 
-      <section className="border-t border-border/60">
-        <div className="mx-auto w-full max-w-420 border-border/60 2xl:border-x px-3 py-10 sm:px-6">
-          <h2 className="mb-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            {copy.detail.moreTools}
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {others.map((other, i) => (
-              <li key={other}>
-                <ToolTile slug={other} index={i} compact />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Band innerClassName="py-10 max-w-420 px-4 sm:px-6">
+        <h2 className="mb-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          {copy.detail.moreTools}
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+          {others.map((other, i) => (
+            <li key={other}>
+              <ToolTile slug={other} index={i} compact />
+            </li>
+          ))}
+        </ul>
+      </Band>
     </main>
   );
 }

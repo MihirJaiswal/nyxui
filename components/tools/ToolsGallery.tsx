@@ -261,5 +261,18 @@ export function ToolArt({
           ))}
         </div>
       );
+    case "glassmorphism-generator":
+      return (
+        <div
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[repeating-linear-gradient(135deg,#ff6b3d_0_12px,#fff1e8_12px_24px,#171717_24px_36px)]"
+        >
+          <motion.div
+            animate={{ x: active ? 18 : -18, rotate: active ? 4 : -4 }}
+            transition={SPRING}
+            className="h-1/2 w-3/5 rounded-[28px] bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_0_0_1px_rgba(255,255,255,0.35),0_20px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md backdrop-saturate-150"
+          />
+        </div>
+      );
   }
 }

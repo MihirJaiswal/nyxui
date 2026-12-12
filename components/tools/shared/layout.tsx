@@ -19,10 +19,12 @@ interface ToolWorkspaceProps {
 }
 
 /**
- * The studio layout shared by every tool. From lg up: preview, code and the
- * extra rows stack in a wide left column while the control panel stays
- * pinned on the right. Below lg everything stacks in reading order:
- * preview, controls, code, extras.
+ * The studio layout shared by every tool. From lg up the preview and the
+ * control panel sit side by side at the same height: the preview sets it
+ * and the panel scrolls inside it, so every control is reachable without
+ * scrolling the preview away. Code and the extra rows run full width
+ * below. Below lg everything stacks in reading order: preview, controls,
+ * code, extras.
  */
 export function ToolWorkspace({
   preview,
@@ -34,19 +36,19 @@ export function ToolWorkspace({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_23rem] lg:grid-rows-[auto_auto_1fr] xl:grid-cols-[minmax(0,1fr)_25rem]",
+        "grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-[minmax(0,1fr)_25rem]",
         className,
       )}
     >
       <div className="min-w-0 lg:col-start-1 lg:row-start-1">{preview}</div>
-      <div className="min-w-0 lg:sticky lg:top-17 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-        {controls}
+      <div className="relative min-w-0 lg:col-start-2 lg:row-start-1">
+        <div className="lg:absolute lg:inset-0">{controls}</div>
       </div>
       {code ? (
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2">{code}</div>
+        <div className="min-w-0 lg:col-span-2 lg:row-start-2">{code}</div>
       ) : null}
       {children ? (
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-3">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2 lg:row-start-3">
           {children}
         </div>
       ) : null}
@@ -83,7 +85,7 @@ interface ControlPanelProps {
 
 /**
  * The right-hand panel: a title bar and a stack of sections. From lg up it
- * is as tall as the viewport allows and scrolls on its own.
+ * is exactly as tall as the preview and its sections scroll inside it.
  */
 export function ControlPanel({
   title,
@@ -93,10 +95,7 @@ export function ControlPanel({
 }: ControlPanelProps): React.ReactElement {
   return (
     <ToolCard
-      className={cn(
-        "flex flex-col overflow-hidden lg:max-h-[calc(100dvh-5.5rem)]",
-        className,
-      )}
+      className={cn("flex flex-col overflow-hidden lg:h-full", className)}
     >
       <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4">
         <h2 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
@@ -106,7 +105,7 @@ export function ControlPanel({
           <div className="-mr-1.5 flex items-center gap-0.5">{actions}</div>
         ) : null}
       </div>
-      <div className="flex min-h-0 flex-col divide-y divide-border/60 overflow-y-auto overscroll-contain scrollbar-no">
+      <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60 overflow-y-auto scrollbar-no">
         {children}
       </div>
     </ToolCard>
@@ -239,7 +238,7 @@ export function ControlSection({
   const [open, setOpen] = useState(defaultOpen);
   if (!title) {
     return (
-      <section className={cn("flex flex-col gap-3.5 p-4", className)}>
+      <section className={cn("flex flex-col gap-2.5 p-4", className)}>
         {actions ? (
           <div className="flex items-center justify-end gap-1">{actions}</div>
         ) : null}
@@ -259,7 +258,7 @@ export function ControlSection({
         variant="panel"
       />
       <Collapse open={open} id={id}>
-        <div className={cn("flex flex-col gap-3.5 pt-3 pb-1", className)}>
+        <div className={cn("flex flex-col gap-2.5 pt-3 pb-1", className)}>
           {children}
         </div>
       </Collapse>

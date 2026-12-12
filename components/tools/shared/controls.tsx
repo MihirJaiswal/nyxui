@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Slider } from "@/components/ui/slider";
+import * as SliderPrimitive from "@radix-ui/react-slider";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,12 @@ interface ControlSliderProps {
   className?: string;
 }
 
-/** Labelled slider with the current value on the right. */
+/**
+ * A one-row scrub field: the label sits on the left, the value on the
+ * right, and a soft fill shows where the value is in its range. Drag or
+ * click anywhere on it; arrow keys, Page Up/Down and Home/End work once
+ * the handle has focus.
+ */
 export function ControlSlider({
   label,
   value,
@@ -39,23 +44,35 @@ export function ControlSlider({
     ? format(value)
     : `${Number.isInteger(step) ? Math.round(value) : value.toFixed(2)}${unit}`;
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <label id={id} className="text-muted-foreground">
-          {label}
-        </label>
-        <span className="font-mono tabular-nums text-foreground">{shown}</span>
-      </div>
-      <Slider
-        thumbProps={{ "aria-labelledby": id, "aria-valuetext": shown }}
-        value={[value]}
-        min={min}
-        max={max}
-        step={step}
-        disabled={disabled}
-        onValueChange={(v) => onChange(v[0] ?? value)}
+    <SliderPrimitive.Root
+      value={[value]}
+      min={min}
+      max={max}
+      step={step}
+      disabled={disabled}
+      onValueChange={(v) => onChange(v[0] ?? value)}
+      className={cn(
+        "group/slider relative flex h-8 w-full min-w-0 cursor-ew-resize touch-none items-center select-none overflow-hidden rounded-lg bg-muted transition-colors hover:bg-muted/80 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:bg-neutral-800/70 dark:hover:bg-neutral-800",
+        className,
+      )}
+    >
+      <SliderPrimitive.Track className="absolute inset-0">
+        <SliderPrimitive.Range className="absolute inset-y-0 bg-foreground/12 transition-colors group-hover/slider:bg-foreground/16 group-has-focus-visible/slider:bg-brand/25 dark:bg-white/14 dark:group-hover/slider:bg-white/20" />
+      </SliderPrimitive.Track>
+      <SliderPrimitive.Thumb
+        aria-labelledby={id}
+        aria-valuetext={shown}
+        className="block h-4 w-0.5 rounded-full bg-foreground/60 transition-colors outline-none group-hover/slider:bg-foreground focus-visible:bg-brand focus-visible:ring-0"
       />
-    </div>
+      <span className="pointer-events-none absolute inset-0 flex items-center justify-between gap-2 px-2.5 text-xs">
+        <span id={id} className="truncate text-muted-foreground">
+          {label}
+        </span>
+        <span className="shrink-0 font-mono tabular-nums text-foreground">
+          {shown}
+        </span>
+      </span>
+    </SliderPrimitive.Root>
   );
 }
 

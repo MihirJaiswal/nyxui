@@ -302,11 +302,11 @@ export default function BackgroundPatternsTool(): React.ReactElement {
               </p>
             ) : null}
             <Field label={t.gradient.stops}>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 {state.gradient.stops.map((stop, i) => {
                   const n = i + 1;
                   return (
-                    <div key={stop.id} className="flex items-end gap-2">
+                    <div key={stop.id} className="flex items-center gap-2">
                       <ColorField
                         compact
                         alpha
