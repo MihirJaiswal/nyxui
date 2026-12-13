@@ -248,7 +248,7 @@ export default async function SkillPage({
       </Section>
 
       {/* FAQ: the questions people search, answered in plain text */}
-      <Section innerClassName="px-6 py-12 sm:px-10 md:px-12 md:py-16">
+      <Section innerClassName="px-6 pt-12 sm:px-10 md:px-12 md:pt-16">
         <h2 className="text-xl font-medium tracking-tight text-foreground">
           {format(copy.faqHeading, { title: skill.title })}
         </h2>
