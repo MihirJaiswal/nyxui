@@ -85,8 +85,10 @@ export function Canvas({
     const svg = svgRef.current;
     if (!svg) return;
     const update = (): void => {
-      const w = svg.getBoundingClientRect().width;
-      if (w > 0) setUnit(CANVAS.width / w);
+      // The viewBox is fitted into a stage of any shape, so read the
+      // actual scale rather than assuming the width is the limit.
+      const scale = svg.getScreenCTM()?.a ?? 0;
+      if (scale > 0) setUnit(1 / scale);
     };
     update();
     const ro = new ResizeObserver(update);
@@ -110,11 +112,14 @@ export function Canvas({
     const svg = svgRef.current;
     const ctm = svg?.getScreenCTM();
     if (!svg || !ctm) return { x: 0, y: 0 };
-    const p = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
-    return {
-      x: Math.min(CANVAS.width, Math.max(0, p.x)),
-      y: Math.min(CANVAS.height, Math.max(0, p.y)),
-    };
+    // Anywhere on the stage counts: the 800x500 viewBox sits centred in
+    // it, and the space around it is drawable too (export crops to the
+    // drawing's own bounds). Only clamp to the visible surface.
+    const r = svg.getBoundingClientRect();
+    const x = Math.min(r.right, Math.max(r.left, clientX));
+    const y = Math.min(r.bottom, Math.max(r.top, clientY));
+    const p = new DOMPoint(x, y).matrixTransform(ctm.inverse());
+    return { x: p.x, y: p.y };
   };
 
   // --- Draw ---------------------------------------------------------------
@@ -271,14 +276,14 @@ export function Canvas({
   }
 
   return (
-    <div className="relative">
+    <div className="absolute inset-0">
       <svg
         ref={svgRef}
         viewBox={`0 0 ${CANVAS.width} ${CANVAS.height}`}
         role={mode === "draw" ? "application" : "img"}
         aria-label={t.canvas.label}
         className={cn(
-          "block h-auto w-full select-none",
+          "block size-full select-none",
           mode !== "preview" && "touch-none",
           mode === "draw" && "cursor-crosshair",
         )}
@@ -614,10 +619,12 @@ function AnimatedPaths({
           <mask
             id={maskId}
             maskUnits="userSpaceOnUse"
-            x={0}
-            y={0}
-            width={CANVAS.width}
-            height={CANVAS.height}
+            // Strokes may sit outside the viewBox, so the mask covers
+            // well past it on every side.
+            x={-CANVAS.width}
+            y={-CANVAS.height}
+            width={CANVAS.width * 3}
+            height={CANVAS.height * 3}
           >
             {ds.map((d, i) =>
               drawn(d, i, {

@@ -333,22 +333,21 @@ export default function SvgLineDraw(): React.ReactElement {
         />
       }
     >
-      <div className="flex flex-1 items-center">
-        <div className="mx-auto w-full max-w-2xl">
-          <Canvas
-            mode={mode}
-            strokes={strokes}
-            style={style}
-            anim={previewAnim}
-            playKey={playKey}
-            animate={animate}
-            onDrawn={onDrawn}
-            onEditStart={onEditStart}
-            onEditUpdate={replace}
-            onEditEnd={end}
-            onEditOnce={onEditOnce}
-          />
-        </div>
+      {/* The drawing surface fills the stage, not just the 800x500 box. */}
+      <div className="relative min-h-80 flex-1">
+        <Canvas
+          mode={mode}
+          strokes={strokes}
+          style={style}
+          anim={previewAnim}
+          playKey={playKey}
+          animate={animate}
+          onDrawn={onDrawn}
+          onEditStart={onEditStart}
+          onEditUpdate={replace}
+          onEditEnd={end}
+          onEditOnce={onEditOnce}
+        />
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 pb-3">
         <div className="flex items-center gap-0.5">
