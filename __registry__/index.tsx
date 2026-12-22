@@ -39,12 +39,32 @@ function pickRegistryComponent(
 }
 
 export const Index: Record<string, RegistryEntry> = {
+  "motion-theme": {
+    name: "motion-theme",
+    description:
+      "A provider that gives every Nyx UI component inside it the same way of moving: calm, snappy, playful, cinematic, or your own numbers.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/motion-theme.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/motion-theme"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "motion-theme") };
+    }),
+    meta: undefined,
+  },
   "flip-text": {
     name: "flip-text",
     description:
       "Splits text into characters that roll up and away on hover while a duplicate layer flips in from below, staggered letter by letter.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/flip-text.tsx",
@@ -98,7 +118,7 @@ export const Index: Record<string, RegistryEntry> = {
     description:
       "A motion-powered accordion with smooth height and opacity animations for expanding and collapsing content.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/accordion.tsx",
@@ -156,7 +176,7 @@ export const Index: Record<string, RegistryEntry> = {
     description:
       "A versatile text animation component that offers multiple animation types. Perfect for adding dynamic text effects to your UI.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/animated-text.tsx",
@@ -704,7 +724,7 @@ export const Index: Record<string, RegistryEntry> = {
     description:
       "A button whose surface is pulled toward the cursor while hovering, with a secondary parallax on its inner label/icon.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/magnetic-button.tsx",
@@ -822,7 +842,7 @@ export const Index: Record<string, RegistryEntry> = {
     description:
       "A Tinder-style stack of draggable cards. The top card flicks left or right past a threshold and fires onSwipe; below it, two more are shown scaled and offset for depth.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/card-stack.tsx",
@@ -1980,7 +2000,7 @@ export const Index: Record<string, RegistryEntry> = {
   "audio-waveform-demo": {
     name: "audio-waveform-demo",
     description:
-      "A compact audio player with a play/pause button and a live AnalyserNode visualiser.",
+      "A pocket tape player whose screen is the live waveform, with skip keys, a level meter, and a switch between bars and wave.",
     type: "registry:example",
     registryDependencies: ["https://nyxui.com/r/audio-waveform.json"],
     files: [
@@ -2000,7 +2020,7 @@ export const Index: Record<string, RegistryEntry> = {
   "card-stack-demo": {
     name: "card-stack-demo",
     description:
-      "A stack of quote cards you can drag and flick off; resets when empty.",
+      "A stack of paint cards: swipe right to keep a colour, left to skip it, and build a palette as you go.",
     type: "registry:example",
     registryDependencies: ["https://nyxui.com/r/card-stack.json"],
     files: [

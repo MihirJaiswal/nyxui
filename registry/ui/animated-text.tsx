@@ -1,13 +1,19 @@
 "use client";
 
-import { FC, useRef, useEffect } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   HTMLMotionProps,
   motion,
   useAnimation,
   useInView,
+  type TargetAndTransition,
+  type Variant,
   type Variants,
 } from "motion/react";
+import {
+  useMotionTheme,
+  type ResolvedMotionTheme,
+} from "@/registry/ui/motion-theme";
 
 type AnimationType =
   | "blink"
@@ -198,6 +204,47 @@ export const animationVariants: Record<
   },
 };
 
+function toTarget(variant: Variant, custom: number): TargetAndTransition {
+  const target =
+    typeof variant === "function" ? variant(custom, {}, {}) : variant;
+  return typeof target === "string" ? {} : target;
+}
+
+/**
+ * The same start and end states, moving the way the motion theme says.
+ * Keyframed values (`y: [0, -10, 0]`) can't be springs, so they run evenly
+ * over the theme's duration instead.
+ */
+function applyTheme(
+  { container, child }: { container: Variants; child: Variants },
+  theme: ResolvedMotionTheme,
+  custom: number,
+): { container: Variants; child: Variants } {
+  const hidden = toTarget(child.hidden, custom);
+  const visible = toTarget(child.visible, custom);
+  const keyframed = Object.fromEntries(
+    Object.entries(visible)
+      .filter(([, value]) => Array.isArray(value))
+      .map(([key]) => [key, { duration: theme.duration }]),
+  );
+  return {
+    container: {
+      hidden: container.hidden,
+      visible: {
+        ...toTarget(container.visible, custom),
+        transition: { staggerChildren: theme.stagger },
+      },
+    },
+    child: {
+      hidden: {
+        ...hidden,
+        ...(typeof hidden.y === "number" ? { y: hidden.y * theme.travel } : {}),
+      },
+      visible: { ...visible, transition: { ...theme.spring, ...keyframed } },
+    },
+  };
+}
+
 export function AnimateText({
   text,
   type = "elastic",
@@ -218,7 +265,14 @@ export function AnimateText({
   }, [isInView, ctrls]);
 
   const letters = Array.from(text);
-  const { container, child } = animationVariants[type];
+  const motionTheme = useMotionTheme();
+  const { container, child } = useMemo(
+    () =>
+      motionTheme
+        ? applyTheme(animationVariants[type], motionTheme, custom)
+        : animationVariants[type],
+    [motionTheme, type, custom],
+  );
 
   if (type === "cascade" || type === "flicker") {
     return (

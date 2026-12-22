@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useMotionTheme } from "@/registry/ui/motion-theme";
 
 interface MagneticButtonProps
   extends Omit<
@@ -24,7 +25,7 @@ interface MagneticButtonProps
     | "onAnimationIteration"
   > {
   children?: React.ReactNode;
-  /** How far the button can travel toward the cursor, in pixels. */
+  /** How far the button can travel toward the cursor, in pixels. Default `18`. */
   strength?: number;
   /**
    * How much the inner element (icon, label) drifts relative to the outer
@@ -32,9 +33,9 @@ interface MagneticButtonProps
    * for an exaggerated pull. Default 1.4 — a subtle secondary parallax.
    */
   innerStrength?: number;
-  /** Spring stiffness. Lower = looser. */
+  /** Spring stiffness. Lower = looser. Default `200`, or the motion theme. */
   stiffness?: number;
-  /** Spring damping. Higher = snappier settle. */
+  /** Spring damping. Higher = snappier settle. Default `15`, or the motion theme. */
   damping?: number;
   /** Extra classes for the inner (parallaxed) element. */
   innerClassName?: string;
@@ -55,10 +56,10 @@ export const MagneticButton = forwardRef<
     children,
     className,
     innerClassName,
-    strength = 18,
+    strength: strengthProp,
     innerStrength = 1.4,
-    stiffness = 200,
-    damping = 15,
+    stiffness,
+    damping,
     onPointerMove,
     onPointerLeave,
     ...rest
@@ -67,6 +68,8 @@ export const MagneticButton = forwardRef<
 ) {
   const localRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
+  const motionTheme = useMotionTheme();
+  const strength = strengthProp ?? 18 * (motionTheme?.travel ?? 1);
 
   // Merge external ref with our local one.
   const setRefs = useCallback(
@@ -80,7 +83,11 @@ export const MagneticButton = forwardRef<
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springConfig = { stiffness, damping, mass: 0.5 };
+  // Setting either spring prop opts the button out of the theme's spring.
+  const springConfig =
+    motionTheme && stiffness === undefined && damping === undefined
+      ? { ...motionTheme.physics, mass: 1 }
+      : { stiffness: stiffness ?? 200, damping: damping ?? 15, mass: 0.5 };
   const sx = useSpring(x, springConfig);
   const sy = useSpring(y, springConfig);
   // The inner element already rides along with the button, so offset it by

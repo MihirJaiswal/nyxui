@@ -3,13 +3,14 @@
 import { cn } from "@/lib/utils";
 import { motion, type Transition } from "motion/react";
 import React, { useState } from "react";
+import { useMotionTheme } from "@/registry/ui/motion-theme";
 
 export type FlipTextProps = {
   /** String whose characters flip up and away on hover. */
   text: string;
-  /** Per-character animation duration, seconds. */
+  /** Per-character animation duration, seconds. Default `0.25`, or the motion theme. */
   duration?: number;
-  /** Stagger between characters, seconds. */
+  /** Stagger between characters, seconds. Default `0.025`, or the motion theme. */
   stagger?: number;
   className?: string;
   /** Classes applied to the duplicate hover layer. */
@@ -43,15 +44,24 @@ const renderChar = (char: string) => (char === " " ? " " : char);
  */
 export function FlipText({
   text,
-  duration = 0.25,
-  stagger = 0.025,
+  duration,
+  stagger,
   className,
   overlayClassName,
   href,
-  transition = { ease: "easeInOut" },
+  transition,
   ...props
 }: FlipTextProps) {
   const [hovered, setHovered] = useState(false);
+  const motionTheme = useMotionTheme();
+  const step = stagger ?? motionTheme?.stagger ?? 0.025;
+  const charTransition: Transition =
+    motionTheme && duration === undefined && transition === undefined
+      ? motionTheme.spring
+      : {
+          ...(transition ?? { ease: "easeInOut" }),
+          duration: duration ?? motionTheme?.duration ?? 0.25,
+        };
   const characters = text.split("");
 
   const renderRow = (isOverlay: boolean) => (
@@ -72,7 +82,7 @@ export function FlipText({
                 ? "100%"
                 : "0%",
           }}
-          transition={{ ...transition, duration, delay: stagger * i }}
+          transition={{ ...charTransition, delay: step * i }}
           className="inline-block will-change-transform"
         >
           {renderChar(char)}

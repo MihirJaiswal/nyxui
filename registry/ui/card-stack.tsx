@@ -9,6 +9,10 @@ import {
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import {
+  useMotionTheme,
+  type ResolvedMotionTheme,
+} from "@/registry/ui/motion-theme";
 
 export type SwipeDirection = "left" | "right";
 
@@ -129,18 +133,21 @@ interface CardProps {
 /** A flick faster than this (px/s) swipes even if it's short of `threshold`. */
 const FLICK_VELOCITY = 600;
 
-const cardVariants = {
+const cardVariants = (motionTheme: ResolvedMotionTheme | null) => ({
   exit: (direction: SwipeDirection) => ({
     x: direction === "right" ? 600 : -600,
-    rotate: direction === "right" ? 28 : -28,
+    rotate: (direction === "right" ? 28 : -28) * (motionTheme?.travel ?? 1),
     opacity: 0,
-    transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] as const },
+    transition: motionTheme?.exit ?? {
+      duration: 0.35,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
   }),
   exitReduced: {
     opacity: 0,
     transition: { duration: 0.2 },
   },
-};
+});
 
 function Card({
   children,
@@ -153,6 +160,7 @@ function Card({
   onSwipe,
   className,
 }: CardProps) {
+  const motionTheme = useMotionTheme();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-300, 0, 300], [-18, 0, 18]);
 
@@ -181,6 +189,15 @@ function Card({
       drag={interactive ? "x" : false}
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.6}
+      // How a card that wasn't thrown far enough springs back.
+      dragTransition={
+        motionTheme
+          ? {
+              bounceStiffness: motionTheme.physics.stiffness,
+              bounceDamping: motionTheme.physics.damping,
+            }
+          : undefined
+      }
       // Lift the card off the stack while it's held.
       whileDrag={{ scale: 1.03 }}
       onDragEnd={(_, info) => {
@@ -195,18 +212,26 @@ function Card({
         rotate: interactive ? rotate : 0,
         zIndex: 100 - level,
       }}
-      variants={cardVariants}
+      variants={cardVariants(motionTheme)}
       initial={
         reduceMotion
           ? false
-          : { y: restTranslateY + 20, scale: restScale, opacity: 0 }
+          : {
+              y: restTranslateY + 20 * (motionTheme?.travel ?? 1),
+              scale: restScale,
+              opacity: 0,
+            }
       }
       animate={{ y: restTranslateY, scale: restScale, opacity: 1 }}
       exit={reduceMotion ? "exitReduced" : "exit"}
       transition={
         reduceMotion
           ? { duration: 0 }
-          : { type: "spring", stiffness: 260, damping: 28 }
+          : (motionTheme?.spring ?? {
+              type: "spring",
+              stiffness: 260,
+              damping: 28,
+            })
       }
       className={cn(
         "absolute inset-0 origin-bottom rounded-2xl bg-card smooth-shadow-ring-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",

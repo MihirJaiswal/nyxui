@@ -411,8 +411,7 @@ export const componentsData: ComponentsData = {
       description:
         "A live frequency visualiser for an HTML audio source, driven by WebAudio's AnalyserNode. Bars or waveform mode.",
       image: "/assets/images/showcase/components/audio-waveform.jpg",
-      imageClassName:
-        "object-cover invert-100 hue-rotate-180 dark:invert-0 dark:hue-rotate-0",
+      imageClassName: "object-cover",
       isNew: true,
     },
     "card-stack": {

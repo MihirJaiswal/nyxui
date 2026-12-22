@@ -9,11 +9,14 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import React, { createContext, useContext, useState, ReactNode } from "react";
+import { useMotionTheme } from "@/registry/ui/motion-theme";
 
 export type AccordionContextType = {
   expandedValue: React.Key | null;
   toggleItem: (value: React.Key) => void;
   variants?: { expanded: Variant; collapsed: Variant };
+  /** Closing transition, when a motion theme is in charge of it. */
+  collapseTransition?: Transition;
 };
 
 const AccordionContext = createContext<AccordionContextType | undefined>(
@@ -33,6 +36,7 @@ export type AccordionProviderProps = {
   variants?: { expanded: Variant; collapsed: Variant };
   expandedValue?: React.Key | null;
   onValueChange?: (value: React.Key | null) => void;
+  collapseTransition?: Transition;
 };
 
 function AccordionProvider({
@@ -40,6 +44,7 @@ function AccordionProvider({
   variants,
   expandedValue: externalExpandedValue,
   onValueChange,
+  collapseTransition,
 }: AccordionProviderProps) {
   const [internalExpandedValue, setInternalExpandedValue] =
     useState<React.Key | null>(null);
@@ -59,7 +64,9 @@ function AccordionProvider({
   };
 
   return (
-    <AccordionContext.Provider value={{ expandedValue, toggleItem, variants }}>
+    <AccordionContext.Provider
+      value={{ expandedValue, toggleItem, variants, collapseTransition }}
+    >
       {children}
     </AccordionContext.Provider>
   );
@@ -82,13 +89,15 @@ function Accordion({
   expandedValue,
   onValueChange,
 }: AccordionProps) {
+  const motionTheme = useMotionTheme();
   return (
-    <MotionConfig transition={transition}>
+    <MotionConfig transition={transition ?? motionTheme?.spring}>
       <div className={cn("relative", className)} aria-orientation="vertical">
         <AccordionProvider
           variants={variants}
           expandedValue={expandedValue}
           onValueChange={onValueChange}
+          collapseTransition={transition ? undefined : motionTheme?.settle}
         >
           {children}
         </AccordionProvider>
@@ -169,13 +178,18 @@ function AccordionContent({
   className,
   ...props
 }: AccordionContentProps) {
-  const { expandedValue, variants } = useAccordion();
+  const { expandedValue, variants, collapseTransition } = useAccordion();
   const value = (props as { value?: React.Key }).value;
   const isExpanded = value === expandedValue;
 
   const BASE_VARIANTS: Variants = {
     expanded: { height: "auto", opacity: 1 },
-    collapsed: { height: 0, opacity: 0 },
+    collapsed: {
+      height: 0,
+      opacity: 0,
+      // Height can't go below zero, so closing never uses a bouncy spring.
+      ...(collapseTransition ? { transition: collapseTransition } : {}),
+    },
   };
 
   const combinedVariants = {

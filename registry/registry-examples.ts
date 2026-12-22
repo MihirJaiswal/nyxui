@@ -843,7 +843,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Audio Waveform Demo",
     description:
-      "A compact audio player with a play/pause button and a live AnalyserNode visualiser.",
+      "A pocket tape player whose screen is the live waveform, with skip keys, a level meter, and a switch between bars and wave.",
     registryDependencies: ["https://nyxui.com/r/audio-waveform.json"],
     files: [
       {
@@ -858,7 +858,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Card Stack Demo",
     description:
-      "A stack of quote cards you can drag and flick off; resets when empty.",
+      "A stack of paint cards: swipe right to keep a colour, left to skip it, and build a palette as you go.",
     registryDependencies: ["https://nyxui.com/r/card-stack.json"],
     files: [
       {

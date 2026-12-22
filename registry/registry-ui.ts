@@ -2,12 +2,28 @@ import { type Registry } from "shadcn/registry";
 
 export const ui: Registry["items"] = [
   {
+    name: "motion-theme",
+    type: "registry:ui",
+    title: "Motion Theme",
+    description:
+      "A provider that gives every Nyx UI component inside it the same way of moving: calm, snappy, playful, cinematic, or your own numbers.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/motion-theme.tsx",
+        type: "registry:ui",
+        target: "components/ui/motion-theme.tsx",
+      },
+    ],
+  },
+  {
     name: "flip-text",
     type: "registry:ui",
     title: "Flip Text",
     description:
       "Splits text into characters that roll up and away on hover while a duplicate layer flips in from below, staggered letter by letter.",
     dependencies: ["motion"],
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/flip-text.tsx",
@@ -77,6 +93,7 @@ export const ui: Registry["items"] = [
     description:
       "A motion-powered accordion with smooth height and opacity animations for expanding and collapsing content.",
     dependencies: ["motion"],
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/accordion.tsx",
@@ -122,6 +139,7 @@ export const ui: Registry["items"] = [
     description:
       "A versatile text animation component that offers multiple animation types. Perfect for adding dynamic text effects to your UI.",
     dependencies: ["motion"],
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/animated-text.tsx",
@@ -741,6 +759,7 @@ export const ui: Registry["items"] = [
     description:
       "A button whose surface is pulled toward the cursor while hovering, with a secondary parallax on its inner label/icon.",
     dependencies: ["motion"],
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/magnetic-button.tsx",
@@ -831,6 +850,7 @@ export const ui: Registry["items"] = [
     description:
       "A Tinder-style stack of draggable cards. The top card flicks left or right past a threshold and fires onSwipe; below it, two more are shown scaled and offset for depth.",
     dependencies: ["motion"],
+    registryDependencies: ["https://nyxui.com/r/motion-theme.json"],
     files: [
       {
         path: "registry/ui/card-stack.tsx",

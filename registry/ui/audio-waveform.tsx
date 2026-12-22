@@ -343,6 +343,9 @@ export const AudioWaveform = forwardRef<
     audio?.addEventListener("timeupdate", onTime);
     audio?.addEventListener("seeked", onTime);
     audio?.addEventListener("loadedmetadata", onTime);
+    // A server-rendered <audio> can load its metadata before this runs, in
+    // which case the event above has already fired.
+    if (audio && audio.readyState >= HTMLMediaElement.HAVE_METADATA) onTime();
     if (seekable && audio) {
       canvas.addEventListener("pointerdown", onDown);
       canvas.addEventListener("pointermove", onMove);
