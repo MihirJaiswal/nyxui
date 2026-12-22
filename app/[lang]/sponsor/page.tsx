@@ -167,10 +167,9 @@ function VisitorTrendChart({ data }: { data: SponsorStats["visitorTrend"] }) {
           x={pad.left - 6}
           y={pad.top + inner.h * (1 - g) + 3}
           textAnchor="end"
-          fontSize={9}
           fill="currentColor"
           opacity={0.5}
-          className="font-mono"
+          className="hidden font-mono text-10 sm:block"
         >
           {Math.round(max * g)}
         </text>
@@ -197,10 +196,9 @@ function VisitorTrendChart({ data }: { data: SponsorStats["visitorTrend"] }) {
               x={x + barW / 2}
               y={pad.top + inner.h + 16}
               textAnchor="middle"
-              fontSize={10}
               fill="currentColor"
               opacity={0.65}
-              className="font-mono"
+              className="font-mono text-base sm:text-10"
             >
               {formatDay(locale, d.date)}
             </text>
@@ -209,9 +207,8 @@ function VisitorTrendChart({ data }: { data: SponsorStats["visitorTrend"] }) {
                 x={x + barW / 2}
                 y={y - 6}
                 textAnchor="middle"
-                fontSize={10}
                 fill="var(--color-brand)"
-                className="font-mono font-semibold"
+                className="font-mono text-base font-semibold sm:text-10"
               >
                 {d.visitors.toLocaleString(locale)}
               </text>
@@ -304,7 +301,7 @@ function AudienceStats({ stats }: { stats: SponsorStats }) {
         </dl>
 
         <div className="mt-3 flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
-          <div className="flex items-baseline justify-between">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <h3 className="text-base font-medium text-foreground">
               {copy.trend.title}
             </h3>
