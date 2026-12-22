@@ -171,7 +171,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Every page in every language, each listing all its alternates, so
   // search engines index the translations as their own pages.
-  return uniquePages.flatMap((page) => {
+  const localized = uniquePages.flatMap((page) => {
     const { languages } = languageAlternates(page.url, DEFAULT_LOCALE);
     return LOCALES.map((locale) => ({
       ...page,
@@ -181,4 +181,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: languages as Record<string, string> },
     }));
   });
+
+  // English only for now, so it has no alternates.
+  return [
+    ...localized,
+    {
+      url: absoluteUrl(siteLinks.score),
+      lastModified: date,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+  ];
 }

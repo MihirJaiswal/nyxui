@@ -119,35 +119,24 @@ export const pro: Messages["pro"] = {
     currentSponsors: "Patrocinadores atuais",
     kpis: {
       title: "Uma audiência que não para de crescer.",
+      /** Used instead of `title` when visitors did not grow. */
+      titleSteady: "Quem cria com o Nyx UI.",
       intro:
-        "Números contínuos do PostHog para nyxui.com. Tudo o que aparece aqui compara os últimos 30 dias com os 30 dias anteriores.",
+        "Números do PostHog para nyxui.com, atualizados diariamente. Os mensais comparam os últimos 30 dias com os 30 anteriores; os semanais comparam 7 dias.",
       growing: "Crescendo mês a mês",
       pageViews: "Visualizações de página por mês",
       uniqueVisitors: "Visitantes únicos por mês",
       weeklyActive: "Usuários ativos por semana",
-      pagesPerSession: "Páginas por sessão",
+      sessionDuration: "Duração média da visita",
+      sessions: "Sessões por mês",
+      countries: "Países alcançados",
     },
     trend: {
       title: "Visitantes únicos por mês",
-      period: "Últimos 6 meses",
-      chartLabel: "Visitantes únicos por mês nos últimos 6 meses",
-      note: "Crescimento de 3,7× desde maio — e a audiência segue acelerando.",
-      months: {
-        may: "Mai",
-        jun: "Jun",
-        jul: "Jul",
-        aug: "Ago",
-        sep: "Set",
-        oct: "Out",
-      },
-    },
-    devices: {
-      title: "Quem está vendo",
-      desktop: "Desktop",
-      mobile: "Mobile",
+      period: "Total de 30 dias, por semana",
       chartLabel:
-        "Divisão por dispositivo: {desktop}% desktop, {mobile}% mobile",
-      note: "Nove em cada dez sessões são no desktop — devs trabalhando.",
+        "Visitantes únicos dos 30 dias anteriores, medidos semanalmente nas últimas 6 semanas",
+      note: "Crescimento de {growth}× desde {date}.",
     },
     placements: {
       title: "Dois espaços, um patrocínio.",

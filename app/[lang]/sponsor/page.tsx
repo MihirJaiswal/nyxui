@@ -13,10 +13,15 @@ import {
   SPONSORS,
   TOTAL_SPONSOR_SLOTS,
 } from "@/components/landing/sponsor/PoweredByStrip";
-import { getT, setRequestLocale } from "@/lib/i18n/server";
+import { getLocale, getT, setRequestLocale } from "@/lib/i18n/server";
 import { format } from "@/lib/i18n/messages";
 import { Gap } from "@/components/i18n/Gap";
 import { Eyebrow } from "@/components/global/Section";
+import {
+  getSponsorStats,
+  type Metric,
+  type SponsorStats,
+} from "@/lib/sponsor-stats";
 
 const CONTACT_EMAIL = "jaiswalmihir.business@gmail.com";
 const MAILTO = `mailto:${CONTACT_EMAIL}?subject=Sponsoring%20Nyx%20UI`;
@@ -45,53 +50,40 @@ export async function generateMetadata({
   });
 }
 
-// ---- Analytics snapshot (PostHog, nyxui.com, Nov 2026). Revisit monthly.
+/**
+ * Re-render every 6 hours with fresh numbers from PostHog. Visitors always get
+ * the cached page; see lib/sponsor-stats.ts for what happens on a failure.
+ */
+export const revalidate = 21600;
 
-/** Rolling 6-month unique-visitor counts. Ordered oldest → newest. */
-const VISITOR_TREND = [
-  { month: "may", value: 210 },
-  { month: "jun", value: 265 },
-  { month: "jul", value: 310 },
-  { month: "aug", value: 440 },
-  { month: "sep", value: 585 },
-  { month: "oct", value: 770 },
-] as const;
+// ---- Formatting
 
-const KPIS = [
-  {
-    key: "pageViews",
-    value: "8,420",
-    delta: "+31%",
-    trend: [22, 28, 31, 40, 58, 72, 84] as const,
-  },
-  {
-    key: "uniqueVisitors",
-    value: "770",
-    delta: "+32%",
-    trend: [21, 26, 31, 44, 58, 72, 77] as const,
-  },
-  {
-    key: "weeklyActive",
-    value: "315",
-    delta: "+17.5%",
-    trend: [12, 14, 18, 22, 25, 29, 31] as const,
-  },
-  {
-    key: "pagesPerSession",
-    value: "8.02",
-    delta: "+1.1",
-    trend: [40, 45, 52, 60, 68, 74, 80] as const,
-  },
-] as const;
+/** "+40%", "-3%". Null when flat, or with no earlier period to compare. */
+function formatChange(locale: string, m: Metric): string | null {
+  if (m.previous <= 0) return null;
+  const change = m.current / m.previous - 1;
+  if (Math.abs(change) < 0.005) return null;
+  return new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 0,
+    signDisplay: "exceptZero",
+  }).format(change);
+}
 
-const DEVICES = [
-  { key: "desktop", pct: 88.7, color: "var(--color-brand)" },
-  {
-    key: "mobile",
-    pct: 11.3,
-    color: "color-mix(in oklab, var(--color-brand) 40%, transparent)",
-  },
-] as const;
+/** Seconds as "3:05". */
+function formatDuration(seconds: number): string {
+  const total = Math.round(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/** An ISO date as a short localised day, e.g. "Dec 22". */
+function formatDay(locale: string, date: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
+}
 
 // ---- Chart primitives (inline SVG — no chart library needed)
 
@@ -102,7 +94,7 @@ function Sparkline({
   data: readonly number[];
   className?: string;
 }) {
-  if (data.length === 0) return null;
+  if (data.length < 2) return null;
   const w = 100;
   const h = 32;
   const max = Math.max(...data);
@@ -136,15 +128,16 @@ function Sparkline({
   );
 }
 
-function VisitorTrendChart() {
+function VisitorTrendChart({ data }: { data: SponsorStats["visitorTrend"] }) {
+  const locale = getLocale();
   const t = getT().pro.sponsor.trend;
   const w = 600;
   const h = 200;
   const pad = { top: 20, right: 16, bottom: 28, left: 36 };
   const inner = { w: w - pad.left - pad.right, h: h - pad.top - pad.bottom };
-  const values = VISITOR_TREND.map((d) => d.value);
-  const max = Math.max(...values) * 1.1;
-  const barW = inner.w / VISITOR_TREND.length - 10;
+  const values = data.map((d) => d.visitors);
+  const max = Math.max(...values, 1) * 1.1;
+  const barW = inner.w / data.length - 10;
   const gridLines = [0, 0.25, 0.5, 0.75, 1];
 
   return (
@@ -183,14 +176,14 @@ function VisitorTrendChart() {
         </text>
       ))}
       {/* Bars */}
-      {VISITOR_TREND.map((d, i) => {
-        const slot = inner.w / VISITOR_TREND.length;
+      {data.map((d, i) => {
+        const slot = inner.w / data.length;
         const x = pad.left + slot * i + (slot - barW) / 2;
-        const bh = (d.value / max) * inner.h;
+        const bh = (d.visitors / max) * inner.h;
         const y = pad.top + inner.h - bh;
-        const isLast = i === VISITOR_TREND.length - 1;
+        const isLast = i === data.length - 1;
         return (
-          <g key={d.month}>
+          <g key={d.date}>
             <rect
               x={x}
               y={y}
@@ -209,7 +202,7 @@ function VisitorTrendChart() {
               opacity={0.65}
               className="font-mono"
             >
-              {t.months[d.month]}
+              {formatDay(locale, d.date)}
             </text>
             {isLast && (
               <text
@@ -220,7 +213,7 @@ function VisitorTrendChart() {
                 fill="var(--color-brand)"
                 className="font-mono font-semibold"
               >
-                {d.value}
+                {d.visitors.toLocaleString(locale)}
               </text>
             )}
           </g>
@@ -230,66 +223,111 @@ function VisitorTrendChart() {
   );
 }
 
-function DeviceDonut() {
-  const t = getT().pro.sponsor.devices;
-  const r = 58;
-  const stroke = 14;
-  const c = 2 * Math.PI * r;
-  const desktopLen = (DEVICES[0].pct / 100) * c;
-  const mobileLen = c - desktopLen;
+// ---- Audience section
+
+function AudienceStats({ stats }: { stats: SponsorStats }) {
+  const copy = getT().pro.sponsor;
+  const locale = getLocale();
+  const count = (n: number) => n.toLocaleString(locale);
+  const isGrowing =
+    stats.uniqueVisitors.current > stats.uniqueVisitors.previous;
+
+  const kpis = [
+    { key: "uniqueVisitors", metric: stats.uniqueVisitors, show: count },
+    { key: "sessions", metric: stats.sessions, show: count },
+    { key: "weeklyActive", metric: stats.weeklyActive, show: count },
+    { key: "pageViews", metric: stats.pageViews, show: count },
+    {
+      key: "sessionDuration",
+      metric: stats.sessionDuration,
+      show: formatDuration,
+    },
+    { key: "countries", metric: stats.countries, show: count },
+  ] as const;
+
+  const first = stats.visitorTrend[0];
+  const last = stats.visitorTrend[stats.visitorTrend.length - 1];
+  const growth =
+    first && last && first.visitors > 0 ? last.visitors / first.visitors : 0;
+
   return (
-    <svg
-      viewBox="0 0 160 160"
-      role="img"
-      aria-label={format(t.chartLabel, {
-        desktop: DEVICES[0].pct,
-        mobile: DEVICES[1].pct,
-      })}
-      className="h-40 w-40 shrink-0"
+    <section
+      aria-labelledby="kpis"
+      className="w-full border-b border-border/60"
     >
-      <circle
-        cx={80}
-        cy={80}
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        opacity={0.1}
-        strokeWidth={stroke}
-      />
-      <circle
-        cx={80}
-        cy={80}
-        r={r}
-        fill="none"
-        stroke="var(--color-brand)"
-        strokeWidth={stroke}
-        strokeLinecap="round"
-        strokeDasharray={`${desktopLen} ${mobileLen}`}
-        strokeDashoffset={c / 4}
-        transform="rotate(-90 80 80)"
-      />
-      <text
-        x={80}
-        y={76}
-        textAnchor="middle"
-        fontSize={26}
-        fontWeight={600}
-        fill="currentColor"
-      >
-        {DEVICES[0].pct}%
-      </text>
-      <text
-        x={80}
-        y={94}
-        textAnchor="middle"
-        fontSize={10}
-        fill="currentColor"
-        opacity={0.6}
-        className="font-mono uppercase tracking-widest"
-      >
-        {t.desktop}
-      </text>
-    </svg>
+      <div className="mx-auto max-w-295 border-border/60 border-x px-6 py-14 sm:px-10 md:px-12 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2
+              id="kpis"
+              className="text-2xl font-medium tracking-tight sm:text-3xl"
+            >
+              {isGrowing ? copy.kpis.title : copy.kpis.titleSteady}
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              {copy.kpis.intro}
+            </p>
+          </div>
+          {isGrowing && (
+            <span className="hidden items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand sm:inline-flex">
+              <TrendingUp aria-hidden="true" className="size-3.5" />
+              {copy.kpis.growing}
+            </span>
+          )}
+        </div>
+
+        <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {kpis.map((kpi) => {
+            const change = formatChange(locale, kpi.metric);
+            return (
+              <div
+                key={kpi.key}
+                className="relative flex flex-col gap-3 overflow-hidden rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-5"
+              >
+                <div className="flex min-h-5 items-center justify-between gap-2">
+                  <dt className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
+                    {copy.kpis[kpi.key]}
+                  </dt>
+                  {change && (
+                    <span className="rounded-full bg-brand/10 px-1.5 py-0.5 text-10 font-semibold text-brand">
+                      {change}
+                    </span>
+                  )}
+                </div>
+                <dd className="text-3xl font-semibold tracking-tight text-foreground">
+                  {kpi.show(kpi.metric.current)}
+                </dd>
+                <Sparkline data={kpi.metric.trend} />
+              </div>
+            );
+          })}
+        </dl>
+
+        <div className="mt-3 flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
+          <div className="flex items-baseline justify-between">
+            <h3 className="text-base font-medium text-foreground">
+              {copy.trend.title}
+            </h3>
+            <span className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
+              {copy.trend.period}
+            </span>
+          </div>
+          <div className="text-foreground">
+            <VisitorTrendChart data={stats.visitorTrend} />
+          </div>
+          {first && growth >= 1.1 && (
+            <p className="text-xs text-muted-foreground">
+              {format(copy.trend.note, {
+                growth: growth.toLocaleString(locale, {
+                  maximumFractionDigits: 1,
+                }),
+                date: formatDay(locale, first.date),
+              })}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -389,6 +427,7 @@ export default async function SponsorPage({
   params: Promise<{ lang: string }>;
 }) {
   setRequestLocale(((await params) as { lang?: string }).lang ?? "en");
+  const stats = await getSponsorStats();
   const openSlots = Math.max(0, TOTAL_SPONSOR_SLOTS - SPONSORS.length);
   const copy = getT().pro.sponsor;
   const { title, description } = copy.meta;
@@ -505,105 +544,8 @@ export default async function SponsorPage({
           </div>
         </section>
 
-        {/* KPI CARDS WITH SPARKLINES */}
-        <section
-          aria-labelledby="kpis"
-          className="w-full border-b border-border/60"
-        >
-          <div className="mx-auto max-w-295 border-border/60 border-x px-6 py-14 sm:px-10 md:px-12 md:py-16">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <h2
-                  id="kpis"
-                  className="text-2xl font-medium tracking-tight sm:text-3xl"
-                >
-                  {copy.kpis.title}
-                </h2>
-                <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-                  {copy.kpis.intro}
-                </p>
-              </div>
-              <span className="hidden items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand sm:inline-flex">
-                <TrendingUp aria-hidden="true" className="size-3.5" />
-                {copy.kpis.growing}
-              </span>
-            </div>
-
-            <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {KPIS.map((kpi) => (
-                <div
-                  key={kpi.key}
-                  className="relative flex flex-col gap-3 overflow-hidden rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-5"
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <dt className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
-                      {copy.kpis[kpi.key]}
-                    </dt>
-                    <span className="rounded-full bg-brand/10 px-1.5 py-0.5 text-10 font-semibold text-brand">
-                      {kpi.delta}
-                    </span>
-                  </div>
-                  <dd className="text-3xl font-semibold tracking-tight text-foreground">
-                    {kpi.value}
-                  </dd>
-                  <Sparkline data={kpi.trend} />
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-3 grid gap-3 lg:grid-cols-[1.6fr_1fr]">
-              <div className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="text-base font-medium text-foreground">
-                    {copy.trend.title}
-                  </h3>
-                  <span className="font-mono text-10 tracking-widest text-muted-foreground uppercase">
-                    {copy.trend.period}
-                  </span>
-                </div>
-                <div className="text-foreground">
-                  <VisitorTrendChart />
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {copy.trend.note}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-card/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] p-6">
-                <h3 className="text-base font-medium text-foreground">
-                  {copy.devices.title}
-                </h3>
-                <div className="flex items-center gap-4">
-                  <div className="text-foreground">
-                    <DeviceDonut />
-                  </div>
-                  <ul className="flex flex-1 flex-col gap-3">
-                    {DEVICES.map((d) => (
-                      <li key={d.key}>
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="flex items-center gap-2 text-foreground">
-                            <span
-                              aria-hidden="true"
-                              className="size-2.5 rounded-sm"
-                              style={{ background: d.color }}
-                            />
-                            {copy.devices[d.key]}
-                          </span>
-                          <span className="font-mono tabular-nums text-muted-foreground">
-                            {d.pct}%
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {copy.devices.note}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* LIVE AUDIENCE STATS (hidden when PostHog has none to give) */}
+        {stats && <AudienceStats stats={stats} />}
 
         {/* PLACEMENTS */}
         <section
@@ -664,12 +606,8 @@ export default async function SponsorPage({
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card/20 px-4 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                  className="flex items-center justify-center rounded-2xl border border-border/60 bg-card/20 px-4 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-brand"
-                  />
                   {item}
                 </li>
               ))}

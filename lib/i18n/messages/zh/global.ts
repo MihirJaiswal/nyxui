@@ -10,6 +10,11 @@ export const global: Messages["global"] = {
     tools: "工具",
     pricing: "定价",
   },
+  score: {
+    title: "网站评分",
+    description: "为任意网站的设计打分，并给出具体的改进建议。",
+    button: "查看评分",
+  },
   navbar: {
     search: "搜索",
     toggleTheme: "切换主题",

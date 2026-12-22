@@ -11,6 +11,12 @@ export const global: Messages["global"] = {
     tools: "Ferramentas",
     pricing: "Preços",
   },
+  score: {
+    title: "Avaliar meu site",
+    description:
+      "Receba uma nota de design para qualquer site, com correções específicas.",
+    button: "Ver minha nota",
+  },
   navbar: {
     search: "Buscar",
     toggleTheme: "Alternar tema",

@@ -9,6 +9,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/components/i18n/I18nProvider";
 
+/** Pages it would get in the way of: previews and the scoring tool. */
+const HIDDEN_ON = ["/preview", "/score"];
+
 const SESSION_KEY = "nyxui-pro-popup-dismissed";
 
 export function ProUpsellPopup() {
@@ -28,7 +31,7 @@ export function ProUpsellPopup() {
 
   return (
     <AnimatePresence>
-      {open && !pathname.startsWith("/preview") && (
+      {open && !HIDDEN_ON.some((path) => pathname.startsWith(path)) && (
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -13,6 +13,7 @@ export const siteLinks = {
   sponsor: "/sponsor",
   skills: "/skills",
   tools: "/tools",
+  score: "/score",
 } as const;
 
 export const externalLinks = {

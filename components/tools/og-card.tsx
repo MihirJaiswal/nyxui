@@ -11,6 +11,15 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const BRAND = BRAND_HEX;
 
+/** Title size that keeps the longest word, such as a domain, in its column. */
+function titleSize(title: string): number {
+  const longest = Math.max(...title.split(" ").map((word) => word.length));
+  return Math.min(
+    title.length > 26 ? 64 : 76,
+    Math.floor(600 / (longest * 0.54)),
+  );
+}
+
 /** Card frame: brand mark, eyebrow, title, summary and a motif on the right. */
 export function OgCard({
   eyebrow,
@@ -86,7 +95,7 @@ export function OgCard({
           </div>
           <div
             style={{
-              fontSize: title.length > 26 ? 64 : 76,
+              fontSize: titleSize(title),
               fontWeight: 700,
               letterSpacing: "-0.04em",
               lineHeight: 1.02,

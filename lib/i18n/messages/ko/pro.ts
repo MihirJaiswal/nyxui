@@ -118,34 +118,23 @@ export const pro: Messages["pro"] = {
     currentSponsors: "현재 후원사",
     kpis: {
       title: "계속 성장하는 오디언스.",
+      /** Used instead of `title` when visitors did not grow. */
+      titleSteady: "Nyx UI로 만드는 사람들.",
       intro:
-        "nyxui.com의 PostHog 롤링 지표입니다. 모든 수치는 최근 30일과 그 이전 30일을 비교한 값입니다.",
+        "nyxui.com의 PostHog 지표로, 매일 갱신됩니다. 월간 수치는 최근 30일과 그 이전 30일을, 주간 수치는 7일 단위로 비교합니다.",
       growing: "매월 성장 중",
       pageViews: "월간 페이지뷰",
       uniqueVisitors: "월간 순 방문자",
       weeklyActive: "주간 활성 사용자",
-      pagesPerSession: "세션당 페이지 수",
+      sessionDuration: "평균 방문 시간",
+      sessions: "월간 세션 수",
+      countries: "방문 국가 수",
     },
     trend: {
       title: "월간 순 방문자",
-      period: "최근 6개월",
-      chartLabel: "최근 6개월간 월간 순 방문자",
-      note: "5월 이후 3.7배 성장 — 오디언스 증가세가 계속 빨라지고 있습니다.",
-      months: {
-        may: "5월",
-        jun: "6월",
-        jul: "7월",
-        aug: "8월",
-        sep: "9월",
-        oct: "10월",
-      },
-    },
-    devices: {
-      title: "누가 보고 있나요",
-      desktop: "데스크톱",
-      mobile: "모바일",
-      chartLabel: "기기 비율: 데스크톱 {desktop}%, 모바일 {mobile}%",
-      note: "세션 10건 중 9건이 데스크톱 — 일하는 중인 개발자들입니다.",
+      period: "30일 합계, 주별",
+      chartLabel: "직전 30일간의 순 방문자 수(최근 6주, 주별 측정)",
+      note: "{date} 이후 {growth}배 성장.",
     },
     placements: {
       title: "후원 하나에 노출 위치 두 곳.",

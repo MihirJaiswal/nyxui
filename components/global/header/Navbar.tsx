@@ -33,6 +33,7 @@ export default function Navbar(): React.ReactElement {
     { href: siteLinks.blocks, label: t.global.nav.blocks },
     { href: siteLinks.skills, label: t.global.nav.skills },
     { href: siteLinks.tools, label: t.global.nav.tools },
+    { href: siteLinks.score, label: t.global.score.title },
     { href: siteLinks.pro, label: t.global.nav.pricing },
   ];
 
@@ -63,7 +64,7 @@ export default function Navbar(): React.ReactElement {
             <span className="sr-only">Nyx UI</span>
           </Link>
 
-          <nav className="hidden items-center space-x-5 lg:flex">
+          <nav className="hidden items-center space-x-3.5 lg:flex xl:space-x-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

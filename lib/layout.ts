@@ -34,6 +34,7 @@ const NARROW_ROUTES = new Set<string>([
   "/design-engineering",
   "/pro",
   "/sponsor",
+  "/score",
   // The tools index; each tool page is wide (a full-width workspace).
   "/tools",
 ]);

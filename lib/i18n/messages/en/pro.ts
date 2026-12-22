@@ -125,35 +125,24 @@ export const pro = {
     currentSponsors: "Current sponsors",
     kpis: {
       title: "An audience that keeps growing.",
+      /** Used instead of `title` when visitors did not grow. */
+      titleSteady: "Who's building with Nyx UI.",
       intro:
-        "Rolling numbers from PostHog for nyxui.com. Everything shown here is the last 30 days vs. the 30 days before.",
+        "Numbers for nyxui.com from PostHog, refreshed daily. Monthly figures compare the last 30 days with the 30 before; weekly figures compare 7 days.",
       growing: "Growing month over month",
       pageViews: "Monthly page views",
       uniqueVisitors: "Monthly unique visitors",
       weeklyActive: "Weekly active users",
-      pagesPerSession: "Pages per session",
+      sessionDuration: "Average visit",
+      sessions: "Monthly sessions",
+      countries: "Countries reached",
     },
     trend: {
       title: "Monthly unique visitors",
-      period: "Last 6 months",
-      chartLabel: "Monthly unique visitors over the last 6 months",
-      note: "3.7× growth since May — audience is still accelerating.",
-      // Short month labels on the chart's x-axis.
-      months: {
-        may: "May",
-        jun: "Jun",
-        jul: "Jul",
-        aug: "Aug",
-        sep: "Sep",
-        oct: "Oct",
-      },
-    },
-    devices: {
-      title: "Who's viewing",
-      desktop: "Desktop",
-      mobile: "Mobile",
-      chartLabel: "Device split: {desktop}% desktop, {mobile}% mobile",
-      note: "Nine in ten sessions are desktop — developers at work.",
+      period: "30-day total, by week",
+      chartLabel:
+        "Unique visitors over the previous 30 days, measured weekly for the last 6 weeks",
+      note: "{growth}× growth since {date}.",
     },
     placements: {
       title: "Two placements, one sponsorship.",

@@ -119,34 +119,24 @@ export const pro: Messages["pro"] = {
     currentSponsors: "現在のスポンサー",
     kpis: {
       title: "成長し続けるオーディエンス。",
+      /** Used instead of `title` when visitors did not grow. */
+      titleSteady: "Nyx UI で開発している人たち。",
       intro:
-        "nyxui.com の PostHog による直近の数値です。表示しているのはすべて直近 30 日間とその前の 30 日間の比較です。",
+        "nyxui.com の PostHog による数値で、毎日更新しています。月間の数値は直近 30 日間とその前の 30 日間、週間の数値は 7 日間同士の比較です。",
       growing: "毎月成長中",
       pageViews: "月間ページビュー",
       uniqueVisitors: "月間ユニークユーザー",
       weeklyActive: "週間アクティブユーザー",
-      pagesPerSession: "セッションあたりのページ数",
+      sessionDuration: "平均滞在時間",
+      sessions: "月間セッション数",
+      countries: "アクセス元の国数",
     },
     trend: {
       title: "月間ユニークユーザー",
-      period: "過去 6 か月",
-      chartLabel: "過去 6 か月の月間ユニークユーザー",
-      note: "5 月から 3.7 倍の成長。オーディエンスは今も加速中です。",
-      months: {
-        may: "5月",
-        jun: "6月",
-        jul: "7月",
-        aug: "8月",
-        sep: "9月",
-        oct: "10月",
-      },
-    },
-    devices: {
-      title: "閲覧デバイス",
-      desktop: "デスクトップ",
-      mobile: "モバイル",
-      chartLabel: "デバイス比率: デスクトップ {desktop}%、モバイル {mobile}%",
-      note: "セッションの 9 割がデスクトップ。仕事中の開発者たちです。",
+      period: "30 日間の合計・週ごと",
+      chartLabel:
+        "直近 30 日間のユニークユーザー数（過去 6 週間、週ごとに計測）",
+      note: "{date}から {growth} 倍に成長。",
     },
     placements: {
       title: "1 つのスポンサー契約で 2 つの掲載枠。",

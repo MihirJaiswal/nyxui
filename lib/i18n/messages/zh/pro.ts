@@ -116,34 +116,23 @@ export const pro: Messages["pro"] = {
     currentSponsors: "当前赞助商",
     kpis: {
       title: "持续增长的受众。",
+      /** Used instead of `title` when visitors did not grow. */
+      titleSteady: "谁在使用 Nyx UI。",
       intro:
-        "以下是来自 PostHog 的 nyxui.com 滚动数据，均为最近 30 天与之前 30 天的对比。",
+        "来自 PostHog 的 nyxui.com 数据，每日更新。月度数据为最近 30 天与之前 30 天的对比，周数据为 7 天对比。",
       growing: "逐月增长",
       pageViews: "月浏览量",
       uniqueVisitors: "月独立访客",
       weeklyActive: "周活跃用户",
-      pagesPerSession: "每次会话浏览页数",
+      sessionDuration: "平均访问时长",
+      sessions: "月会话数",
+      countries: "覆盖国家和地区",
     },
     trend: {
       title: "月独立访客",
-      period: "最近 6 个月",
-      chartLabel: "最近 6 个月的月独立访客数",
-      note: "自 5 月以来增长 3.7×——受众仍在加速增长。",
-      months: {
-        may: "5月",
-        jun: "6月",
-        jul: "7月",
-        aug: "8月",
-        sep: "9月",
-        oct: "10月",
-      },
-    },
-    devices: {
-      title: "访客设备",
-      desktop: "桌面端",
-      mobile: "移动端",
-      chartLabel: "设备分布：桌面端 {desktop}%，移动端 {mobile}%",
-      note: "九成会话来自桌面端——都是正在工作的开发者。",
+      period: "30 天累计，按周",
+      chartLabel: "过去 6 周每周统计的近 30 天独立访客数",
+      note: "自 {date}以来增长 {growth}×。",
     },
     placements: {
       title: "两个展示位，一份赞助。",

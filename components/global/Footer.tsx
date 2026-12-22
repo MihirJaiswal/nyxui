@@ -92,6 +92,7 @@ function getLinkGroups(
         { label: f.library.playground, href: siteLinks.playground },
         { label: f.library.skills, href: siteLinks.skills },
         { label: f.library.tools, href: siteLinks.tools },
+        { label: t.global.score.title, href: siteLinks.score },
         { label: f.library.categories, href: siteLinks.category },
         { label: f.library.docs, href: siteLinks.docs },
         { label: f.library.pro, href: "/pro" },
