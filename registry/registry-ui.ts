@@ -37,7 +37,8 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Pop Text",
     description:
-      "A heading whose letters swell when hovered — the hovered letter is boldest and the effect fades across its neighbors.",
+      "A heading whose letters swell around the pointer, growing and thickening smoothly and settling back when it leaves.",
+    dependencies: ["motion"],
     files: [
       {
         path: "registry/ui/pop-text.tsx",
@@ -45,31 +46,6 @@ export const ui: Registry["items"] = [
         target: "components/ui/pop-text.tsx",
       },
     ],
-    css: {
-      ".pop-text-letter": {
-        transition: "0.35s font-weight, 0.35s color",
-      },
-      ".pop-text-letter:hover": {
-        "font-weight": "900",
-        color: "var(--pop-text-hover, #e0e7ff)",
-      },
-      ".pop-text-letter:hover + .pop-text-letter": {
-        "font-weight": "500",
-        color:
-          "color-mix(in srgb, var(--pop-text-hover, #e0e7ff) 50%, currentColor)",
-      },
-      ".pop-text-letter:hover + .pop-text-letter + .pop-text-letter": {
-        "font-weight": "300",
-      },
-      ".pop-text-letter:has(+ .pop-text-letter:hover)": {
-        "font-weight": "500",
-        color:
-          "color-mix(in srgb, var(--pop-text-hover, #e0e7ff) 50%, currentColor)",
-      },
-      ".pop-text-letter:has(+ .pop-text-letter + .pop-text-letter:hover)": {
-        "font-weight": "300",
-      },
-    },
   },
   {
     name: "scribble",
@@ -606,8 +582,8 @@ export const ui: Registry["items"] = [
     name: "apple-glass-effect",
     type: "registry:ui",
     title: "Apple Glass Effect",
-    description: "A apple glass effect that that provide several effects.",
-    dependencies: ["motion"],
+    description:
+      "A pane of liquid glass that bends, splits and magnifies whatever is behind its edges, with four ready-made looks.",
     files: [
       {
         path: "registry/ui/apple-glass-effect.tsx",
@@ -856,6 +832,185 @@ export const ui: Registry["items"] = [
         path: "registry/ui/card-stack.tsx",
         type: "registry:ui",
         target: "components/ui/card-stack.tsx",
+      },
+    ],
+  },
+  {
+    name: "lenticular-card",
+    type: "registry:ui",
+    title: "Lenticular Card",
+    description:
+      "A ribbed plastic card holding two pictures. Tilt it with the pointer, a finger or the arrow keys and one picture turns into the other, rib by rib.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/lenticular-card.tsx",
+        type: "registry:ui",
+        target: "components/ui/lenticular-card.tsx",
+      },
+    ],
+  },
+  {
+    name: "stitch",
+    type: "registry:ui",
+    title: "Stitch",
+    description:
+      "Embroiders any SVG path onto the page one thread at a time, with fills, satin borders and a working needle.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/stitch.tsx",
+        type: "registry:ui",
+        target: "components/ui/stitch.tsx",
+      },
+    ],
+  },
+  {
+    name: "flip-dot-display",
+    type: "registry:ui",
+    title: "Flip-Dot Display",
+    description:
+      "An old bus sign made of discs that physically flip between dark and bright to spell text, draw pictures or tell the time.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/flip-dot-display.tsx",
+        type: "registry:ui",
+        target: "components/ui/flip-dot-display.tsx",
+      },
+    ],
+  },
+  {
+    name: "confidence-text",
+    type: "registry:ui",
+    title: "Confidence Text",
+    description:
+      "Text that shows where an AI was guessing. Shaky words get a heavier underline, and opening one offers other readings to swap in.",
+    dependencies: ["motion", "radix-ui"],
+    files: [
+      {
+        path: "registry/ui/confidence-text.tsx",
+        type: "registry:ui",
+        target: "components/ui/confidence-text.tsx",
+      },
+    ],
+  },
+  {
+    name: "contact-sheet",
+    type: "registry:ui",
+    title: "Contact Sheet",
+    description:
+      "A gallery of film negatives on a light table. The loupe turns whatever is under it into a finished colour photo.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/contact-sheet.tsx",
+        type: "registry:ui",
+        target: "components/ui/contact-sheet.tsx",
+      },
+    ],
+  },
+  {
+    name: "radio-tuner",
+    type: "registry:ui",
+    title: "Radio Tuner",
+    description:
+      "A picker built like an old wooden radio. Turn the knob through the static until an option comes in clearly.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/radio-tuner.tsx",
+        type: "registry:ui",
+        target: "components/ui/radio-tuner.tsx",
+      },
+    ],
+  },
+  {
+    name: "zipper-reveal",
+    type: "registry:ui",
+    title: "Zipper Reveal",
+    description:
+      "A panel closed by a working zip. Drag the pull and the teeth part behind it until the cover falls open.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/zipper-reveal.tsx",
+        type: "registry:ui",
+        target: "components/ui/zipper-reveal.tsx",
+      },
+    ],
+  },
+  {
+    name: "thermal-receipt",
+    type: "registry:ui",
+    title: "Thermal Receipt",
+    description:
+      "Prints an order out of a slot one line at a time. Pull the paper down to tear it off.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/thermal-receipt.tsx",
+        type: "registry:ui",
+        target: "components/ui/thermal-receipt.tsx",
+      },
+    ],
+  },
+  {
+    name: "risograph-image",
+    type: "registry:ui",
+    title: "Risograph Image",
+    description:
+      "Reprints any photo as a risograph, with a few spot-colour inks laid slightly out of line. Move across it to push the layers apart.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/risograph-image.tsx",
+        type: "registry:ui",
+        target: "components/ui/risograph-image.tsx",
+      },
+    ],
+  },
+  {
+    name: "evidence-board",
+    type: "registry:ui",
+    title: "Evidence Board",
+    description:
+      "A corkboard of pinned notes and photos tied together with string. Drag anything and the string swings along behind it.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "registry/ui/evidence-board.tsx",
+        type: "registry:ui",
+        target: "components/ui/evidence-board.tsx",
+      },
+    ],
+  },
+  {
+    name: "sand-garden",
+    type: "registry:ui",
+    title: "Sand Garden",
+    description:
+      "A tray of real-looking sand to rake. Grooves are carved and lit as you move over it, cutting through the ones already there.",
+    files: [
+      {
+        path: "registry/ui/sand-garden.tsx",
+        type: "registry:ui",
+        target: "components/ui/sand-garden.tsx",
+      },
+    ],
+  },
+  {
+    name: "slide-projector",
+    type: "registry:ui",
+    title: "Slide Projector",
+    description:
+      "A slideshow in a dark room. The tray turns, the next slide drops in, and the picture hunts for focus on the screen.",
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "registry/ui/slide-projector.tsx",
+        type: "registry:ui",
+        target: "components/ui/slide-projector.tsx",
       },
     ],
   },

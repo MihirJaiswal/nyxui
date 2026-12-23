@@ -11,12 +11,8 @@ export const global = {
     // Links to the Pro pricing page.
     pricing: "Pricing",
   },
-  // Score my site: used by the menu, footer, search and Tools page.
-  score: {
-    title: "Score my site",
-    description: "Get a design score for any website, with specific fixes.",
-    button: "Get my score",
-  },
+  // Score my site: the footer link.
+  score: { title: "Score my site" },
   navbar: {
     search: "Search",
     toggleTheme: "Toggle theme",

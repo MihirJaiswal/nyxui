@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Link2, RotateCcw, Search, X } from "lucide-react";
+import { Check, ChevronDown, Link2, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import type {
   ComponentDefinition,
@@ -9,11 +9,7 @@ import type {
   ComponentPropValue,
   ComponentRegistry,
 } from "@/types/playground";
-import {
-  ControlSection,
-  IconButton,
-  TextField,
-} from "@/components/tools/shared";
+import { ControlSection, IconButton } from "@/components/tools/shared";
 import {
   Popover,
   PopoverContent,
@@ -27,7 +23,6 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 import { PropInput } from "./PropInput";
 import { useT } from "@/components/i18n/I18nProvider";
@@ -59,7 +54,6 @@ const PropertyEditor = ({
   onSelectComponent,
 }: PropertyEditorProps) => {
   const t = useT().docs.playground;
-  const [searchQuery, setSearchQuery] = useState("");
   const [componentSearch, setComponentSearch] = useState("");
   const [isComponentDropdownOpen, setIsComponentDropdownOpen] = useState(false);
 
@@ -78,38 +72,27 @@ const PropertyEditor = ({
     JSON.stringify(config[property] ?? prop.default) ===
     JSON.stringify(prop.default);
 
-  const filteredProps = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-
-    return Object.entries(component.props).filter(([key, prop]) => {
-      if (
-        prop.conditional &&
-        config[prop.conditional.property] !== prop.conditional.value
-      ) {
-        return false;
-      }
-
-      const searchableText = [key, prop.label, prop.description, prop.category]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-      return !query || searchableText.includes(query);
-    });
-  }, [component.props, config, searchQuery]);
+  const visibleProps = useMemo(
+    () =>
+      Object.entries(component.props).filter(
+        ([, { conditional }]) =>
+          !conditional || config[conditional.property] === conditional.value,
+      ),
+    [component.props, config],
+  );
 
   // Group by the registry's category, keeping first-seen order; props
   // without one go under a generic "Props" section.
   const groups = useMemo(() => {
     const map = new Map<string, [string, ComponentProp][]>();
-    for (const entry of filteredProps) {
+    for (const entry of visibleProps) {
       const key = entry[1].category ?? t.props;
       const list = map.get(key);
       if (list) list.push(entry);
       else map.set(key, [entry]);
     }
     return [...map.entries()];
-  }, [filteredProps, t.props]);
+  }, [visibleProps, t.props]);
 
   return (
     <div className="flex h-full flex-col">
@@ -185,78 +168,50 @@ const PropertyEditor = ({
         </div>
       </div>
 
-      <div className="border-b border-border/60 p-3">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <TextField
-            type="search"
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder={t.searchProps}
-            aria-label={t.searchProps}
-            className="pl-8 pr-8 [&::-webkit-search-cancel-button]:hidden"
-          />
-          {searchQuery ? (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              aria-label={t.clearSearch}
-            >
-              <X className="size-3.5" />
-            </button>
-          ) : null}
-        </div>
-      </div>
-
       <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60 overflow-y-auto scrollbar-no">
-        {groups.map(([category, entries]) => (
-          <ControlSection
-            key={category}
-            title={category}
-            meta={
-              <span className="font-mono text-11 text-muted-foreground">
-                {entries.length}
-              </span>
-            }
-          >
-            {entries.map(([property, prop]) => {
-              const changed = !isDefaultValue(property, prop);
-              const resetLabel = format(t.resetProp, { label: prop.label });
-              return (
-                <div
-                  key={property}
-                  className="flex items-start gap-1"
-                  title={prop.description}
+        {groups.map(([category, entries]) => {
+          const changed = entries.filter(
+            ([property, prop]) => !isDefaultValue(property, prop),
+          );
+          return (
+            <ControlSection
+              key={category}
+              title={category}
+              meta={
+                <span className="font-mono text-11 text-muted-foreground">
+                  {entries.length}
+                </span>
+              }
+              actions={
+                // Always in place and only faded, so nothing moves.
+                <IconButton
+                  label={format(t.resetProp, { label: category })}
+                  onClick={() =>
+                    changed.forEach(([property]) => onResetProperty(property))
+                  }
+                  className={cn(
+                    "-my-1 size-6 text-brand transition-all duration-200 hover:text-brand motion-reduce:transition-none",
+                    changed.length === 0 &&
+                      "invisible scale-75 -rotate-90 opacity-0",
+                  )}
                 >
-                  <div className="min-w-0 flex-1">
-                    <PropInput
-                      property={property}
-                      prop={prop}
-                      value={config[property] ?? prop.default}
-                      onChange={onChange}
-                    />
-                  </div>
-                  {changed ? (
-                    <IconButton
-                      label={resetLabel}
-                      onClick={() => onResetProperty(property)}
-                      className="mt-0.5 -mr-1 text-brand hover:text-brand"
-                    >
-                      <RotateCcw />
-                    </IconButton>
-                  ) : null}
+                  <RotateCcw />
+                </IconButton>
+              }
+            >
+              {entries.map(([property, prop]) => (
+                <div key={property} title={prop.description}>
+                  <PropInput
+                    property={property}
+                    prop={prop}
+                    value={config[property] ?? prop.default}
+                    onChange={onChange}
+                  />
                 </div>
-              );
-            })}
-          </ControlSection>
-        ))}
-
-        {filteredProps.length === 0 ? (
-          <div className="p-4">
-            <EmptyState message={t.noPropsMatch} />
-          </div>
-        ) : null}
+              ))}
+            </ControlSection>
+          );
+        })}
       </div>
     </div>
   );

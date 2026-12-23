@@ -6,6 +6,7 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
 } from "motion/react";
 import React, { useEffect } from "react";
 
@@ -102,22 +103,27 @@ export function HaloRing({
   haloRange = [62, 96],
   haloBlur = 24,
   haloOpacity = 0.6,
-}: HaloRingProps) {
+}: HaloRingProps): React.JSX.Element {
   const turn = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const controls = animate(turn, 1, {
+    if (reduceMotion) return;
+    // Carry on from the current angle, so a new speed never makes it jump.
+    const from = turn.get() % 1;
+    const controls = animate(turn, [from, from + 1], {
       ease: "linear",
       duration: speed,
       repeat: Infinity,
     });
     return () => controls.stop();
-  }, [speed, turn]);
+  }, [reduceMotion, speed, turn]);
 
   const stops = buildStops(colors);
   const defaultGradient = useMotionTemplate`conic-gradient(from ${turn}turn, ${stops})`;
 
-  const haloMask = `radial-gradient(ellipse 100% 100% at 50% 50%, transparent ${haloRange[0]}%, black ${haloRange[1]}%)`;
+  // Radii are half the box, so 100% is its edge and the card sits at about 71%.
+  const haloMask = `radial-gradient(ellipse 50% 50% at 50% 50%, transparent ${haloRange[0]}%, black ${haloRange[1]}%)`;
 
   return (
     <div className={cn("relative p-px", className)}>
@@ -140,7 +146,7 @@ export function HaloRing({
             filter: `blur(${haloBlur}px)`,
           }}
           aria-hidden
-          className="pointer-events-none absolute inset-[-20%] z-10"
+          className="pointer-events-none absolute inset-[-20%] z-10 transition-opacity duration-500"
         />
       </div>
     </div>

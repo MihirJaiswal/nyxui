@@ -1,0 +1,91 @@
+---
+title: Sand Garden
+date: 2026-12-22
+description: "A tray of real-looking sand to rake. Grooves are carved and lit as you move over it, cutting through the ones already there."
+author: MihirJaiswal
+published: true
+tags: ["Background", "Interactive"]
+---
+
+<ComponentPreview name="sand-garden-demo" />
+
+Sand Garden is a small zen garden for the screen. Move across it and a wooden rake follows, combing grooves through the sand. It piles a little up along the edges and cuts through whatever was there before, including the rings around the stones. The surface is a real height map lit from one side, so it looks like sand rather than drawn lines. It uses a plain canvas and only redraws what you touch. Perfect for calm hero sections, waiting screens, wellness brands, and empty states.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/sand-garden.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="sand-garden" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { SandGarden } from "@/components/ui/sand-garden";
+```
+
+```tsx
+<SandGarden
+  className="h-120"
+  stones={[
+    { x: 30, y: 55, size: 90 },
+    { x: 72, y: 35, size: 60 },
+  ]}
+/>
+```
+
+Use a ref to smooth the sand again. A board sweeps across the tray and leaves fresh lines behind it:
+
+```tsx
+const garden = useRef<SandGardenHandle>(null);
+
+<SandGarden ref={garden} />
+<button onClick={() => garden.current?.smooth()}>Smooth the sand</button>
+```
+
+Set `frame={false}` to drop the wooden tray, for example when the sand fills a whole section. Anything passed as `children` sits on top of the sand. It ignores the pointer so raking still works underneath, which means links need `className="pointer-events-auto"`.
+
+With a mouse, moving over the sand is enough; there is no need to press. On touch screens, sideways strokes rake while up and down strokes scroll the page. `ref` needs React 19.
+
+## Accessibility
+
+The garden is announced as an image using `label`. Raking needs a pointer and has no keyboard version, so treat it as decoration. With reduced motion turned on, `smooth()` resets the sand at once.
+
+## Props
+
+| Prop        | Type                    | Default                                  | Description                                                           |
+| ----------- | ----------------------- | ---------------------------------------- | --------------------------------------------------------------------- |
+| `stones`    | `{ x, y, size }[]`      | `3 stones`                               | Stones on the sand. `x` and `y` are percentages, `size` is in pixels. |
+| `tines`     | `number`                | `7`                                      | Prongs on the rake.                                                   |
+| `spacing`   | `number`                | `9`                                      | Space between grooves, in pixels.                                     |
+| `sand`      | `string`                | `"#DCC9A3"`                              | Colour of the sand.                                                   |
+| `frame`     | `boolean`               | `true`                                   | Wooden tray around the sand.                                          |
+| `ref`       | `Ref<SandGardenHandle>` | `undefined`                              | Gives access to `smooth()`.                                           |
+| `label`     | `string`                | `"Raked sand garden with smooth stones"` | Describes the garden to screen readers.                               |
+| `children`  | `ReactNode`             | `undefined`                              | Anything to place on top.                                             |
+| `className` | `string`                | `undefined`                              | Extra classes on the tray, such as its height.                        |

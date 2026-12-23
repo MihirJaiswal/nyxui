@@ -5,7 +5,6 @@ import { Loader2 } from "lucide-react";
 import { Section } from "@/components/global/Section";
 import { scoreHref } from "@/lib/site-score/report";
 import type { SiteScore } from "@/lib/site-score/types";
-import { cn } from "@/lib/utils";
 import { ScoreReport } from "./ScoreReport";
 
 type State =
@@ -66,12 +65,7 @@ export function ScoreTool({
   const loading = state.status === "loading";
   return (
     <>
-      <Section
-        ruled={state.status === "done"}
-        // The last section fills the page, so its side rails reach the footer.
-        className={cn(state.status !== "done" && "flex flex-1")}
-        innerClassName="w-full px-6 pb-12 sm:px-10 md:px-12"
-      >
+      <Section innerClassName="px-6 pb-12 sm:px-10 md:px-12">
         <form
           onSubmit={(event) => {
             event.preventDefault();

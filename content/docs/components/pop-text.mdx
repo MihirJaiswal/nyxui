@@ -1,7 +1,7 @@
 ---
 title: Pop Text
 date: 2026-09-09
-description: A heading whose letters swell when hovered, with the hovered letter boldest and the effect fading across neighbors.
+description: A heading whose letters swell smoothly around the cursor and settle back when it leaves.
 author: MihirJaiswal
 published: true
 tags: ["Typography", "Interactive"]
@@ -9,7 +9,7 @@ tags: ["Typography", "Interactive"]
 
 <ComponentPreview name="pop-text-demo" />
 
-Pop Text splits a heading into individual letters that swell in weight and size as the cursor passes over them. The hovered letter is boldest and the effect falls off across its neighbors, so the type ripples under the pointer like a physical surface. The font weight range is a prop. Built with React and Tailwind CSS. A small detail that makes hero headings, section titles, and portfolio names feel alive without adding visual noise.
+Pop Text splits a heading into letters that swell as the cursor passes. Size, thickness and color follow the pointer continuously, neighbors move aside to make room, and everything settles back when it leaves. It does not rely on a variable font, so it is just as smooth in fonts that only come in a few weights. When the visitor prefers reduced motion, only the thickness and color change. Built with React, Motion and Tailwind CSS.
 
 ## Installation
 
@@ -31,42 +31,15 @@ npx shadcn@latest add "https://nyxui.com/r/pop-text.json"
 
 <Steps>
 
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
 <Step>Copy and paste the following code into your project.</Step>
 
 <ComponentSource name="pop-text" />
-
-<Step>Add the hover cascade to your `globals.css`.</Step>
-
-```css
-.pop-text-letter {
-  transition:
-    0.35s font-weight,
-    0.35s color;
-}
-
-.pop-text-letter:hover {
-  font-weight: 900;
-  color: var(--pop-text-hover, #e0e7ff);
-}
-
-.pop-text-letter:hover + .pop-text-letter {
-  font-weight: 500;
-  color: color-mix(in srgb, var(--pop-text-hover, #e0e7ff) 50%, currentColor);
-}
-
-.pop-text-letter:hover + .pop-text-letter + .pop-text-letter {
-  font-weight: 300;
-}
-
-.pop-text-letter:has(+ .pop-text-letter:hover) {
-  font-weight: 500;
-  color: color-mix(in srgb, var(--pop-text-hover, #e0e7ff) 50%, currentColor);
-}
-
-.pop-text-letter:has(+ .pop-text-letter + .pop-text-letter:hover) {
-  font-weight: 300;
-}
-```
 
 <Step>Update the import paths to match your project setup.</Step>
 
@@ -100,5 +73,5 @@ Pass `color` and `hoverColor` to pick your own palette, plus `className` for siz
 | ------------ | -------- | ------------ | ---------------------------------------------- |
 | `text`       | `string` | **Required** | The string to render, split into letters.      |
 | `color`      | `string` | `"#a5b4fc"`  | Base text color (any CSS color).               |
-| `hoverColor` | `string` | `"#e0e7ff"`  | Color of the hovered letter.                   |
+| `hoverColor` | `string` | `"#e0e7ff"`  | Color of the letters under the cursor.         |
 | `className`  | `string` | `""`         | Extra classes on the wrapping heading element. |

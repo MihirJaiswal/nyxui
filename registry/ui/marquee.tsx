@@ -85,8 +85,12 @@ export function Marquee({
       const outerBox = outer.getBoundingClientRect();
       const trackScroll =
         direction === "horizontal" ? track.scrollWidth : track.scrollHeight;
+      // Without a fixed height, a vertical marquee grows with every copy added.
+      // No more than a screenful is ever seen, so stop there.
       const outerSize =
-        direction === "horizontal" ? outerBox.width : outerBox.height;
+        direction === "horizontal"
+          ? outerBox.width
+          : Math.min(outerBox.height, window.innerHeight);
 
       setContainerSize(outerSize);
 

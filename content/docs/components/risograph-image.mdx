@@ -1,0 +1,85 @@
+---
+title: Risograph Image
+date: 2026-12-22
+description: "Reprints any photo as a risograph, with a few spot-colour inks laid slightly out of line. Move across it to push the layers apart."
+author: MihirJaiswal
+published: true
+tags: ["Image", "Visual Effects"]
+---
+
+<ComponentPreview name="risograph-image-demo" />
+
+Risograph Image reprints a photo in one to four spot-colour inks, the way a risograph machine would. It works out how much of each ink every part of the picture needs, adds speckle, and lays the layers down slightly out of line. Move the pointer across the print and the layers slide apart. Perfect for posters, album art, and giving mismatched photos one shared look.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/risograph-image.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="risograph-image" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { RisographImage } from "@/components/ui/risograph-image";
+```
+
+```tsx
+<RisographImage
+  src="/photo.jpg"
+  alt="Tokyo Tower at sunset"
+  inks={["#FF6C2F", "#00707A"]}
+/>
+```
+
+Two or three contrasting inks usually work best. Include one dark ink, such as blue or black, or the shadows will look washed out.
+
+The photo is processed in the browser, so an image from another site must allow it with CORS headers. If it doesn't, the original photo is shown instead.
+
+## Accessibility
+
+The print is announced through `alt`. With reduced motion turned on, the layers stay still.
+
+## Props
+
+| Prop          | Type       | Default                             | Description                                    |
+| ------------- | ---------- | ----------------------------------- | ---------------------------------------------- |
+| `src`         | `string`   | **Required**                        | Image to print.                                |
+| `alt`         | `string`   | **Required**                        | Describes the picture.                         |
+| `inks`        | `string[]` | `["#FFD400", "#FF4C8B", "#0067B1"]` | One to four ink colours, printed in order.     |
+| `paper`       | `string`   | `"#F6F1E4"`                         | Colour of the paper.                           |
+| `misregister` | `number`   | `3`                                 | How far the layers sit out of line, in pixels. |
+| `grain`       | `number`   | `0.6`                               | Speckle in the ink, from `0` to `1`.           |
+| `interactive` | `boolean`  | `true`                              | Let the pointer push the layers around.        |
+| `className`   | `string`   | `undefined`                         | Extra classes on the print, such as its size.  |

@@ -80,7 +80,7 @@ export const Index: Record<string, RegistryEntry> = {
   "pop-text": {
     name: "pop-text",
     description:
-      "A heading whose letters swell when hovered — the hovered letter is boldest and the effect fades across its neighbors.",
+      "A heading whose letters swell around the pointer, growing and thickening smoothly and settling back when it leaves.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [
@@ -549,7 +549,8 @@ export const Index: Record<string, RegistryEntry> = {
   },
   "apple-glass-effect": {
     name: "apple-glass-effect",
-    description: "A apple glass effect that that provide several effects.",
+    description:
+      "A pane of liquid glass that bends, splits and magnifies whatever is behind its edges, with four ready-made looks.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [
@@ -855,6 +856,240 @@ export const Index: Record<string, RegistryEntry> = {
     }),
     meta: undefined,
   },
+  "lenticular-card": {
+    name: "lenticular-card",
+    description:
+      "A ribbed plastic card holding two pictures. Tilt it with the pointer, a finger or the arrow keys and one picture turns into the other, rib by rib.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/lenticular-card.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/lenticular-card"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "lenticular-card") };
+    }),
+    meta: undefined,
+  },
+  stitch: {
+    name: "stitch",
+    description:
+      "Embroiders any SVG path onto the page one thread at a time, with fills, satin borders and a working needle.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/stitch.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import("@/registry/ui/stitch")) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "stitch") };
+    }),
+    meta: undefined,
+  },
+  "flip-dot-display": {
+    name: "flip-dot-display",
+    description:
+      "An old bus sign made of discs that physically flip between dark and bright to spell text, draw pictures or tell the time.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/flip-dot-display.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/flip-dot-display"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "flip-dot-display") };
+    }),
+    meta: undefined,
+  },
+  "confidence-text": {
+    name: "confidence-text",
+    description:
+      "Text that shows where an AI was guessing. Shaky words get a heavier underline, and opening one offers other readings to swap in.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/confidence-text.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/confidence-text"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "confidence-text") };
+    }),
+    meta: undefined,
+  },
+  "contact-sheet": {
+    name: "contact-sheet",
+    description:
+      "A gallery of film negatives on a light table. The loupe turns whatever is under it into a finished colour photo.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/contact-sheet.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/contact-sheet"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "contact-sheet") };
+    }),
+    meta: undefined,
+  },
+  "radio-tuner": {
+    name: "radio-tuner",
+    description:
+      "A picker built like an old wooden radio. Turn the knob through the static until an option comes in clearly.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/radio-tuner.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import("@/registry/ui/radio-tuner")) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "radio-tuner") };
+    }),
+    meta: undefined,
+  },
+  "zipper-reveal": {
+    name: "zipper-reveal",
+    description:
+      "A panel closed by a working zip. Drag the pull and the teeth part behind it until the cover falls open.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/zipper-reveal.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/zipper-reveal"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "zipper-reveal") };
+    }),
+    meta: undefined,
+  },
+  "thermal-receipt": {
+    name: "thermal-receipt",
+    description:
+      "Prints an order out of a slot one line at a time. Pull the paper down to tear it off.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/thermal-receipt.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/thermal-receipt"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "thermal-receipt") };
+    }),
+    meta: undefined,
+  },
+  "risograph-image": {
+    name: "risograph-image",
+    description:
+      "Reprints any photo as a risograph, with a few spot-colour inks laid slightly out of line. Move across it to push the layers apart.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/risograph-image.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/risograph-image"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "risograph-image") };
+    }),
+    meta: undefined,
+  },
+  "evidence-board": {
+    name: "evidence-board",
+    description:
+      "A corkboard of pinned notes and photos tied together with string. Drag anything and the string swings along behind it.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/evidence-board.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/evidence-board"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "evidence-board") };
+    }),
+    meta: undefined,
+  },
+  "sand-garden": {
+    name: "sand-garden",
+    description:
+      "A tray of real-looking sand to rake. Grooves are carved and lit as you move over it, cutting through the ones already there.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/sand-garden.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import("@/registry/ui/sand-garden")) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "sand-garden") };
+    }),
+    meta: undefined,
+  },
+  "slide-projector": {
+    name: "slide-projector",
+    description:
+      "A slideshow in a dark room. The tray turns, the next slide drops in, and the picture hunts for focus on the screen.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/ui/slide-projector.tsx",
+        type: "registry:ui",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/ui/slide-projector"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "slide-projector") };
+    }),
+    meta: undefined,
+  },
   "ascii-text-demo": {
     name: "ascii-text-demo",
     description:
@@ -900,7 +1135,7 @@ export const Index: Record<string, RegistryEntry> = {
   "halo-ring-demo": {
     name: "halo-ring-demo",
     description:
-      "Example of an AI chat card wrapped in a rotating conic gradient halo.",
+      "A flight assistant whose ring speeds up and glows while it finds an answer.",
     type: "registry:example",
     registryDependencies: ["https://nyxui.com/r/halo-ring.json"],
     files: [
@@ -1790,7 +2025,8 @@ export const Index: Record<string, RegistryEntry> = {
   },
   "apple-glass-effect-demo": {
     name: "apple-glass-effect-demo",
-    description: "Example showing an Apple Glass Effect.",
+    description:
+      "A draggable pane of liquid glass over a lock screen, with a picker for its looks.",
     type: "registry:example",
     registryDependencies: ["https://nyxui.com/r/apple-glass-effect.json"],
     files: [
@@ -2034,6 +2270,258 @@ export const Index: Record<string, RegistryEntry> = {
         "@/registry/example/card-stack-demo"
       )) as RegistryModule;
       return { default: pickRegistryComponent(mod, "card-stack-demo") };
+    }),
+    meta: undefined,
+  },
+  "lenticular-card-demo": {
+    name: "lenticular-card-demo",
+    description:
+      "A harbour postcard that turns from sunset to night as you tilt it.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/lenticular-card.json"],
+    files: [
+      {
+        path: "registry/example/lenticular-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/lenticular-card-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "lenticular-card-demo") };
+    }),
+    meta: undefined,
+  },
+  "stitch-demo": {
+    name: "stitch-demo",
+    description: "A camp patch sewn thread by thread, with a satin border.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/stitch.json"],
+    files: [
+      {
+        path: "registry/example/stitch-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/stitch-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "stitch-demo") };
+    }),
+    meta: undefined,
+  },
+  "flip-dot-display-demo": {
+    name: "flip-dot-display-demo",
+    description:
+      "A bus destination sign that rotates through stops and a picture of a bus.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/flip-dot-display.json"],
+    files: [
+      {
+        path: "registry/example/flip-dot-display-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/flip-dot-display-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "flip-dot-display-demo") };
+    }),
+    meta: undefined,
+  },
+  "flip-dot-display-demo1": {
+    name: "flip-dot-display-demo1",
+    description: "A live clock on a flip-dot board.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/flip-dot-display.json"],
+    files: [
+      {
+        path: "registry/example/flip-dot-display-demo1.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/flip-dot-display-demo1"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "flip-dot-display-demo1") };
+    }),
+    meta: undefined,
+  },
+  "confidence-text-demo": {
+    name: "confidence-text-demo",
+    description:
+      "A handwritten letter read by an AI, with the uncertain words marked and correctable.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/confidence-text.json"],
+    files: [
+      {
+        path: "registry/example/confidence-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/confidence-text-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "confidence-text-demo") };
+    }),
+    meta: undefined,
+  },
+  "contact-sheet-demo": {
+    name: "contact-sheet-demo",
+    description:
+      "Six negatives on a light table with a loupe that develops them.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/contact-sheet.json"],
+    files: [
+      {
+        path: "registry/example/contact-sheet-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/contact-sheet-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "contact-sheet-demo") };
+    }),
+    meta: undefined,
+  },
+  "radio-tuner-demo": {
+    name: "radio-tuner-demo",
+    description: "A lit radio dial with four stations and static in between.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/radio-tuner.json"],
+    files: [
+      {
+        path: "registry/example/radio-tuner-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/radio-tuner-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "radio-tuner-demo") };
+    }),
+    meta: undefined,
+  },
+  "zipper-reveal-demo": {
+    name: "zipper-reveal-demo",
+    description: "A quilted cover that unzips to show a camping invitation.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/zipper-reveal.json"],
+    files: [
+      {
+        path: "registry/example/zipper-reveal-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/zipper-reveal-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "zipper-reveal-demo") };
+    }),
+    meta: undefined,
+  },
+  "thermal-receipt-demo": {
+    name: "thermal-receipt-demo",
+    description:
+      "A bakery receipt that prints, tears off and prints the next order.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/thermal-receipt.json"],
+    files: [
+      {
+        path: "registry/example/thermal-receipt-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/thermal-receipt-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "thermal-receipt-demo") };
+    }),
+    meta: undefined,
+  },
+  "risograph-image-demo": {
+    name: "risograph-image-demo",
+    description: "A Tokyo photo printed in three different sets of ink.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/risograph-image.json"],
+    files: [
+      {
+        path: "registry/example/risograph-image-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/risograph-image-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "risograph-image-demo") };
+    }),
+    meta: undefined,
+  },
+  "evidence-board-demo": {
+    name: "evidence-board-demo",
+    description: "A corkboard investigation into who ate the cake.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/evidence-board.json"],
+    files: [
+      {
+        path: "registry/example/evidence-board-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/evidence-board-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "evidence-board-demo") };
+    }),
+    meta: undefined,
+  },
+  "sand-garden-demo": {
+    name: "sand-garden-demo",
+    description: "A sand garden with three stones and a button to start again.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/sand-garden.json"],
+    files: [
+      {
+        path: "registry/example/sand-garden-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/sand-garden-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "sand-garden-demo") };
+    }),
+    meta: undefined,
+  },
+  "slide-projector-demo": {
+    name: "slide-projector-demo",
+    description: "Four holiday photos shown on a slide projector.",
+    type: "registry:example",
+    registryDependencies: ["https://nyxui.com/r/slide-projector.json"],
+    files: [
+      {
+        path: "registry/example/slide-projector-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = (await import(
+        "@/registry/example/slide-projector-demo"
+      )) as RegistryModule;
+      return { default: pickRegistryComponent(mod, "slide-projector-demo") };
     }),
     meta: undefined,
   },

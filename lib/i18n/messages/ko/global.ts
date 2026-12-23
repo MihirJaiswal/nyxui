@@ -10,11 +10,7 @@ export const global: Messages["global"] = {
     tools: "도구",
     pricing: "가격",
   },
-  score: {
-    title: "내 사이트 점수",
-    description: "어떤 웹사이트든 디자인 점수와 구체적인 개선점을 확인하세요.",
-    button: "점수 확인하기",
-  },
+  score: { title: "내 사이트 점수" },
   navbar: {
     search: "검색",
     toggleTheme: "테마 전환",

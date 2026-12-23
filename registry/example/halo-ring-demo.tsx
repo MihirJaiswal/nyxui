@@ -1,105 +1,110 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { HaloRing } from "@/registry/ui/halo-ring";
-import { AudioLines, Mic, Send } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import React, { useEffect, useState } from "react";
 
-const leftBars = [7, 5, 9, 4];
-const rightBars = [4, 9, 5, 7];
-
-const barMotion = (delay: number) => ({
-  animate: { scaleY: [1, 0.35, 1.4, 0.6, 1] },
-  transition: {
-    duration: 1.4,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
-    delay,
+const QUESTIONS = [
+  {
+    short: "On time?",
+    question: "Is my flight on time?",
+    answer:
+      "It is. NX 204 leaves at 14:05 from gate 22, and boarding starts at 13:25.",
   },
-});
+  {
+    short: "Move it",
+    question: "Can I take a later one?",
+    answer:
+      "Yes. The 18:40 has two seats left, and your fare already covers the change.",
+  },
+  {
+    short: "Bags",
+    question: "How much can I bring?",
+    answer:
+      "One cabin bag up to 8 kg and one checked bag up to 23 kg. A second is $35.",
+  },
+];
 
-export const HaloRingDemo = () => {
+export const HaloRingDemo = (): React.JSX.Element => {
+  const [active, setActive] = useState(0);
+  const [thinking, setThinking] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const { question, answer } = QUESTIONS[active];
+
+  useEffect(() => {
+    if (!thinking) return;
+    const timer = setTimeout(() => setThinking(false), 1800);
+    return () => clearTimeout(timer);
+  }, [thinking, active]);
+
+  const ask = (index: number): void => {
+    setActive(index);
+    setThinking(true);
+  };
+
   return (
-    <div className="w-full rounded-2xl bg-black px-4 py-16">
+    <div className="flex w-full items-center justify-center px-4 py-16">
+      {/* The ring drifts while idle, then speeds up and glows while thinking. */}
       <HaloRing
-        className="mx-auto w-full max-w-sm rounded-2xl"
-        innerClassName="rounded-2xl bg-neutral-900"
-        colors={["#fb923c", "#f43f5e", "#c084fc"]}
+        speed={thinking ? 1.4 : 6}
+        haloOpacity={thinking ? 0.9 : 0.45}
+        haloRange={[52, 88]}
+        haloBlur={28}
+        colors={["#fb923c", "#f472b6", "#818cf8", "#38bdf8"]}
+        className="w-full max-w-md rounded-3xl"
+        innerClassName="rounded-3xl bg-white dark:bg-neutral-950"
       >
-        <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-t-2xl">
-          {/* Gradient glow backdrop */}
-          <div className="absolute inset-0 bg-linear-to-b from-orange-300/30 via-rose-300/10 to-transparent" />
-          {/* Center mic button with equalizer bars radiating outside */}
-          <div className="relative flex items-center justify-center">
-            {/* Left bars */}
-            <div className="mr-3 flex items-center gap-1">
-              {leftBars.map((h, i) => (
-                <motion.span
-                  key={i}
-                  className="w-1 origin-center rounded-full bg-orange-300/50"
-                  style={{ height: `${h * 2}px` }}
-                  {...barMotion(i * 0.15)}
-                />
-              ))}
-            </div>
-            {/* Center mic */}
-            <motion.span
-              className="flex size-14 items-center justify-center rounded-full bg-linear-to-b from-orange-400 to-rose-500 p-3 shadow-lg shadow-rose-500/30"
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{
-                duration: 1.4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <Mic className="size-6 text-white" />
-            </motion.span>
-            {/* Right bars */}
-            <div className="ml-3 flex items-center gap-1">
-              {rightBars.map((h, i) => (
-                <motion.span
-                  key={i}
-                  className="w-1 origin-center rounded-full bg-orange-300/50"
-                  style={{ height: `${h * 2}px` }}
-                  {...barMotion(0.6 + i * 0.15)}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1 px-5 pb-5">
-          <p className="text-sm font-medium text-white">Voice Mode</p>
-          <p className="text-sm leading-relaxed text-neutral-400">
-            Speak naturally, it transcribes, answers, and remembers the thread
-            of conversation.
+        <div className="flex flex-col p-6 sm:p-7">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            {question}
           </p>
 
-          <div className="mt-3 flex items-center gap-2">
-            <div className="flex flex-1 items-center gap-2 rounded-xl border border-neutral-800 px-3 py-2.5">
-              <AudioLines className="size-3.5 animate-pulse text-neutral-500" />
-              <span className="flex items-center gap-1 text-xs text-neutral-500">
-                Listening
-                {[0, 1, 2].map((i) => (
-                  <motion.span
-                    key={i}
-                    animate={{ opacity: [0.2, 1, 0.2] }}
-                    transition={{
-                      duration: 1.2,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                    }}
-                  >
-                    .
-                  </motion.span>
-                ))}
-              </span>
-            </div>
-            <span className="flex size-9 items-center justify-center rounded-xl border border-neutral-800 transition-colors hover:bg-neutral-800">
-              <AudioLines className="size-4 text-neutral-400" />
-            </span>
-            <span className="flex size-9 items-center justify-center rounded-xl bg-orange-500 transition-colors hover:bg-orange-400">
-              <Send className="size-4 text-white" />
-            </span>
+          <div
+            aria-live="polite"
+            aria-busy={thinking}
+            className="mt-3 min-h-28 text-xl leading-snug font-medium tracking-tight text-balance text-neutral-900 sm:min-h-24 dark:text-neutral-50"
+          >
+            {thinking ? (
+              <motion.span
+                className="text-neutral-400 dark:text-neutral-500"
+                animate={reduceMotion ? undefined : { opacity: [1, 0.4, 1] }}
+                transition={{ duration: 1.2, repeat: Infinity }}
+              >
+                Checking
+              </motion.span>
+            ) : (
+              answer.split(" ").map((word, i) => (
+                <motion.span
+                  key={`${active}-${i}`}
+                  initial={reduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3, delay: i * 0.035 }}
+                >
+                  {word}{" "}
+                </motion.span>
+              ))
+            )}
+          </div>
+
+          <div className="mt-6 flex gap-2">
+            {QUESTIONS.map((item, i) => (
+              <button
+                key={item.short}
+                type="button"
+                aria-label={item.question}
+                aria-pressed={i === active}
+                onClick={() => ask(i)}
+                className={cn(
+                  "h-9 rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:outline-none",
+                  i === active
+                    ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                    : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800",
+                )}
+              >
+                {item.short}
+              </button>
+            ))}
           </div>
         </div>
       </HaloRing>

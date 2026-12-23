@@ -1,0 +1,97 @@
+---
+title: Radio Tuner
+date: 2026-12-22
+description: "A picker built like an old wooden radio. Turn the knob through the static until an option comes in clearly."
+author: MihirJaiswal
+published: true
+tags: ["Interactive", "Animation"]
+---
+
+<ComponentPreview name="radio-tuner-demo" />
+
+Radio Tuner turns choosing from a short list into finding a station. Options sit along a lit glass dial, and the space between them is static. Turn the brass knob, drag the needle or press a button, and the name sharpens out of the noise while the green tuning eye closes up. Letting go near a station pulls the needle into place. Perfect for playlists, moods, themes, and any small choice that deserves some atmosphere.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/radio-tuner.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="radio-tuner" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { RadioTuner } from "@/components/ui/radio-tuner";
+```
+
+```tsx
+<RadioTuner
+  stations={[
+    { id: "calm", name: "Slow Piano", frequency: 91.5 },
+    {
+      id: "loud",
+      name: "Night Bus",
+      frequency: 99.1,
+      detail: "Garage and house",
+    },
+    { id: "talk", name: "Tide Tables", frequency: 104.5 },
+  ]}
+  onStationChange={(station) => station && play(station.id)}
+/>
+```
+
+It works best with three to seven stations spaced at least 2 apart, so there is static between them. `onStationChange` is called with `null` whenever the needle drifts off a station, so ignore that value if you only care about the last choice. Stations the needle passes on its way to a button's choice are skipped.
+
+With more than five stations, set `presets={false}` so the buttons don't get cramped on phones.
+
+The component is silent. Start your own audio in `onStationChange` if you want sound.
+
+## Accessibility
+
+The dial is a native range input. Arrow keys jump straight to the next station rather than moving through the static, and the station's name is read out. The push buttons say which station they pick. The knob is an extra for the pointer. With reduced motion turned on, the static is a still image and the needle jumps straight to its station.
+
+## Props
+
+| Prop              | Type                                      | Default      | Description                                                            |
+| ----------------- | ----------------------------------------- | ------------ | ---------------------------------------------------------------------- |
+| `stations`        | `RadioStation[]`                          | **Required** | Options, each with an `id`, `name`, `frequency` and optional `detail`. |
+| `min`             | `number`                                  | `88`         | Low end of the dial.                                                   |
+| `max`             | `number`                                  | `108`        | High end of the dial.                                                  |
+| `defaultStation`  | `string`                                  | `undefined`  | Id of the station tuned in at the start. Uses the first if left out.   |
+| `reach`           | `number`                                  | `1.1`        | How far a station carries before it is all static.                     |
+| `unit`            | `string`                                  | `"FM"`       | Unit after the frequency.                                              |
+| `label`           | `string`                                  | `"Tuner"`    | Names the dial for screen readers.                                     |
+| `presets`         | `boolean`                                 | `true`       | Shows a push button for every station.                                 |
+| `onStationChange` | `(station: RadioStation \| null) => void` | `undefined`  | Called when a station locks in or is lost.                             |
+| `className`       | `string`                                  | `undefined`  | Extra classes on the radio.                                            |

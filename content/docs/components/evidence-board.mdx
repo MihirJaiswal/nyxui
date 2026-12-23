@@ -1,0 +1,109 @@
+---
+title: Evidence Board
+date: 2026-12-22
+description: "A corkboard of pinned notes and photos tied together with string. Drag anything and the string swings along behind it."
+author: MihirJaiswal
+published: true
+tags: ["Interactive", "Animation"]
+---
+
+<ComponentPreview name="evidence-board-demo" />
+
+Evidence Board pins your content to cork and joins it with string, like the wall in a detective film. Drag a note and it lifts off the board while the string stretches, swings and settles. Every item takes any React content, so it can hold photos, notes or cards. Perfect for case studies, team pages, project maps, and telling a story that isn't a straight line.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/evidence-board.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="evidence-board" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { EvidenceBoard } from "@/components/ui/evidence-board";
+```
+
+```tsx
+<EvidenceBoard
+  label="Who ate the cake?"
+  items={[
+    {
+      id: "cat",
+      label: "Photo of the cat",
+      x: 25,
+      y: 20,
+      content: <CatPhoto />,
+    },
+    {
+      id: "cake",
+      label: "Photo of the cake",
+      x: 70,
+      y: 45,
+      rotate: 4,
+      content: <CakePhoto />,
+    },
+  ]}
+  strings={[["cat", "cake"]]}
+/>
+```
+
+`x` and `y` place the pin as a percentage of the board, and the item hangs below it. Leave room near the bottom, because items are cut off at the edge.
+
+Items keep their own size on small screens, so give them a smaller width there or use fewer of them. Don't put links or buttons inside an item, because pressing it starts a drag.
+
+## Accessibility
+
+Each item can be focused and moved with the arrow keys. Hold Shift to move further. The strings are also listed as text for screen readers. With reduced motion turned on, the string follows without swinging.
+
+## Props
+
+| Prop          | Type                 | Default            | Description                                |
+| ------------- | -------------------- | ------------------ | ------------------------------------------ |
+| `items`       | `EvidenceItem[]`     | **Required**       | What is pinned to the board.               |
+| `strings`     | `[string, string][]` | `[]`               | Pairs of item ids to tie together.         |
+| `stringColor` | `string`             | `"#D32F2F"`        | Colour of the string and pins.             |
+| `slack`       | `number`             | `0.35`             | How far the string hangs, from `0` to `1`. |
+| `label`       | `string`             | `"Evidence board"` | Names the board for screen readers.        |
+| `className`   | `string`             | `undefined`        | Extra classes on the board.                |
+
+### EvidenceItem
+
+| Field     | Type        | Description                        |
+| --------- | ----------- | ---------------------------------- |
+| `id`      | `string`    | Used by `strings`.                 |
+| `label`   | `string`    | Names the item for screen readers. |
+| `x`, `y`  | `number`    | Where the pin starts, in percent.  |
+| `rotate`  | `number`    | Tilt in degrees.                   |
+| `content` | `ReactNode` | The note, photo or clipping.       |

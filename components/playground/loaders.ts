@@ -30,7 +30,8 @@ const componentLoaders: Record<string, () => Promise<ComponentModule>> = {
     })),
   "water-ripple-effect": () => import("@/registry/ui/water-ripple-effect"),
   "custom-cursor": () => import("@/registry/ui/custom-cursor"),
-  "apple-glass-effect": () => import("@/registry/ui/apple-glass-effect"),
+  "apple-glass-effect": () =>
+    import("@/components/playground/wrappers/apple-glass-effect"),
   "bubble-background": () => import("@/registry/ui/bubble-background"),
   // Uses a playground wrapper — motion/react's `useInView` returns stale
   // `false` under the preview's Suspense boundary, so the real component
@@ -70,6 +71,22 @@ const componentLoaders: Record<string, () => Promise<ComponentModule>> = {
   "encrypt-text": () => import("@/registry/ui/encrypt-text"),
   "magnetic-button": () => import("@/registry/ui/magnetic-button"),
   "orbit-loader": () => import("@/registry/ui/orbit-loader"),
+  "confidence-text": () => import("@/registry/ui/confidence-text"),
+  "contact-sheet": () => import("@/registry/ui/contact-sheet"),
+  "evidence-board": () =>
+    import("@/components/playground/wrappers/evidence-board"),
+  "flip-dot-display": () => import("@/registry/ui/flip-dot-display"),
+  "lenticular-card": () =>
+    import("@/components/playground/wrappers/lenticular-card"),
+  "radio-tuner": () => import("@/registry/ui/radio-tuner"),
+  "risograph-image": () => import("@/registry/ui/risograph-image"),
+  "sand-garden": () => import("@/registry/ui/sand-garden"),
+  "slide-projector": () => import("@/registry/ui/slide-projector"),
+  stitch: () => import("@/registry/ui/stitch"),
+  "thermal-receipt": () =>
+    import("@/components/playground/wrappers/thermal-receipt"),
+  "zipper-reveal": () =>
+    import("@/components/playground/wrappers/zipper-reveal"),
 };
 
 /** Whether the playground can render `slug` live. */

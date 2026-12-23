@@ -169,11 +169,7 @@ export function ScoreReport({
         </Section>
       ) : null}
 
-      <Section
-        ruled={false}
-        className="flex flex-1"
-        innerClassName={cn(BAND, "w-full")}
-      >
+      <Section innerClassName={BAND}>
         <h2 className="text-xl font-medium tracking-tight text-foreground">
           Already good
         </h2>

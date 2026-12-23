@@ -1,0 +1,96 @@
+---
+title: Confidence Text
+date: 2026-12-22
+description: "Text that shows where an AI was guessing. Shaky words get a heavier underline, and opening one offers other readings to swap in."
+author: MihirJaiswal
+published: true
+tags: ["Typography", "Interactive"]
+---
+
+<ComponentPreview name="confidence-text-demo" />
+
+Confidence Text shows people which words an AI wasn't sure about, right where they are reading. The less certain the word, the heavier its wavy underline. Open one to see what else the model considered and how likely each reading was, then pick the right one. Perfect for transcripts, scanned documents, translations, and any tool where a wrong word matters.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/confidence-text.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion radix-ui
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="confidence-text" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ConfidenceText } from "@/components/ui/confidence-text";
+```
+
+```tsx
+<ConfidenceText
+  tokens={[
+    { text: "We reached the" },
+    {
+      text: " harbour",
+      confidence: 0.52,
+      alternatives: [{ text: "harvest", confidence: 0.31 }],
+    },
+    { text: " at dusk." },
+  ]}
+  onTextChange={(text) => save(text)}
+/>
+```
+
+Keep the space before a word inside its `text`, which is how most models return tokens. Only words below `threshold` are marked. Words without `alternatives` are underlined but can't be opened.
+
+If your model returns log probabilities, convert each one with `Math.exp(logprob)`. A model's confidence is a hint rather than a guarantee, so unmarked words can still be wrong.
+
+## Accessibility
+
+Each uncertain word is a button that announces how sure the model was. The menu works with arrow keys, Enter and Escape.
+
+## Props
+
+| Prop           | Type                    | Default      | Description                                         |
+| -------------- | ----------------------- | ------------ | --------------------------------------------------- |
+| `tokens`       | `ConfidenceToken[]`     | **Required** | The text, split wherever the confidence changes.    |
+| `threshold`    | `number`                | `0.8`        | Mark anything the model was less sure of than this. |
+| `onTextChange` | `(text, index) => void` | `undefined`  | Called with the full text when a word is chosen.    |
+| `className`    | `string`                | `undefined`  | Extra classes on the paragraph.                     |
+
+### ConfidenceToken
+
+| Field          | Type                     | Description                                                    |
+| -------------- | ------------------------ | -------------------------------------------------------------- |
+| `text`         | `string`                 | The words, including the space before them.                    |
+| `confidence`   | `number`                 | How sure the model was, from 0 to 1. Leave out for plain text. |
+| `alternatives` | `{ text, confidence }[]` | Other readings to offer.                                       |

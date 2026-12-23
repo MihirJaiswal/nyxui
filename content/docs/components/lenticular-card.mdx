@@ -1,0 +1,85 @@
+---
+title: Lenticular Card
+date: 2026-12-22
+description: "A ribbed plastic card holding two pictures. Tilt it with the pointer, a finger or the arrow keys and one picture turns into the other, rib by rib."
+author: MihirJaiswal
+published: true
+tags: ["Cards", "Interactive"]
+---
+
+<ComponentPreview name="lenticular-card-demo" />
+
+Lenticular Card recreates the ribbed postcards that show a different picture depending on how you hold them. Move across it and each plastic rib turns over at its own moment, so one picture breaks into strips and settles into the other. Both sides take any React content, and it works in every modern browser because the ribs are a plain CSS mask. Perfect for before and after shots, product reveals, and collectible style cards.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/lenticular-card.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="lenticular-card" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { LenticularCard } from "@/components/ui/lenticular-card";
+```
+
+```tsx
+<LenticularCard
+  label="Living room before and after the repaint"
+  front={<img src="/before.jpg" alt="" className="size-full object-cover" />}
+  back={<img src="/after.jpg" alt="" className="size-full object-cover" />}
+/>
+```
+
+Pictures that line up give the strongest effect: keep the same framing and change only the light, the colour or one object. Both sides are treated as pictures, so don't put links or buttons in them.
+
+Set the size with `className`, for example `w-96 aspect-video`.
+
+## Accessibility
+
+The card is a slider for keyboards: arrow keys tilt it, Home and End jump to either picture. With reduced motion turned on it stops swaying and rotating, but the pictures still change as you move across it.
+
+## Props
+
+| Prop        | Type        | Default      | Description                                                          |
+| ----------- | ----------- | ------------ | -------------------------------------------------------------------- |
+| `front`     | `ReactNode` | **Required** | Picture seen at rest and when tilted left.                           |
+| `back`      | `ReactNode` | **Required** | Picture seen when tilted right.                                      |
+| `label`     | `string`    | **Required** | Describes both pictures to screen readers.                           |
+| `ribs`      | `number`    | `44`         | Number of plastic ribs across the card.                              |
+| `spread`    | `number`    | `0.6`        | How unevenly the ribs turn: `0` is all together, `2` is a slow wipe. |
+| `maxTilt`   | `number`    | `16`         | Furthest the card rotates, in degrees.                               |
+| `sway`      | `boolean`   | `true`       | Rock the card gently while nobody is touching it.                    |
+| `className` | `string`    | `undefined`  | Extra classes on the card.                                           |

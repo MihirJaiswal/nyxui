@@ -10,12 +10,7 @@ export const global: Messages["global"] = {
     tools: "Herramientas",
     pricing: "Precios",
   },
-  score: {
-    title: "Puntúa mi sitio",
-    description:
-      "Obtén una puntuación de diseño para cualquier web, con mejoras concretas.",
-    button: "Ver mi puntuación",
-  },
+  score: { title: "Puntúa mi sitio" },
   navbar: {
     search: "Buscar",
     toggleTheme: "Cambiar tema",

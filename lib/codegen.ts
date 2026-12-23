@@ -58,10 +58,22 @@ export function generateJsxCode(
   config: ComponentConfig,
 ): string {
   const expandedConfig = expandDottedConfig(config);
-  const propsString = Object.entries(expandedConfig)
-    .filter(([key, value]) => key !== "children" && value !== undefined)
-    .map(([key, value]) => `  ${key}=${formatPropValue(value)}`)
-    .join("\n");
+  const inlined = new Set(["children", ...(component.previewOnly ?? [])]);
+  const codeProps = Object.entries(component.codeProps ?? {}).map(
+    ([key, source]) => {
+      const code = source.replace(/%(\w+)%/g, (_match, name: string) => {
+        inlined.add(name);
+        return JSON.stringify(expandedConfig[name] ?? null, null, 2);
+      });
+      return `  ${key}={${code}}`;
+    },
+  );
+  const propsString = [
+    ...codeProps,
+    ...Object.entries(expandedConfig)
+      .filter(([key, value]) => !inlined.has(key) && value !== undefined)
+      .map(([key, value]) => `  ${key}=${formatPropValue(value)}`),
+  ].join("\n");
 
   const children = expandedConfig.children;
 

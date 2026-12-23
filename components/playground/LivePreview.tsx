@@ -201,7 +201,9 @@ const LivePreview = ({
     const previewKey =
       componentKey === "music-player"
         ? `${refreshKey}-${config.currentIndex}-${config.autoPlay}`
-        : refreshKey;
+        : component.restartOn
+          ? `${refreshKey}-${JSON.stringify(component.restartOn.map((name) => config[name]))}`
+          : refreshKey;
 
     if (componentKey === "music-player") {
       previewProps.onTrackChange = (_track: unknown, index: number) =>

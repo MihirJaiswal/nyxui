@@ -47,6 +47,7 @@ export function GET() {
     `- [Templates](${externalLinks.site}/templates): Full-page starters.`,
     `- [Playground](${externalLinks.site}/playground): Interactive component explorer.`,
     `- [Design Tools](${externalLinks.site}/tools): Free in-browser CSS generators (box-shadow, mesh gradient, background pattern, clip-path, SVG line drawing, color converter).`,
+    `- [Score My Site](${externalLinks.site}/score): Free website design checker. Scores any public page out of 100 on typography, color, layout, motion, accessibility and polish, with specific fixes.`,
     `- [Agent Skills](${externalLinks.site}/skills): SKILL.md files that teach coding agents frontend UI craft; a few are free, the rest are Nyx UI Pro.`,
     `- [Pricing](${externalLinks.site}/pro): Nyx UI Pro plans.`,
     "",

@@ -23,6 +23,18 @@ import {
   PLAYGROUND_STORAGE_KEY,
 } from "@/lib/config-utils";
 
+/** What else changes when `property` is set to one of its presets. */
+function presetConfig(
+  componentKey: string,
+  property: string,
+  value: ComponentPropValue,
+): ComponentConfig {
+  const presets = componentRegistry[componentKey]?.presets;
+  return presets?.property === property
+    ? (presets.values[String(value)] ?? {})
+    : {};
+}
+
 export function usePlaygroundState(initialComponent?: string) {
   const [selectedComponent, setSelectedComponent] = useState<string>(
     initialComponent || "",
@@ -112,10 +124,11 @@ export function usePlaygroundState(initialComponent?: string) {
     (property: string, value: ComponentPropValue) => {
       setComponentConfig((prev) => ({
         ...prev,
+        ...presetConfig(selectedComponent, property, value),
         [property]: value,
       }));
     },
-    [],
+    [selectedComponent],
   );
 
   const handleResetCurrent = useCallback(() => {
@@ -137,6 +150,7 @@ export function usePlaygroundState(initialComponent?: string) {
 
       setComponentConfig((prev) => ({
         ...prev,
+        ...presetConfig(selectedComponent, property, prop.default),
         [property]: prop.default,
       }));
     },

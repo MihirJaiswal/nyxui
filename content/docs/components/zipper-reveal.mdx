@@ -1,0 +1,86 @@
+---
+title: Zipper Reveal
+date: 2026-12-22
+description: "A panel closed by a working zip. Drag the pull and the teeth part behind it until the cover falls open."
+author: MihirJaiswal
+published: true
+tags: ["Interactive", "Animation"]
+---
+
+<ComponentPreview name="zipper-reveal-demo" />
+
+Zipper Reveal hides content behind a cover that really unzips. The teeth lock together below the pull and fan apart above it, following the curve of the fabric. The tab swings with your hand, and the cover gathers and casts a shadow along the seam. Pull it to the bottom and the cover falls away to the sides, and you can zip it back up again. Perfect for invitations, launch teasers, gift cards, and playful onboarding.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/zipper-reveal.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="zipper-reveal" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ZipperReveal } from "@/components/ui/zipper-reveal";
+```
+
+```tsx
+<ZipperReveal
+  label="Unzip the invitation"
+  cover={<div className="size-full bg-red-600" />}
+>
+  <div className="h-96 p-8">You found it.</div>
+</ZipperReveal>
+```
+
+The content sets the height, and `cover` stretches to match, so give the cover `size-full`. Stitching, creases and shading are added on top of any cover, so a flat colour works too. Set the width with `className`.
+
+The content uses the `inert` attribute until the zip is open, which needs React 19.
+
+## Accessibility
+
+The pull is a slider: arrow keys move it, and Home and End close or open it fully. Links and buttons inside can't be reached until the zip is open. Don't put anything essential behind it. With reduced motion turned on, the cover opens without animating.
+
+## Props
+
+| Prop           | Type                      | Default      | Description                                          |
+| -------------- | ------------------------- | ------------ | ---------------------------------------------------- |
+| `children`     | `ReactNode`               | **Required** | What is inside.                                      |
+| `cover`        | `ReactNode`               | **Required** | The fabric the zip is sewn into.                     |
+| `label`        | `string`                  | `"Zip"`      | Names the zip for screen readers.                    |
+| `metal`        | `string`                  | `"#D8B45A"`  | Colour of the teeth and pull.                        |
+| `tape`         | `string`                  | `"#23262E"`  | Colour of the fabric tape beside the teeth.          |
+| `thread`       | `string`                  | `"#F4E7D3"`  | Colour of the stitching along the zip.               |
+| `onOpenChange` | `(open: boolean) => void` | `undefined`  | Called when the zip is fully opened or closed again. |
+| `className`    | `string`                  | `undefined`  | Extra classes on the panel, such as its width.       |

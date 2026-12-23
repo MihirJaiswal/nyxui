@@ -1,0 +1,86 @@
+---
+title: Contact Sheet
+date: 2026-12-22
+description: "A gallery of film negatives on a light table. The loupe turns whatever is under it into a finished colour photo."
+author: MihirJaiswal
+published: true
+tags: ["Image", "Interactive"]
+---
+
+<ComponentPreview name="contact-sheet-demo" />
+
+Contact Sheet lays out photos as strips of colour negatives on a light table. Slide the loupe over a frame and it appears magnified and in full colour, just as a photographer would check a roll. Click a frame to circle it in red grease pencil. Perfect for photography portfolios, picking favourites from a shoot, and any gallery worth exploring slowly.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/contact-sheet.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="contact-sheet" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ContactSheet } from "@/components/ui/contact-sheet";
+```
+
+```tsx
+<ContactSheet
+  frames={[
+    { src: "/ridge.jpg", alt: "Snowy ridge at sunset" },
+    { src: "/tower.jpg", alt: "Tokyo Tower above a wet street" },
+    { src: "/door.jpg", alt: "Carved front door" },
+  ]}
+  onPickedChange={(picked) => save(picked)}
+/>
+```
+
+Use ordinary colour photos: the negative look is added for you. Frames are cropped to 3:2. Each photo appears twice, once on the sheet and once in the loupe, but is only downloaded once.
+
+## Accessibility
+
+Every frame is a toggle button named after its `alt` text. Tabbing to a frame brings the loupe to it, and Enter or Space circles it. With reduced motion turned on, the loupe follows without easing and circles appear already drawn.
+
+## Props
+
+| Prop             | Type                         | Default      | Description                                                    |
+| ---------------- | ---------------------------- | ------------ | -------------------------------------------------------------- |
+| `frames`         | `{ src, alt }[]`             | **Required** | Photos on the roll.                                            |
+| `columns`        | `number`                     | `3`          | Frames on each strip of film.                                  |
+| `loupeSize`      | `number`                     | `190`        | Widest the loupe gets, in pixels. It shrinks on small screens. |
+| `zoom`           | `number`                     | `1.7`        | How much the loupe magnifies.                                  |
+| `film`           | `string`                     | `"NYX 400"`  | Printed along the edge of the film.                            |
+| `defaultPicked`  | `number[]`                   | `[]`         | Frames circled at the start, by index.                         |
+| `onPickedChange` | `(picked: number[]) => void` | `undefined`  | Called when a frame is circled or cleared.                     |
+| `className`      | `string`                     | `undefined`  | Extra classes on the light table.                              |

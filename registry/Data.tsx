@@ -55,6 +55,114 @@ export const componentsData: ComponentsData = {
     docs: "Introduction",
   },
   components: {
+    "evidence-board": {
+      title: "Evidence Board",
+      tags: ["Interactive", "Animation"],
+      description:
+        "A corkboard of pinned notes and photos tied together with string. Drag anything and the string swings along behind it.",
+      image: "/assets/images/showcase/components/evidence-board.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "sand-garden": {
+      title: "Sand Garden",
+      tags: ["Background", "Interactive"],
+      description:
+        "A tray of real-looking sand to rake. Grooves are carved and lit as you move over it, cutting through the ones already there.",
+      image: "/assets/images/showcase/components/sand-garden.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "slide-projector": {
+      title: "Slide Projector",
+      tags: ["Image", "Animation"],
+      description:
+        "A slideshow in a dark room. The tray turns, the next slide drops in, and the picture hunts for focus on the screen.",
+      image: "/assets/images/showcase/components/slide-projector.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "confidence-text": {
+      title: "Confidence Text",
+      tags: ["Typography", "Interactive"],
+      description:
+        "Text that shows where an AI was guessing. Shaky words get a heavier underline, and opening one offers other readings to swap in.",
+      image: "/assets/images/showcase/components/confidence-text.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "contact-sheet": {
+      title: "Contact Sheet",
+      tags: ["Image", "Interactive"],
+      description:
+        "A gallery of film negatives on a light table. The loupe turns whatever is under it into a finished colour photo.",
+      image: "/assets/images/showcase/components/contact-sheet.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "radio-tuner": {
+      title: "Radio Tuner",
+      tags: ["Interactive", "Animation"],
+      description:
+        "A picker built like an old wooden radio. Turn the knob through the static until an option comes in clearly.",
+      image: "/assets/images/showcase/components/radio-tuner.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "zipper-reveal": {
+      title: "Zipper Reveal",
+      tags: ["Interactive", "Animation"],
+      description:
+        "A panel closed by a working zip. Drag the pull and the teeth part behind it until the cover falls open.",
+      image: "/assets/images/showcase/components/zipper-reveal.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "thermal-receipt": {
+      title: "Thermal Receipt",
+      tags: ["Cards", "Animation"],
+      description:
+        "Prints an order out of a slot one line at a time. Pull the paper down to tear it off.",
+      image: "/assets/images/showcase/components/thermal-receipt.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "risograph-image": {
+      title: "Risograph Image",
+      tags: ["Image", "Visual Effects"],
+      description:
+        "Reprints any photo as a risograph, with a few spot-colour inks laid slightly out of line. Move across it to push the layers apart.",
+      image: "/assets/images/showcase/components/risograph-image.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "lenticular-card": {
+      title: "Lenticular Card",
+      tags: ["Cards", "Interactive"],
+      description:
+        "A ribbed plastic card holding two pictures. Tilt it with the pointer, a finger or the arrow keys and one picture turns into the other, rib by rib.",
+      image: "/assets/images/showcase/components/lenticular-card.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    stitch: {
+      title: "Stitch",
+      tags: ["Animation", "Interactive"],
+      description:
+        "Embroiders any SVG path onto the page one thread at a time, with fills, satin borders and a working needle.",
+      image: "/assets/images/showcase/components/stitch.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
+    "flip-dot-display": {
+      title: "Flip-Dot Display",
+      tags: ["Animation", "Interactive"],
+      description:
+        "An old bus sign made of discs that physically flip between dark and bright to spell text, draw pictures or tell the time.",
+      image: "/assets/images/showcase/components/flip-dot-display.jpg",
+      isNew: true,
+      imageClassName: "object-cover",
+    },
     "shining-card": {
       title: "Shining Card",
       tags: ["Cards", "Animation"],
@@ -118,7 +226,6 @@ export const componentsData: ComponentsData = {
       tags: ["Effects", "Cards"],
       description:
         "Rotating conic-gradient border with a soft inner glow halo, for AI-brand card treatments.",
-      // TODO: replace with a dedicated showcase image for halo-ring.
       image: "/assets/images/showcase/components/halo-ring.avif",
       imageClassName: "object-cover",
       isNew: true,
@@ -139,7 +246,7 @@ export const componentsData: ComponentsData = {
       title: "Pop Text",
       tags: ["Typography", "Interactive"],
       description:
-        "A heading whose letters swell when hovered — the hovered letter is boldest and the effect fades across its neighbors.",
+        "A heading whose letters swell smoothly around the cursor and settle back when it leaves.",
       // TODO: replace with a dedicated showcase image for pop-text.
       image: "/assets/images/showcase/components/pop-text.avif",
       imageClassName: "object-contain",
@@ -341,7 +448,8 @@ export const componentsData: ComponentsData = {
     "apple-glass-effect": {
       title: "Apple Glass Effect",
       tags: ["Effects", "Glassmorphism", "Interactive"],
-      description: "A customizable Apple Glass effect component.",
+      description:
+        "A pane of liquid glass that bends, splits and magnifies whatever is behind its edges.",
       image: "/assets/images/showcase/components/apple-glass-effect.avif",
       isNew: true,
       imageClassName: "object-cover scale-101",

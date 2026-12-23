@@ -1,0 +1,90 @@
+---
+title: Thermal Receipt
+date: 2026-12-22
+description: "Prints an order out of a slot one line at a time. Pull the paper down to tear it off."
+author: MihirJaiswal
+published: true
+tags: ["Cards", "Animation"]
+---
+
+<ComponentPreview name="thermal-receipt-demo" />
+
+Thermal Receipt prints an order summary the way a till does, feeding the paper out of a slot line by line. When it is finished, drag the paper down and it rips off along a zigzag edge. The text is real text, so it can be read out and translated. Perfect for order confirmations, pricing summaries, and end of year recaps.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/thermal-receipt.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="thermal-receipt" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ThermalReceipt } from "@/components/ui/thermal-receipt";
+```
+
+```tsx
+<ThermalReceipt
+  title="Early Bird"
+  subtitle="14 Mill Lane"
+  lines={[
+    { label: "2 Flat white", value: "8.40" },
+    { label: "1 Rye loaf", value: "6.50" },
+    "rule",
+    { label: "TOTAL", value: "$14.90", strong: true },
+  ]}
+  footer="See you tomorrow"
+/>
+```
+
+Printing starts when the receipt scrolls into view. To print another, change its `key`. The barcode is decorative and can't be scanned.
+
+## Accessibility
+
+The Tear off button does the same as pulling the paper. With reduced motion turned on, the whole receipt appears at once and fades away when torn.
+
+## Props
+
+| Prop        | Type                        | Default      | Description                                                                                           |
+| ----------- | --------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `title`     | `string`                    | **Required** | Printed large at the top.                                                                             |
+| `lines`     | `(ReceiptLine \| "rule")[]` | **Required** | Lines to print, each with a `label` and optional `value` and `strong`. `"rule"` prints a dashed line. |
+| `subtitle`  | `string`                    | `undefined`  | Small print under the title. Use `\n` for a new line.                                                 |
+| `footer`    | `string`                    | `undefined`  | Message at the bottom.                                                                                |
+| `code`      | `string`                    | `undefined`  | Prints a decorative barcode with this text under it.                                                  |
+| `speed`     | `number`                    | `130`        | Milliseconds between one line and the next.                                                           |
+| `onPrinted` | `() => void`                | `undefined`  | Called once the last line is out.                                                                     |
+| `onTear`    | `() => void`                | `undefined`  | Called when the receipt is torn off.                                                                  |
+| `className` | `string`                    | `undefined`  | Extra classes on the wrapper.                                                                         |

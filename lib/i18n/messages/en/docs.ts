@@ -277,11 +277,8 @@ export const docs = {
     noComponents: "No components found",
     copyLink: "Copy playground link",
     resetAll: "Reset all props",
-    searchProps: "Search props...",
-    clearSearch: "Clear search",
     // {label} is a prop label, e.g. "Reset Speed".
     resetProp: "Reset {label}",
-    noPropsMatch: "No props match your search.",
     // Boolean switch state.
     enabled: "Enabled",
     disabled: "Disabled",

@@ -1,0 +1,106 @@
+---
+title: Stitch
+date: 2026-12-22
+description: "Embroiders any SVG path onto the page one thread at a time, with fills, satin borders and a working needle."
+author: MihirJaiswal
+published: true
+tags: ["Animation", "Interactive"]
+---
+
+<ComponentPreview name="stitch-demo" />
+
+Stitch turns SVG paths into embroidery and sews them in front of the reader, one thread at a time. Every stitch is drawn with its own shadow, highlight and slight colour variation, so the finished piece looks like cloth rather than a hatch pattern. Fill shapes with rows of thread, wrap them in a satin border, or run a simple dashed line. Perfect for logo reveals, badges, and brands with a handmade feel.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/stitch.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="stitch" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { Stitch } from "@/components/ui/stitch";
+```
+
+```tsx
+<Stitch
+  label="Embroidered heart"
+  viewBox={[100, 100]}
+  thread={1}
+  stitchLength={6}
+  shapes={[
+    {
+      d: "M50 88C10 60 8 36 22 22S46 20 50 34C54 20 64 8 78 22S90 60 50 88Z",
+      color: "#E2452F",
+      angle: 30,
+    },
+  ]}
+/>
+```
+
+Shapes are sewn in order, so put the background first. Copy the `d` value out of any SVG and set `viewBox` to the width and height of that file.
+
+There are three kinds of stitch:
+
+```tsx
+{ d, color, type: "fill", angle: 45 } // rows of thread inside the path (default)
+{ d, color, type: "satin", width: 8 } // a thick band along the path
+{ d, color, type: "running" } // single dashes along the path
+```
+
+To sew the piece again, change its `key`.
+
+## Accessibility
+
+The picture is announced through `label`. With reduced motion turned on, the finished embroidery appears at once with no needle.
+
+## Props
+
+| Prop           | Type               | Default      | Description                                           |
+| -------------- | ------------------ | ------------ | ----------------------------------------------------- |
+| `shapes`       | `StitchShape[]`    | **Required** | Paths to sew, in order.                               |
+| `label`        | `string`           | **Required** | Describes the finished picture to screen readers.     |
+| `viewBox`      | `[number, number]` | `[200, 200]` | Width and height of the space the paths are drawn in. |
+| `duration`     | `number`           | `5`          | Seconds the whole piece takes to sew.                 |
+| `thread`       | `number`           | `1.6`        | Thickness of the thread, in `viewBox` units.          |
+| `stitchLength` | `number`           | `9`          | Length of one stitch, in `viewBox` units.             |
+| `needle`       | `boolean`          | `true`       | Show the needle while sewing.                         |
+| `onComplete`   | `() => void`       | `undefined`  | Called when the last stitch lands.                    |
+| `className`    | `string`           | `undefined`  | Extra classes on the wrapper, such as its width.      |
+
+## Related tool
+
+Draw a path and copy its SVG with the free [SVG Line Drawing Animation Generator](/tools/svg-line-drawing-animation).

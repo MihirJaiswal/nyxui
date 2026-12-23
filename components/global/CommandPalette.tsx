@@ -7,7 +7,6 @@ import {
   Blocks,
   Box,
   FileText,
-  Gauge,
   Home,
   LayoutTemplate,
   Play,
@@ -101,15 +100,6 @@ function getStaticCommands(t: Messages): CommandEntry[] {
       keywords:
         "tools generator box shadow mesh gradient background pattern clip path svg line draw color contrast palette",
       icon: Wrench,
-    },
-    {
-      id: "score",
-      section: "Pages",
-      title: t.global.score.title,
-      description: t.global.score.description,
-      href: siteLinks.score,
-      keywords: "score my site design checker audit review rate website",
-      icon: Gauge,
     },
     {
       id: "playground",

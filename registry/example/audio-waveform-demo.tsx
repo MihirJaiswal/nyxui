@@ -27,8 +27,73 @@ const formatTime = (seconds: number): string => {
   return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 };
 
-const keyClass =
-  "flex items-center justify-center rounded-full outline-none transition-transform active:translate-y-px active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900";
+interface TapeKeyProps {
+  label: string;
+  onClick: () => void;
+  /** Any CSS colour. The highlights and side wall are mixed from it. */
+  color: string;
+  /** Stays down, like a tape deck key while the tape runs. */
+  latched?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}
+
+/** A low key set flush in the case. Pressing it turns its shading inward. */
+const TapeKey = ({
+  label,
+  onClick,
+  color,
+  latched = false,
+  className,
+  children,
+}: TapeKeyProps) => (
+  <button
+    type="button"
+    aria-label={label}
+    onClick={onClick}
+    className={cn(
+      "group relative shrink-0 rounded-full p-0.75 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 focus-visible:outline-solid",
+      className,
+    )}
+    style={{
+      // The groove around the key, with light catching its lower edge.
+      backgroundImage: "linear-gradient(180deg, #8C8C8C, #B4B4B4)",
+      boxShadow:
+        "inset 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 0 rgb(255 255 255 / 0.85)",
+    }}
+  >
+    <span
+      className="relative flex size-full items-center justify-center rounded-full"
+      style={{
+        backgroundImage: `linear-gradient(180deg, color-mix(in srgb, ${color}, white 22%), ${color} 50%, color-mix(in srgb, ${color}, black 9%))`,
+        boxShadow:
+          "inset 0 1px 1px rgb(255 255 255 / 0.65), inset 0 -2px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 6px rgb(0 0 0 / 0.16)",
+      }}
+    >
+      {/* The same cap pushed in: shaded from above, no highlight. */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 rounded-full transition-opacity duration-100 group-active:opacity-100 motion-reduce:transition-none",
+          latched ? "opacity-100" : "opacity-0",
+        )}
+        style={{
+          backgroundImage: `linear-gradient(180deg, color-mix(in srgb, ${color}, black 16%), color-mix(in srgb, ${color}, black 4%))`,
+          boxShadow:
+            "inset 0 3px 6px rgb(0 0 0 / 0.3), inset 0 -1px 0 rgb(255 255 255 / 0.25)",
+        }}
+      />
+      <span className="relative transition-transform duration-100 group-active:scale-95 motion-reduce:transition-none">
+        {children}
+      </span>
+    </span>
+  </button>
+);
+
+/** Cut into the cap: dark inside the top edge, light on the bottom one. */
+const ENGRAVED = "drop-shadow(0 1px 0 rgb(255 255 255 / 0.9))";
+/** Raised paint on the coloured key. */
+const PRINTED = "drop-shadow(0 1px 1px rgb(0 0 0 / 0.25))";
 
 /** A pocket tape player: the waveform is its screen, the keys drive it. */
 export const AudioWaveformDemo = () => {
@@ -109,7 +174,7 @@ export const AudioWaveformDemo = () => {
                   aria-pressed={mode === value}
                   onClick={() => setMode(value)}
                   className={cn(
-                    "rounded-full px-3 py-1 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-neutral-50",
+                    "rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-neutral-50",
                     mode === value
                       ? "bg-neutral-50 text-neutral-950"
                       : "text-neutral-400 hover:text-neutral-50",
@@ -134,37 +199,53 @@ export const AudioWaveformDemo = () => {
               backgroundRepeat: "round",
             }}
           />
-          <button
-            type="button"
-            aria-label={`Back ${SKIP_SECONDS} seconds`}
+          <TapeKey
+            label={`Back ${SKIP_SECONDS} seconds`}
             onClick={() => skip(-SKIP_SECONDS)}
-            className={cn(keyClass, "size-11 bg-neutral-50 smooth-shadow-md")}
+            color="#EDEDEA"
+            className="size-12"
           >
-            <RotateCcw aria-hidden="true" className="size-4" />
-          </button>
-          <button
-            type="button"
-            aria-label={playing ? "Pause" : "Play"}
+            <RotateCcw
+              aria-hidden="true"
+              className="size-4 text-neutral-700"
+              strokeWidth={2.5}
+              style={{ filter: ENGRAVED }}
+            />
+          </TapeKey>
+          <TapeKey
+            label={playing ? "Pause" : "Play"}
             onClick={() => handle.current?.toggle()}
-            className={cn(
-              keyClass,
-              "size-14 bg-brand text-white smooth-shadow-md",
-            )}
+            color="var(--color-brand)"
+            latched={playing}
+            className="size-15"
           >
             {playing ? (
-              <Pause aria-hidden="true" className="size-5 fill-current" />
+              <Pause
+                aria-hidden="true"
+                className="size-5 fill-current text-white"
+                style={{ filter: PRINTED }}
+              />
             ) : (
-              <Play aria-hidden="true" className="ml-0.5 size-5 fill-current" />
+              <Play
+                aria-hidden="true"
+                className="ml-0.5 size-5 fill-current text-white"
+                style={{ filter: PRINTED }}
+              />
             )}
-          </button>
-          <button
-            type="button"
-            aria-label={`Forward ${SKIP_SECONDS} seconds`}
+          </TapeKey>
+          <TapeKey
+            label={`Forward ${SKIP_SECONDS} seconds`}
             onClick={() => skip(SKIP_SECONDS)}
-            className={cn(keyClass, "size-11 bg-neutral-50 smooth-shadow-md")}
+            color="#EDEDEA"
+            className="size-12"
           >
-            <RotateCw aria-hidden="true" className="size-4" />
-          </button>
+            <RotateCw
+              aria-hidden="true"
+              className="size-4 text-neutral-700"
+              strokeWidth={2.5}
+              style={{ filter: ENGRAVED }}
+            />
+          </TapeKey>
         </div>
       </div>
     </div>

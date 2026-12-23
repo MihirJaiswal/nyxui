@@ -19,6 +19,18 @@ export interface ComponentDefinition {
   dependencies?: string[];
   registryDependencies?: string[];
   props: Record<string, ComponentProp>;
+  /**
+   * Props the panel can't hold, such as JSX, as source for the copied code.
+   * `%name%` becomes the value of that panel prop, which is then left out of
+   * the code because only the playground wrapper knows it.
+   */
+  codeProps?: Record<string, string>;
+  /** Panel props only the playground wrapper knows, left out of the code. */
+  previewOnly?: string[];
+  /** Picking a value of `property` also sets the props listed for it. */
+  presets?: { property: string; values: Record<string, ComponentConfig> };
+  /** Props the component only reads once; changing one restarts the preview. */
+  restartOn?: string[];
 }
 
 export interface ComponentRegistry {

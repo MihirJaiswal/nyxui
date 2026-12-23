@@ -1,0 +1,101 @@
+---
+title: Flip-Dot Display
+date: 2026-12-22
+description: "An old bus sign made of discs that physically flip between dark and bright to spell text, draw pictures or tell the time."
+author: MihirJaiswal
+published: true
+tags: ["Animation", "Interactive"]
+---
+
+<ComponentPreview name="flip-dot-display-demo" />
+
+Flip-Dot Display recreates the electromechanical signs found on old buses and in train stations. Every pixel is a disc that hinges over from its dark side to its bright side, and changes sweep across the board column by column. Run the pointer over it to flip discs by hand. It draws on a single canvas and stops working when nothing is moving. Perfect for clocks, status boards, countdowns, and event pages.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/flip-dot-display.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="flip-dot-display" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+### Clock
+
+Pass a new string whenever you like. Only the discs that differ will flip.
+
+<ComponentPreview name="flip-dot-display-demo1" />
+
+## Usage
+
+```tsx
+import { FlipDotDisplay } from "@/components/ui/flip-dot-display";
+```
+
+```tsx
+<FlipDotDisplay frames={["42 Harbour\nvia Market", "Mind\nthe step"]} />
+```
+
+Text is shown in capitals using letters, digits and common punctuation. Any other character appears as a question mark. Each letter is up to 5 discs wide and 7 tall, and text that doesn't fit is cut off, so raise `columns` for longer lines.
+
+To draw a picture, use `#` for every lit disc:
+
+```tsx
+<FlipDotDisplay
+  columns={24}
+  rows={11}
+  frames={{
+    label: "A heart",
+    pixels: [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."],
+  }}
+/>
+```
+
+## Accessibility
+
+The board is announced as an image named after the current text, or the `label` of a picture. With reduced motion turned on, frames change without flipping and the discs ignore the pointer.
+
+## Props
+
+| Prop          | Type                             | Default      | Description                                            |
+| ------------- | -------------------------------- | ------------ | ------------------------------------------------------ |
+| `frames`      | `FlipDotFrame \| FlipDotFrame[]` | **Required** | Text or pictures to show. Several frames rotate.       |
+| `columns`     | `number`                         | `56`         | Discs across the board.                                |
+| `rows`        | `number`                         | `16`         | Discs down the board. One line of text needs 7.        |
+| `interval`    | `number`                         | `3500`       | Milliseconds each frame stays up.                      |
+| `sweep`       | `number`                         | `14`         | Milliseconds between one column flipping and the next. |
+| `onColor`     | `string`                         | `"#F4E04D"`  | Bright side of the disc.                               |
+| `offColor`    | `string`                         | `"#24262B"`  | Dark side of the disc.                                 |
+| `interactive` | `boolean`                        | `true`       | Let the pointer flip discs as it passes over.          |
+| `className`   | `string`                         | `undefined`  | Extra classes on the board.                            |

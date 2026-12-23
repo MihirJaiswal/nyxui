@@ -88,7 +88,7 @@ export const PlaygroundContent = ({
   }, [sidebarSizes]);
 
   const sidebarPanelContent = selectedComponent ? (
-    <div className="min-h-0 flex-1 overflow-y-auto p-4 scrollbar-no">
+    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-no">
       <PropertyEditor
         component={componentRegistry[selectedComponent]}
         components={componentRegistry}

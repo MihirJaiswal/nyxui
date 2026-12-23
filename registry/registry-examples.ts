@@ -38,7 +38,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Halo Ring Demo",
     description:
-      "Example of an AI chat card wrapped in a rotating conic gradient halo.",
+      "A flight assistant whose ring speeds up and glows while it finds an answer.",
     registryDependencies: ["https://nyxui.com/r/halo-ring.json"],
     files: [
       {
@@ -688,7 +688,8 @@ export const examples: Registry["items"] = [
     name: "apple-glass-effect-demo",
     type: "registry:example",
     title: "Apple Glass Effect Demo",
-    description: "Example showing an Apple Glass Effect.",
+    description:
+      "A draggable pane of liquid glass over a lock screen, with a picker for its looks.",
     registryDependencies: ["https://nyxui.com/r/apple-glass-effect.json"],
     files: [
       {
@@ -865,6 +866,193 @@ export const examples: Registry["items"] = [
         path: "registry/example/card-stack-demo.tsx",
         type: "registry:example",
         target: "components/card-stack-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "lenticular-card-demo",
+    type: "registry:example",
+    title: "Lenticular Card Demo",
+    description:
+      "A harbour postcard that turns from sunset to night as you tilt it.",
+    registryDependencies: ["https://nyxui.com/r/lenticular-card.json"],
+    files: [
+      {
+        path: "registry/example/lenticular-card-demo.tsx",
+        type: "registry:example",
+        target: "components/lenticular-card-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "stitch-demo",
+    type: "registry:example",
+    title: "Stitch Demo",
+    description: "A camp patch sewn thread by thread, with a satin border.",
+    registryDependencies: ["https://nyxui.com/r/stitch.json"],
+    files: [
+      {
+        path: "registry/example/stitch-demo.tsx",
+        type: "registry:example",
+        target: "components/stitch-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "flip-dot-display-demo",
+    type: "registry:example",
+    title: "Flip-Dot Display Demo",
+    description:
+      "A bus destination sign that rotates through stops and a picture of a bus.",
+    registryDependencies: ["https://nyxui.com/r/flip-dot-display.json"],
+    files: [
+      {
+        path: "registry/example/flip-dot-display-demo.tsx",
+        type: "registry:example",
+        target: "components/flip-dot-display-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "flip-dot-display-demo1",
+    type: "registry:example",
+    title: "Flip-Dot Display Clock Demo",
+    description: "A live clock on a flip-dot board.",
+    registryDependencies: ["https://nyxui.com/r/flip-dot-display.json"],
+    files: [
+      {
+        path: "registry/example/flip-dot-display-demo1.tsx",
+        type: "registry:example",
+        target: "components/flip-dot-display-demo1.tsx",
+      },
+    ],
+  },
+  {
+    name: "confidence-text-demo",
+    type: "registry:example",
+    title: "Confidence Text Demo",
+    description:
+      "A handwritten letter read by an AI, with the uncertain words marked and correctable.",
+    registryDependencies: ["https://nyxui.com/r/confidence-text.json"],
+    files: [
+      {
+        path: "registry/example/confidence-text-demo.tsx",
+        type: "registry:example",
+        target: "components/confidence-text-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "contact-sheet-demo",
+    type: "registry:example",
+    title: "Contact Sheet Demo",
+    description:
+      "Six negatives on a light table with a loupe that develops them.",
+    registryDependencies: ["https://nyxui.com/r/contact-sheet.json"],
+    files: [
+      {
+        path: "registry/example/contact-sheet-demo.tsx",
+        type: "registry:example",
+        target: "components/contact-sheet-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "radio-tuner-demo",
+    type: "registry:example",
+    title: "Radio Tuner Demo",
+    description: "A lit radio dial with four stations and static in between.",
+    registryDependencies: ["https://nyxui.com/r/radio-tuner.json"],
+    files: [
+      {
+        path: "registry/example/radio-tuner-demo.tsx",
+        type: "registry:example",
+        target: "components/radio-tuner-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "zipper-reveal-demo",
+    type: "registry:example",
+    title: "Zipper Reveal Demo",
+    description: "A quilted cover that unzips to show a camping invitation.",
+    registryDependencies: ["https://nyxui.com/r/zipper-reveal.json"],
+    files: [
+      {
+        path: "registry/example/zipper-reveal-demo.tsx",
+        type: "registry:example",
+        target: "components/zipper-reveal-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "thermal-receipt-demo",
+    type: "registry:example",
+    title: "Thermal Receipt Demo",
+    description:
+      "A bakery receipt that prints, tears off and prints the next order.",
+    registryDependencies: ["https://nyxui.com/r/thermal-receipt.json"],
+    files: [
+      {
+        path: "registry/example/thermal-receipt-demo.tsx",
+        type: "registry:example",
+        target: "components/thermal-receipt-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "risograph-image-demo",
+    type: "registry:example",
+    title: "Risograph Image Demo",
+    description: "A Tokyo photo printed in three different sets of ink.",
+    registryDependencies: ["https://nyxui.com/r/risograph-image.json"],
+    files: [
+      {
+        path: "registry/example/risograph-image-demo.tsx",
+        type: "registry:example",
+        target: "components/risograph-image-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "evidence-board-demo",
+    type: "registry:example",
+    title: "Evidence Board Demo",
+    description: "A corkboard investigation into who ate the cake.",
+    registryDependencies: ["https://nyxui.com/r/evidence-board.json"],
+    files: [
+      {
+        path: "registry/example/evidence-board-demo.tsx",
+        type: "registry:example",
+        target: "components/evidence-board-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "sand-garden-demo",
+    type: "registry:example",
+    title: "Sand Garden Demo",
+    description: "A sand garden with three stones and a button to start again.",
+    registryDependencies: ["https://nyxui.com/r/sand-garden.json"],
+    files: [
+      {
+        path: "registry/example/sand-garden-demo.tsx",
+        type: "registry:example",
+        target: "components/sand-garden-demo.tsx",
+      },
+    ],
+  },
+  {
+    name: "slide-projector-demo",
+    type: "registry:example",
+    title: "Slide Projector Demo",
+    description: "Four holiday photos shown on a slide projector.",
+    registryDependencies: ["https://nyxui.com/r/slide-projector.json"],
+    files: [
+      {
+        path: "registry/example/slide-projector-demo.tsx",
+        type: "registry:example",
+        target: "components/slide-projector-demo.tsx",
       },
     ],
   },

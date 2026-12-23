@@ -37,3 +37,11 @@ In `components/playground/registry.ts`, point the loader at the wrapper:
 The component config (name, props, defaults) stays in the same file as
 usual — the wrapper only replaces what gets rendered, not how it's
 configured.
+
+## Registry options that go with wrappers
+
+- `codeProps`: source for props the panel can't hold, such as JSX, so the
+  copied code still works. `%name%` is replaced by that panel prop's value,
+  and the panel prop itself is left out of the code. See `lenticular-card`.
+- `restartOn`: props the component only reads when it mounts (a default index,
+  a print speed). Changing one restarts the preview. No wrapper needed.

@@ -11,11 +11,7 @@ export const global: Messages["global"] = {
     tools: "ツール",
     pricing: "料金",
   },
-  score: {
-    title: "サイトを採点",
-    description: "どんなサイトでもデザインを採点し、具体的な改善点を示します。",
-    button: "採点する",
-  },
+  score: { title: "サイトを採点" },
   navbar: {
     search: "検索",
     toggleTheme: "テーマを切り替え",

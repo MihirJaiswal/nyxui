@@ -1,0 +1,86 @@
+---
+title: Slide Projector
+date: 2026-12-22
+description: "A slideshow in a dark room. The tray turns, the next slide drops in, and the picture hunts for focus on the screen."
+author: MihirJaiswal
+published: true
+tags: ["Image", "Animation"]
+---
+
+<ComponentPreview name="slide-projector-demo" />
+
+Slide Projector puts your photos in a dark room with a screen, a beam of light and a carousel projector. Change slides and the shutter closes, the tray turns a notch, the next slide drops in, and the picture hunts for focus while its colours spill onto the wall. The tray holds your actual slides, so you can see how many there are. Perfect for travel stories, family archives, about pages, and portfolios with a nostalgic streak.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://nyxui.com/r/slide-projector.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies.</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="slide-projector" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { SlideProjector } from "@/components/ui/slide-projector";
+```
+
+```tsx
+<SlideProjector
+  label="Holiday slides"
+  slides={[
+    { src: "/tokyo.jpg", alt: "Tokyo Tower at sunset", caption: "First night" },
+    {
+      src: "/ridge.jpg",
+      alt: "Snowy ridge",
+      caption: "The ridge we did not climb",
+    },
+  ]}
+/>
+```
+
+Photos are cropped to 3:2, and the whole room scales with its width. The slideshow never advances by itself.
+
+## Accessibility
+
+The buttons change slides, and so do the left and right arrow keys while a button is focused. Each new caption is announced. The keys on the projector itself are an extra for the pointer. With reduced motion turned on, slides change at once and the dust in the beam stays still.
+
+## Props
+
+| Prop            | Type                       | Default      | Description                             |
+| --------------- | -------------------------- | ------------ | --------------------------------------- |
+| `slides`        | `{ src, alt, caption? }[]` | **Required** | Photos to show.                         |
+| `defaultIndex`  | `number`                   | `0`          | Slide shown first.                      |
+| `onIndexChange` | `(index: number) => void`  | `undefined`  | Called when the slide changes.          |
+| `label`         | `string`                   | `"Slides"`   | Names the slideshow for screen readers. |
+| `className`     | `string`                   | `undefined`  | Extra classes on the projector.         |
